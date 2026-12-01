@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>심훈철 작품집</title>
+<meta name="description" content="초등교사 심훈철이 만든 수업 게임·교사용 웹앱·연수 자료·교육 영상 모음">
+<meta property="og:title" content="심훈철 작품집">
+<meta property="og:description" content="수업 게임, 교사용 웹앱, 연수 자료, 교육 영상을 한곳에서 미리 보고 바로 열어 보세요.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0E0F12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230E0F12%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22%23FFB892%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 작업실 쇼릴 — 자신감 있고 군더더기 없이, 작품이 먼저 말하게
+   IDEA: 제작 스튜디오의 쇼릴. 첫 화면에서 작품들이 필름처럼 흘러감
+   PICTURE: 이름 아래 끝없이 흐르는 움직이는 작품 띠(릴)
+   COLOUR and TYPE: 숯빛 바탕 + 은은한 페리윙클·피치 두 색 / Noto Sans KR 900 큰 이름 + Space Grotesk 숫자
+   LAYOUT: 큰 이름·숫자 → 작품 릴 → 고정 분류 탭 → 벤토 그리드 → 소개 */
+:root{color-scheme:dark;--bg:#0E0F12;--s1:#16181D;--s2:#1D2026;--line:#2A2E37;--ink:#F3F2EF;--mute:#A9ACB5;--acc:#9DB1FF;--acc2:#FFB892}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{margin:0;letter-spacing:-.03em}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font:700 16px "Space Grotesk","Noto Sans KR",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 4px rgba(255,184,146,.18)}
+.nav{display:flex;gap:4px}.nav a{text-decoration:none;font-size:15px;padding:10px 14px;border-radius:99px;color:var(--mute)}.nav a:hover{color:var(--ink);background:var(--s2)}
+.hero{padding-block:clamp(28px,5vw,64px) 0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+h1{font-weight:900;font-size:clamp(68px,12vw,164px);line-height:.92;letter-spacing:-.055em}
+h1 span{color:var(--acc)}
+.role{font-size:15px;color:var(--mute);margin:0 0 18px}
+.state{font-size:clamp(18px,1.8vw,22px);line-height:1.5;font-weight:500;margin:0 0 28px;text-wrap:balance}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.num{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px}
+.num b{display:block;font:700 clamp(24px,2.4vw,32px)/1 "Space Grotesk",sans-serif}.num b small{font-size:.55em;margin-left:2px;color:var(--mute);font-family:"Noto Sans KR"}
+.num span{font-size:13px;color:var(--mute)}
+.reel{margin-top:clamp(36px,5vw,64px);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:14px;width:max-content;animation:marq 70s linear infinite}
+.reel:hover .track{animation-play-state:paused}
+.reel button{all:unset;display:block;cursor:pointer;width:clamp(200px,22vw,300px);border-radius:16px;overflow:hidden;position:relative;flex:none}
+.reel button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.reel button span{position:absolute;left:12px;bottom:10px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(14,15,18,.72);backdrop-filter:blur(6px)}
+@keyframes marq{to{transform:translateX(-50%)}}
+.tabs{position:sticky;top:0;z-index:5;background:rgba(14,15,18,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);margin-top:clamp(40px,5vw,72px)}
+.tabs .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;flex-wrap:wrap;padding-block:12px}
+.tabs h2{font-size:24px;font-weight:900}
+#chips{display:flex;flex-wrap:wrap;gap:6px;background:var(--s1);border:1px solid var(--line);border-radius:99px;padding:4px}
+.chip{font:500 14px "Noto Sans KR",sans-serif;min-height:40px;padding:0 14px;border-radius:99px;border:0;background:transparent;color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip span{font:500 12px "Space Grotesk",sans-serif;opacity:.8}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip:focus-visible,.card:focus-within,.go:focus-visible,.d-nav button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.works{padding-block:32px clamp(48px,6vw,96px)}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:16px}
+.card{position:relative;background:var(--s1);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:border-color .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.card.big{grid-column:span 2;grid-row:span 2}
+.card:hover{border-color:#4A5163;transform:translateY(-4px)}
+.card .cv{flex:none;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card.big .cv{flex:1;aspect-ratio:auto;min-height:280px}.card.big .body{flex:none}
+.card:hover .cv{transform:scale(1.03)}
+.card .hit{position:absolute;inset:0;width:100%;opacity:0;border:0;cursor:pointer;z-index:2}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1;position:relative;background:var(--s1)}
+.meta{font-size:13px;color:var(--mute);margin:0}
+.body h3{font-size:19px;font-weight:700;line-height:1.3}
+.card.big .body h3{font-size:clamp(22px,2.2vw,28px)}
+.body .d{margin:0;font-size:14.5px;color:#C9CBD2}
+.card.big .body .d{font-size:16px}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tl span{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--s2);color:var(--mute);border:1px solid var(--line)}
+.arrow{position:absolute;top:14px;right:16px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;opacity:0;transform:scale(.7);transition:.3s;z-index:1}
+.card:hover .arrow{opacity:1;transform:none}
+.wip{background:var(--acc2);color:#1A120D}
+.about{border-top:1px solid var(--line);padding-block:clamp(48px,6vw,96px)}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px)}
+.ab h2{font-size:clamp(32px,4vw,48px);font-weight:900;line-height:1.08}
+.ab h2 span{color:var(--acc2)}
+.intro{color:#C9CBD2;font-size:17px;margin:22px 0 0}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.skills span{font-size:14px;padding:7px 13px;border-radius:99px;background:var(--s1);border:1px solid var(--line)}
+.cv-list{list-style:none;margin:0;padding:0}
+.cv-list li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.cv-list li:first-child{border-top:1px solid var(--line)}
+.cv-list b{font-weight:500;color:var(--acc);font-size:14px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+dialog{border:1px solid var(--line);border-radius:24px;padding:0;width:min(1040px,94vw);max-height:92vh;background:var(--s1);color:var(--ink);overflow:hidden}
+dialog::backdrop{background:rgba(5,6,8,.72);backdrop-filter:blur(6px)}
+.d-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);max-height:92vh}
+.d-cv{align-self:stretch;background:var(--bg);overflow:hidden;position:relative}.d-cv .cv{position:absolute;inset:0;aspect-ratio:auto}
+.d-tx{padding:clamp(24px,3vw,40px);overflow:auto;max-height:92vh}
+.d-t{font-size:clamp(26px,3vw,36px);font-weight:900;line-height:1.15;margin:4px 0 16px}
+.d-l{margin:0 0 22px;color:#D3D5DB}
+.d-dl{margin:0 0 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.d-dl div{background:var(--s2);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.d-dl dt{color:var(--mute);font-size:12.5px}.d-dl dd{margin:0}
+.d-p h3{font-size:16px;margin:0 0 10px}.d-p ol{margin:0 0 24px;padding-left:1.3em;font-size:14.5px;color:#D3D5DB}.d-p li{margin-bottom:6px}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;background:var(--acc);color:#0E1020;text-decoration:none;font-weight:700;border-radius:99px}
+.go:hover{background:#fff}.go svg{width:16px;height:16px}
+.go.off{background:var(--s2);color:var(--mute)}
+.d-nav{display:flex;gap:8px;margin-top:28px}
+.d-nav button,.d-x{width:44px;height:44px;border-radius:99px;border:1px solid var(--line);background:var(--s2);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.d-nav button:hover,.d-x:hover{border-color:var(--ink)}
+.d-x{position:absolute;top:14px;right:14px;z-index:3}
+.cv{--plate:hsl(var(--h) 22% 15%);--m1:hsl(var(--h) 66% 70%);--m2:hsl(calc(var(--h) + 34) 88% 68%);--m3:hsl(var(--h) 16% 24%);--m4:hsl(var(--h) 16% 33%)}
+@media(max-width:1000px){.hero,.ab{grid-template-columns:minmax(0,1fr)}#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card.big{grid-row:span 1}}
+@media(max-width:900px){.d-in{grid-template-columns:minmax(0,1fr);overflow:auto}.d-cv .cv{position:relative;inset:auto;aspect-ratio:4/3}.d-tx{max-height:none;overflow:visible}}
+@media(max-width:600px){#grid{grid-template-columns:minmax(0,1fr)}.card.big{grid-column:auto}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.cv-list li{grid-template-columns:minmax(0,1fr);gap:2px}.d-dl{grid-template-columns:minmax(0,1fr)}.tabs{position:static}#chips{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.chip{flex:none}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}}
+/*MOTIF*/
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="#"><i></i>SHIM HUNCHEOL</a><nav class="nav" aria-label="주요 메뉴"><a href="#works">작품</a><a href="#about">소개</a></nav></div></header>
+<main>
+<section class="wrap hero">
+  <div><p class="role">초등교사 · 연수 강사 · 에듀테크 제작자</p><h1>심훈철<span>.</span></h1></div>
+  <div>
+    <p class="state">교실에 필요한 도구를 직접 만들고, 만드는 법을 선생님들과 나눕니다.</p>
+    <div class="nums">
+      <div class="num"><b>16<small>년</small></b><span>초등교사</span></div>
+      <div class="num"><b>10<small>년</small></b><span>연수 강사</span></div>
+      <div class="num"><b>3<small>년</small></b><span>선도교사</span></div>
+      <div class="num"><b id="n">0</b><span>공개 작품</span></div>
+    </div>
+  </div>
+</section>
+<div class="reel" aria-label="작품 미리보기 띠"><div class="track" id="track"></div></div>
+<div class="tabs" id="works"><div class="wrap"><h2>작품</h2><div id="chips" role="group" aria-label="분류"></div></div></div>
+<section class="wrap works"><div id="grid"></div></section>
+<section class="about" id="about"><div class="wrap ab">
+  <div>
+    <h2>수업에서 시작해<br><span>연수로</span> 나눕니다</h2>
+    <p class="intro">교실에서 부딪힌 문제를 AI와 웹 기술로 직접 풀고, 그 과정을 동료 교사·관리자 연수로 나눠 왔습니다. 만든 도구는 누구나 바로 쓸 수 있도록 링크 하나로 공개합니다.</p>
+    <div class="skills"><span>생성형 AI 활용 웹앱 만들기</span><span>바이브 코딩</span><span>AI 영상·모션그래픽</span><span>캔바</span><span>로봇 수업</span><span>전자책 만들기</span></div>
+  </div>
+  <ul class="cv-list">
+    <li><b>현재</b><span>경기도교육청 초등교사</span></li>
+    <li><b>학력</b><span>한국교원대학교 인공지능융합교육 석사 · 경인교육대학교</span></li>
+    <li><b>저서</b><span>『어린이 IT 원정대: 메타버스의 수상한 초대』</span></li>
+    <li><b>선도교원</b><span>교육부 2022 개정 교육과정 선도교원</span></li>
+    <li><b>연수 강사</b><span>교실혁명 선도교사 · 교육혁신 선도교사 · 인공지능 활용 선도교사 연수</span></li>
+    <li><b>컨설팅</b><span>찾아가는 학교 컨설팅 컨설턴트 (3년)</span></li>
+  </ul>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 심훈철</span><span>각 작품의 저작권은 제작자에게 있습니다.</span></div></footer>
+<dialog id="dlg" aria-label="작품 자세히 보기"><div class="d-in"><div class="d-cv"></div><div class="d-tx"><p class="meta d-meta"></p><h2 class="d-t"></h2><p class="d-l"></p><dl class="d-dl"></dl><div class="d-p"></div><div class="d-act"></div>
+<div class="d-nav"><button type="button" class="d-prev" aria-label="이전 작품"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button type="button" class="d-next" aria-label="다음 작품"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div></div></div>
+<button type="button" class="d-x" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></dialog>
+<script>
+{
+/*JS*/
+const arrow='<span class="arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>';
+function cardHTML(it,i){return `<article class="card${it.f?' big':''}" data-i="${i}"><button class="hit" type="button" aria-label="${it.t} 자세히 보기"></button>${arrow}${cover(it)}<div class="body"><p class="meta">${CAT[it.c]} · ${it.aud}</p><h3>${it.t}</h3><p class="d">${it.d}</p><div class="tl">${it.tools.map(t=>`<span>${t}</span>`).join('')}</div></div></article>`}
+/*LOGIC*/
+$('#n').textContent=D.length;
+const order=[0,6,18,10,1,7,12,2,19,5,11,21,3,13,22,8,14];
+const items=order.map(i=>`<button type="button" data-open="${i}" aria-label="${D[i].t} 자세히 보기">${cover(D[i],true)}<span>${D[i].t}</span></button>`).join('');
+$('#track').innerHTML=items+items.replace(/<button type="button"/g,'<button type="button" tabindex="-1" aria-hidden="true"');
+}
+</script>
+</body>
+</html>

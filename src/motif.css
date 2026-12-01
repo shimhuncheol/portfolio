@@ -1,0 +1,58 @@
+.cv{position:relative;overflow:hidden;background:var(--plate);aspect-ratio:4/3}
+.cv svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv svg *{transform-box:fill-box;transform-origin:center}
+.f1{fill:var(--m1)}.f2{fill:var(--m2)}.f3{fill:var(--m3)}.f4{fill:var(--m4)}
+.s1,.s2{fill:none;stroke:var(--m1)}.s3{fill:none;stroke:var(--m3)}.s4{fill:none;stroke:var(--m4);stroke-width:1.5}
+.s1,.s2,.s3{stroke-linecap:round;stroke-linejoin:round}
+.wip{position:absolute;top:12px;left:12px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px}
+:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-rushx{animation:rushx 5s ease-in-out infinite}:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-rushy{animation:rushy 5s ease-in-out infinite}
+:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-drop{animation:drop 2.7s ease-in infinite}:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-rip{animation:rip 2.7s ease-out infinite}
+:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-flag{transform-origin:left center;animation:flag 1.6s ease-in-out infinite}
+:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-wave{animation:wave 5s linear infinite}:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-wave2{animation:wave 3.4s linear infinite reverse}
+:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-bob{animation:bob 2.4s ease-in-out infinite}:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-bub{animation:bub 2.4s ease-out infinite}
+:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-path{offset-rotate:0deg;animation:path 3s ease-in-out infinite}:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-boom{animation:boom 2.8s ease-out infinite}
+:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-pick{animation:pick 2.8s ease infinite}
+:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-card{animation:card 4.2s cubic-bezier(.2,.8,.2,1) infinite}
+:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-pull{animation:pull 3.6s ease-in-out infinite}:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-spin{animation:spin 3.2s cubic-bezier(.15,.7,.2,1) infinite}
+:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-flip{transform-origin:left center;animation:flip 3.6s ease-in-out infinite}
+:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-shuf{animation:shuf 3.8s ease-in-out infinite}:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-pop{animation:pop 4s cubic-bezier(.3,1.5,.5,1) infinite}
+:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-msg{animation:msg 4.2s ease infinite}:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-orbit{animation:spin 7s linear infinite}
+:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-pulse{animation:pulse 1.8s ease-in-out infinite}:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-play{animation:play 4s linear infinite}
+:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-draw{animation:draw 4s ease-in-out infinite}:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-dots{animation:dots 1.2s ease-in-out infinite}
+:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-hl{transform-origin:left center;animation:hl 3.6s ease-in-out infinite}:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-fill{animation:fill 4.4s ease infinite}
+:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-burst{animation:burst 3.4s cubic-bezier(.6,0,.3,1) infinite}
+:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-bounce{animation:bounce 1.6s cubic-bezier(.4,0,.4,1) infinite}:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-shadow{animation:shadow 1.6s cubic-bezier(.4,0,.4,1) infinite}
+:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-bloom{animation:bloom 4s cubic-bezier(.3,1.3,.5,1) infinite}
+:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-rise{transform-origin:center bottom;animation:rise 4.6s cubic-bezier(.3,.9,.3,1) infinite}
+:is(.cv.on,.card:hover .cv,.card:focus-within .cv) .x-brush{transform-origin:center bottom;animation:brush 2.4s ease-in-out infinite}
+@keyframes rushx{0%,38%{transform:translateX(0)}60%,72%{transform:translateX(120px)}86%,100%{transform:translateX(0)}}
+@keyframes rushy{0%,10%{transform:translateY(0)}30%,88%{transform:translateY(90px)}100%{transform:translateY(0)}}
+@keyframes drop{0%{transform:translateY(-30px);opacity:0}15%{opacity:1}82%{transform:translateY(176px);opacity:1}100%{transform:translateY(180px);opacity:0}}
+@keyframes rip{0%,78%{transform:scale(.1);opacity:0}84%{opacity:.9}100%{transform:scale(1.5);opacity:0}}
+@keyframes flag{0%,100%{transform:skewY(0)}50%{transform:skewY(9deg)}}
+@keyframes wave{to{transform:translateX(-200px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+@keyframes bub{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-90px);opacity:0}}
+@keyframes path{0%{offset-distance:0%;opacity:0}8%{opacity:1}86%{offset-distance:100%;opacity:1}100%{offset-distance:100%;opacity:0}}
+@keyframes boom{0%,82%{transform:scale(0);opacity:0}86%{opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@keyframes pick{0%,70%{opacity:.3}80%,100%{opacity:1}}
+@keyframes card{0%{transform:translateY(-46px);opacity:0}18%,84%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}
+@keyframes pull{0%,25%{transform:translateY(0)}45%,75%{transform:translateY(-28px)}92%,100%{transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flip{0%,18%{transform:scaleX(1)}50%,68%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
+@keyframes shuf{0%,32%{transform:translate(0,0);opacity:1}50%{transform:translate(-150px,14px) rotate(-8deg);opacity:0}52%{transform:translate(40px,-30px);opacity:0}72%,100%{transform:translate(0,0);opacity:1}}
+@keyframes pop{0%,8%{transform:scale(0)}24%,86%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes msg{0%,4%{transform:translateY(12px);opacity:0}14%,86%{transform:translateY(0);opacity:1}100%{opacity:0}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@keyframes play{to{transform:translateX(255px)}}
+@keyframes draw{0%{stroke-dashoffset:600}50%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:600}}
+@keyframes dots{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes hl{0%,10%{transform:scaleX(0)}40%,85%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes fill{0%,4%{opacity:0}12%,88%{opacity:1}100%{opacity:0}}
+@keyframes burst{0%,12%{transform:translate(0,0)}42%,70%{transform:translate(var(--dx),var(--dy))}96%,100%{transform:translate(0,0)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+@keyframes shadow{0%,100%{transform:scale(1)}50%{transform:scale(.68)}}
+@keyframes bloom{0%,8%{transform:scale(.15)}42%,86%{transform:scale(1)}100%{transform:scale(.15)}}
+@keyframes rise{0%,4%{transform:scaleY(0)}34%,86%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes brush{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){.an{animation:none!important}}
