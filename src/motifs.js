@@ -3,6 +3,14 @@ const C=(x,y,r,c,ex='')=>`<circle cx="${x}" cy="${y}" r="${r}" class="${c}" ${ex
 const P=(d,c,ex='')=>`<path d="${d}" class="${c}" ${ex}/>`;
 const dl=s=>`style="animation-delay:${s}s"`;
 const M={
+office:()=>{let o=R(96,58,208,190,'f3',8)+R(96,58,208,26,'f1',8)+R(96,72,208,12,'f1');
+ for(let r=0;r<4;r++)for(let c=0;c<5;c++){const x=112+c*38,y=96+r*36;o+=R(x,y,28,24,'f4',3)+R(x,y,28,24,'f2 an x-fill',3,dl(((r*5+c)*7%20)*.18))}
+ return o+R(184,218,32,30,'f1',4)+C(70,240,12,'f1','opacity=".5"')+C(330,240,12,'f1','opacity=".5"')},
+pad:()=>R(110,104,180,100,'f3',50)+R(140,140,40,12,'f1',4)+R(154,126,12,40,'f1',4)+C(246,138,11,'f2 an x-pulse')+C(268,160,11,'f1 an x-pulse',dl(.4))+C(224,160,11,'f4')+C(246,182,11,'f4'),
+browser:()=>{let o=R(80,56,240,184,'f3',12)+R(80,56,240,28,'f1',12)+R(80,72,240,12,'f1')+C(98,70,5,'f3')+C(114,70,5,'f3')+C(130,70,5,'f3');
+ return o+R(100,104,120,16,'f4',4)+R(100,130,90,10,'f4',4)+R(236,104,64,116,'f2 an x-hl',8,'opacity=".8"')+R(100,152,120,68,'f1 an x-pop',8,'opacity=".7"')},
+film:()=>{let o=R(70,70,260,160,'f1',10);for(let i=0;i<9;i++)o+=R(80+i*28,78,16,12,'f3',2)+R(80+i*28,210,16,12,'f3',2);
+ return o+R(80,98,240,104,'f4',4)+`<g transform="translate(200 150)"><g class="an x-pulse">${C(0,0,32,'f2')}${P('M-10-15L18 0L-10 15Z','f3')}</g></g>`},
 rush:()=>{let g='';for(let i=1;i<6;i++)g+=`M${110+i*30} 40V220M110 ${40+i*30}H290`;
  return R(104,34,192,192,'f1',20,'opacity=".12"')+R(110,40,180,180,'f3',14)+P(g,'s4')+P('M298 103l16 12-16 12z','f2')
  +R(143,43,24,54,'f4',6)+R(113,163,84,24,'f4',6)+R(263,133,24,84,'f4',6)
@@ -67,4 +75,9 @@ palette:()=>{let o=P('M200 66c-74 0-124 42-124 94 0 40 40 62 72 52 20-6 32 10 28
  [[136,148,'#E4573D'],[168,108,'#F2B33D'],[220,100,'#3BA272'],[266,124,'#2F6FD6'],[276,170,'#8A5CD6']].forEach(([x,y,c],i)=>o+=C(x,y,15,'an x-pulse',`style="fill:${c};animation-delay:${i*.25}s"`));
  return o+`<g class="an x-brush">${R(298,150,12,92,'f1',6,'transform="rotate(28 304 242)"')}</g>`}
 };
-const cover=(it,on)=>`<div class="cv${on?' on':''}" style="--h:${it.h}"><svg viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice">${M[it.m]()}</svg>${it.st==='제작 중'?'<span class="wip">제작 중</span>':''}</div>`;
+const DEFM={game:'pad',web:'browser',train:'slides',video:'film'};
+const hueOf=it=>Number.isFinite(+it.h)&&it.h!==''&&it.h!=null?+it.h:[...String(it.id||it.t)].reduce((a,ch)=>(a*31+ch.charCodeAt(0))%360,7);
+const isNew=it=>it.added&&(Date.now()-new Date(it.added).getTime())<30*864e5;
+const escA=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cover=(it,on)=>{const art=it.img?`<img src="${escA(it.img)}" alt="" loading="lazy">`:`<svg viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice">${(M[it.m]||M[DEFM[it.c]]||M.browser)()}</svg>`;
+ return `<div class="cv${on?' on':''}" style="--h:${hueOf(it)}">${art}${it.st==='제작 중'?'<span class="wip">제작 중</span>':isNew(it)?'<span class="wip new">새 작품</span>':''}</div>`};

@@ -73,7 +73,9 @@ h1 span{color:var(--acc)}
 .tl span{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--s2);color:var(--mute);border:1px solid var(--line)}
 .arrow{position:absolute;top:14px;right:16px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;opacity:0;transform:scale(.7);transition:.3s;z-index:1}
 .card:hover .arrow{opacity:1;transform:none}
-.wip{background:var(--acc2);color:#1A120D}
+.wip{background:var(--acc2);color:#1A120D}.wip.new{background:var(--acc);color:#0E1020}
+.err{grid-column:1/-1;color:var(--mute);padding:40px 0}
+.nav a.office{color:var(--ink);border:1px solid var(--line)}
 .about{border-top:1px solid var(--line);padding-block:clamp(48px,6vw,96px)}
 .ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px)}
 .ab h2{font-size:clamp(32px,4vw,48px);font-weight:900;line-height:1.08}
@@ -107,13 +109,13 @@ dialog::backdrop{background:rgba(5,6,8,.72);backdrop-filter:blur(6px)}
 .cv{--plate:hsl(var(--h) 22% 15%);--m1:hsl(var(--h) 66% 70%);--m2:hsl(calc(var(--h) + 34) 88% 68%);--m3:hsl(var(--h) 16% 24%);--m4:hsl(var(--h) 16% 33%)}
 @media(max-width:1000px){.hero,.ab{grid-template-columns:minmax(0,1fr)}#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card.big{grid-row:span 1}}
 @media(max-width:900px){.d-in{grid-template-columns:minmax(0,1fr);overflow:auto}.d-cv .cv{position:relative;inset:auto;aspect-ratio:4/3}.d-tx{max-height:none;overflow:visible}}
-@media(max-width:600px){#grid{grid-template-columns:minmax(0,1fr)}.card.big{grid-column:auto}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.cv-list li{grid-template-columns:minmax(0,1fr);gap:2px}.d-dl{grid-template-columns:minmax(0,1fr)}.tabs{position:static}#chips{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.chip{flex:none}}
+@media(max-width:600px){.nav a{padding:10px 9px;font-size:14px}#grid{grid-template-columns:minmax(0,1fr)}.card.big{grid-column:auto}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.cv-list li{grid-template-columns:minmax(0,1fr);gap:2px}.d-dl{grid-template-columns:minmax(0,1fr)}.tabs{position:static}#chips{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.chip{flex:none}}
 @media(prefers-reduced-motion:reduce){.track{animation:none}}
 /*MOTIF*/
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="#"><i></i>SHIM HUNCHEOL</a><nav class="nav" aria-label="주요 메뉴"><a href="#works">작품</a><a href="#about">소개</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="#"><i></i>SHIM HUNCHEOL</a><nav class="nav" aria-label="주요 메뉴"><a href="#works">작품</a><a href="#about">소개</a><a class="office" href="https://shimhuncheol.github.io/ai-office/">AI 오피스 ↗</a></nav></div></header>
 <main>
 <section class="wrap hero">
   <div><p class="role">초등교사 · 연수 강사 · 에듀테크 제작자</p><h1>심훈철<span>.</span></h1></div>
@@ -153,13 +155,19 @@ dialog::backdrop{background:rgba(5,6,8,.72);backdrop-filter:blur(6px)}
 <script>
 {
 /*JS*/
+const CAT={game:'수업 게임·웹앱',web:'교사용 웹앱·사이트',train:'연수·강의 자료',video:'영상·애니메이션'};
+const D=[];
 const arrow='<span class="arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>';
-function cardHTML(it,i){return `<article class="card${it.f?' big':''}" data-i="${i}"><button class="hit" type="button" aria-label="${it.t} 자세히 보기"></button>${arrow}${cover(it)}<div class="body"><p class="meta">${CAT[it.c]} · ${it.aud}</p><h3>${it.t}</h3><p class="d">${it.d}</p><div class="tl">${it.tools.map(t=>`<span>${t}</span>`).join('')}</div></div></article>`}
+function cardHTML(it,i){return `<article class="card${it.f?' big':''}" data-i="${i}"><button class="hit" type="button" aria-label="${escA(it.t)} 자세히 보기"></button>${arrow}${cover(it)}<div class="body"><p class="meta">${escA(CAT[it.c]||'')} · ${escA(it.aud)}</p><h3>${escA(it.t)}</h3><p class="d">${escA(it.d)}</p><div class="tl">${(it.tools||[]).map(t=>`<span>${escA(t)}</span>`).join('')}</div></div></article>`}
+function start(){
 /*LOGIC*/
-$('#n').textContent=D.length;
-const order=[0,6,18,10,1,7,12,2,19,5,11,21,3,13,22,8,14];
-const items=order.map(i=>`<button type="button" data-open="${i}" aria-label="${D[i].t} 자세히 보기">${cover(D[i],true)}<span>${D[i].t}</span></button>`).join('');
-$('#track').innerHTML=items+items.replace(/<button type="button"/g,'<button type="button" tabindex="-1" aria-hidden="true"');
+document.getElementById('n').textContent=D.length;
+const reel=D.filter(d=>d.f).concat(D.filter(d=>!d.f)).slice(0,16).map(it=>D.indexOf(it));
+const items=reel.map(i=>`<button type="button" data-open="${i}" aria-label="${escA(D[i].t)} 자세히 보기">${cover(D[i],true)}<span>${escA(D[i].t)}</span></button>`).join('');
+document.getElementById('track').innerHTML=items+items.replace(/<button type="button"/g,'<button type="button" tabindex="-1" aria-hidden="true"');
+}
+fetch('works.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D.push(...j.filter(x=>x&&x.t&&x.c));start()})
+ .catch(e=>{console.error(e);document.getElementById('grid').innerHTML='<p class="err">작품 목록을 불러오지 못했어요. 잠시 뒤 새로 고침해 주세요.</p>'});
 }
 </script>
 </body>
