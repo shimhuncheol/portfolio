@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리학교 감염병 대응모의훈련</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+KR:wght@400;500;700&family=Gowun+Dodum&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+:root{--s:"Noto Serif KR","Nanum Myeongjo",serif;--g:"Gowun Dodum","Noto Sans KR",sans-serif;--okbg:#def2e6;--okbd:#1f7a56;--selbg:#fbe8dc;--selbd:#d0501b;--f:"Pretendard","Pretendard Variable","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--m:"JetBrains Mono","D2Coding","Noto Sans KR",ui-monospace,Menlo,Consolas,monospace;--bg:#eef3ef;--surface:#fbfdfb;--ink:#16302b;--muted:#5b7068;--line:#b9c9c1;--teal:#1f7a6d;--teal-soft:#d5ebe5;--red:#d1432f;--red-soft:#f7ded9;--gold:#e8b931;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--selbg:#3d2418;--selbd:#ff9a66;--okbg:#17372c;--okbd:#4fc28a;--bg:#0f1f1c;--surface:#172b27;--ink:#e6f0ec;--muted:#93aaa2;--line:#2f4a44;--teal:#4fc2b0;--teal-soft:#1d3a35;--red:#ff7a64;--red-soft:#3b1f1a;color-scheme:dark}}
+:root[data-theme="dark"]{--selbg:#3d2418;--selbd:#ff9a66;--okbg:#17372c;--okbd:#4fc28a;--bg:#0f1f1c;--surface:#172b27;--ink:#e6f0ec;--muted:#93aaa2;--line:#2f4a44;--teal:#4fc2b0;--teal-soft:#1d3a35;--red:#ff7a64;--red-soft:#3b1f1a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--f)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1,h2{font-weight:700;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,8vw,46px)}
+h2{font-size:24px}
+p{margin:0 0 12px}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:12px 20px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.hud{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0 12px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.hud-row{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:6px}
+.hud-row b{color:var(--ink)}
+.meter{height:14px;background:var(--teal-soft);border-radius:7px;overflow:hidden}
+.meter i{display:block;height:100%;width:20%;background:var(--red);transition:width .5s}
+.hidden{display:none!important}
+.intro p{max-width:34em}
+.lead{font-size:18px;margin:14px 0 20px}
+.rules{padding-left:18px;color:var(--muted);margin:0 0 24px}
+.plan{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto 44px auto;gap:0;border:3px solid var(--ink);border-radius:6px;background:var(--surface);overflow:hidden}
+.room{border:0;border-right:2px solid var(--ink);background:var(--surface);text-align:left;padding:14px 12px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.room:hover{background:var(--teal-soft)}
+.room small{color:var(--muted);line-height:1.4}
+.room strong{font-size:16px;line-height:1.3}
+.room .st{font-size:13px;font-weight:700;color:var(--red)}
+.room.done{background:var(--teal-soft)}
+.room.done .st{color:var(--teal)}
+.hall{grid-column:1/4;border-top:2px dashed var(--line);border-bottom:2px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;letter-spacing:.2em}
+.plan .r2{grid-column:span 1;border-right:2px solid var(--ink)}
+.plan .last{border-right:0}
+.plan .blank{grid-column:3;background:repeating-linear-gradient(45deg,transparent 0 8px,var(--line) 8px 9px)}
+.note{font-size:13px;color:var(--muted);margin-top:28px}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:20px}
+.place{color:var(--teal);font-weight:700;font-size:14px;margin-bottom:4px}
+.opts{display:grid;gap:8px;margin:16px 0}
+.opt{text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:11px 14px;display:flex;gap:10px;align-items:flex-start}
+.opt.on{border-color:var(--teal);background:var(--teal-soft)}
+.opt .n{flex:none;min-width:24px;height:24px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;display:grid;place-items:center}
+.row{display:grid;gap:6px;margin-bottom:12px}
+select{font:inherit;padding:10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:8px;font-size:15px}
+.fb.bad{background:var(--red-soft);border-left:4px solid var(--red)}
+.fb.good{background:var(--teal-soft);border-left:4px solid var(--teal)}
+.hint{margin-top:12px;padding:10px 14px;border-left:4px solid var(--gold);background:var(--bg);font-size:15px}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}.meter i{transition:none}}
+.big{font-weight:700;font-size:56px;line-height:1.1;margin:8px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0;text-align:center}
+.stats div{background:var(--bg);border-radius:8px;padding:10px 4px}
+.stats b{display:block;font-size:22px}
+.form{display:grid;gap:6px;max-width:420px;margin:0 0 22px}
+.form label{font-weight:700;font-size:16px;margin-top:14px}
+.form .opt{font-weight:400;color:var(--muted);font-size:14px}
+.form input{font:inherit;padding:10px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+.form input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.form input,.form select{font-family:var(--f);font-size:18px;padding:14px 16px;background:var(--surface);border-radius:10px}
+.kicker{display:flex;align-items:center;gap:8px;color:#c8450f;font-weight:700;font-size:15px}
+.kicker::before{content:"";width:10px;height:10px;border-radius:50%;background:#d0501b}
+.hero{font-family:"Black Han Sans",var(--f);font-weight:400;font-size:clamp(32px,9.5vw,52px);line-height:1.25;margin:14px 0 18px}
+.lead2{font-family:var(--f);font-weight:400;font-size:18px;line-height:1.8;color:var(--ink);opacity:.85;margin:0 0 12px;word-break:keep-all}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 22px}
+.stats3 div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 12px}
+.stats3 b{display:block;font-size:24px;line-height:1.3}
+.stats3 span{font-size:13px;color:var(--muted)}
+.form{max-width:none!important}
+.form .err{color:var(--red);font-size:14px;min-height:20px}
+.me{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:4px}
+.scn{background:var(--surface);border-left:4px solid var(--gold);padding:14px 18px;font-family:var(--s);font-size:19px;line-height:1.85;color:var(--ink);border-radius:0 10px 10px 0;margin:0 0 16px}
+.scn b{display:block;font-size:15px;color:var(--red);margin-bottom:4px}
+.opt.wr{border-color:var(--red);background:var(--red-soft);opacity:.7}
+.t1{font-size:clamp(15px,4.8vw,26px);color:var(--red);white-space:nowrap;margin-bottom:4px}
+.lock{font-weight:700;font-size:clamp(26px,7.5vw,42px);line-height:1.3;color:var(--ink);margin:18px 0 10px}
+.unlock{animation:pop .6s}
+@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.unlock{animation:none}}
+.eyebrow{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.rb{display:block;width:100%;text-align:center;background:var(--surface);border:2px solid var(--ink);border-radius:12px;padding:14px 10px;color:var(--ink)}
+.rb small{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.rb b{display:block;font-size:22px;line-height:1.35}
+.rb .st{display:block;font-size:12px;font-weight:700;margin-top:4px;color:var(--red)}
+.rb:hover{background:var(--teal-soft)}
+.rb.done{border-color:var(--teal)}
+.rb.done .st{color:var(--teal)}
+.rb.sel{background:var(--selbg);border-color:var(--selbd)}
+.rb.me{background:var(--ink);color:var(--bg)}
+.rb.me small,.rb.me .st{color:var(--bg)}
+.rb.l{text-align:left}
+.top2{max-width:260px;margin:0 auto}
+.ln{height:14px;width:0;border-left:2px solid var(--line);margin:0 auto}
+.dash{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 0}
+.dash span{border:1.5px dashed var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted)}
+.hr{border:0;border-top:1.5px solid var(--line);margin:18px 0}
+.tcards,.fcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.tc{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px}
+.tc.done{background:var(--teal-soft);border-color:var(--teal)}
+.tc h3{font-size:16px;margin:0 0 8px}
+.tc .rb b{font-size:18px}
+.tc p{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 6px}
+.tc details{font-size:13px;color:var(--muted)}
+.tc summary{cursor:pointer;font-weight:700}
+.tc ul{padding-left:16px;margin:6px 0 0}
+.selp{margin-top:20px;background:var(--surface);border:2px solid var(--selbd);border-radius:14px;padding:18px}
+.selp .sl{font-size:13px;color:var(--muted);margin-bottom:6px}
+.selp .sr b{font-size:24px}
+.selp .sr span{font-size:14px;font-weight:700;color:var(--muted)}
+.selp ul{margin:12px 0 16px;padding-left:20px;line-height:1.8}
+.enter{display:block;width:100%;background:#c8450f;color:#fff;border:0;border-radius:10px;padding:16px;font-size:18px;font-weight:700}
+.enter:hover{background:#a8380b}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.big2,.sc .meta,.eyebrow,.kp{font-family:var(--m)}
+.big2{font-size:30px;font-weight:700;line-height:1.2}
+.badge{background:var(--selbg);color:var(--selbd);font-weight:700;font-size:13px;border-radius:999px;padding:6px 12px}
+.sc{background:#1d2a27;color:#fff;border-radius:14px;padding:18px;margin-bottom:16px}
+.sc .meta{font-size:12.5px;color:#9db2ab;margin-bottom:8px}
+.sc p{margin:0 0 12px;font-size:17px;line-height:1.7;color:#fff}
+.qt{border-left:4px solid #d0501b;padding-left:12px;font-weight:700;font-size:17px;line-height:1.6}
+.kp{font-size:13px;color:var(--muted);margin-bottom:4px}
+.qq{font-size:18px;font-weight:700;margin:0 0 12px}
+.qos{display:grid;gap:10px;margin-bottom:14px}
+.qo{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:14px;line-height:1.6}
+.qo:hover:not([disabled]){background:var(--teal-soft)}
+.lt{flex:none;width:26px;height:26px;border-radius:7px;background:var(--bg);color:var(--muted);font-weight:700;font-size:14px;display:grid;place-items:center}
+.qo.ok{background:var(--okbg);border-color:var(--okbd)}
+.qo.ok .lt{background:var(--okbd);color:#fff}
+.qo.dim{opacity:.45}
+.qo.wr{background:var(--red-soft);border-color:var(--red);opacity:.75}
+.fbk{background:var(--okbg);border:1.5px solid var(--okbd);border-radius:12px;padding:16px;margin-bottom:14px}
+.fbk.bad{background:var(--red-soft);border-color:var(--red)}
+.fbk .ft{font-weight:700;font-size:17px;margin-bottom:8px}
+.fbk p{margin:0 0 8px}
+.fbk .src{font-size:13px;color:var(--muted)}
+.enter{margin-bottom:10px}
+.fl{font-size:14px;font-weight:700;margin:22px 0 8px}
+.org{margin-top:26px;border-top:2px solid var(--ink);padding-top:18px}
+.org h3{font-weight:700;font-size:20px;margin:0 0 4px}
+.org .sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.org .box{background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.org .top{border-color:var(--teal);background:var(--teal-soft)}
+.org .tg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.org .box b{display:block}
+.org .who{font-size:13px;color:var(--muted);margin-bottom:6px}
+.org ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.55}
+.org .tg .box{margin:0}
+@media (max-width:560px){.org .tg{grid-template-columns:1fr}}
+@media (max-width:480px){.room{padding:10px 8px;min-height:104px}.room strong{font-size:14px}}
+
+/* 큰 화면, 큰 글씨 */
+body{font-size:19px}
+main{max-width:980px;padding:28px 24px 64px}
+.hero{font-size:clamp(38px,9vw,68px)}
+.kicker{font-size:18px}
+.lead2{font-size:21px}
+.stats3 b{font-size:32px}
+.stats3 span{font-size:16px}
+.form label{font-size:19px}
+.form input,.form select{font-size:21px;padding:16px 18px}
+.enter{font-size:21px;padding:20px}
+.note{font-size:15px}
+.eyebrow{font-size:14px}
+h2{font-size:30px}
+.rb small{font-size:15px}.rb b{font-size:26px}.rb .st{font-size:14px}
+.tc h3{font-size:19px}.tc .rb b{font-size:21px}.tc p{font-size:16px}
+.selp .sr b{font-size:28px}.selp ul{font-size:19px}
+.big2{font-size:38px}.badge{font-size:16px;padding:8px 14px}
+.sc{padding:26px}.sc .meta{font-size:15px}.sc p{font-size:21px}.qt{font-size:21px}
+.qq{font-size:23px}
+.qo{font-size:19px;padding:18px}.lt{width:32px;height:32px;font-size:17px}
+.fbk{padding:22px}.fbk .ft{font-size:21px}.fbk p{font-size:19px}.fbk .src{font-size:15px}
+.hud-row{font-size:16px}
+.org h3{font-size:24px}.org ul{font-size:17px}
+.bcard{background:#1d2a27;color:#fff;border-radius:16px;padding:24px;margin:0 0 6px}
+.bcard,.bcard *{font-family:var(--f)}
+.bmeta{font-family:var(--f);font-size:14px;color:#9db2ab;margin-bottom:12px;line-height:1.6}
+.bh{font-size:clamp(22px,5vw,30px);line-height:1.5;color:#fff;margin:0 0 14px}
+.bp{font-size:16pt;line-height:1.8;color:#dfe9e5;margin:0}
+.btab{margin:0}
+.btab{font-family:var(--f)}
+.btab div{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:16px 8px;border-bottom:1px solid var(--line)}
+.btab dt{font-family:var(--f);font-weight:700;color:var(--muted);font-size:16pt}
+.btab dd{margin:0;font-family:var(--f);font-size:16pt;line-height:1.65}
+@media (max-width:560px){.btab div{grid-template-columns:84px 1fr;gap:10px}}
+.bnote{background:var(--surface);border-radius:12px;padding:20px 22px;font-family:var(--f);font-size:15pt;color:var(--ink);opacity:.85;line-height:1.8;margin:22px 0;word-break:keep-all}
+@media (max-width:560px){.bnote{padding:16px}}
+.sq{margin-top:18px;padding-top:16px;border-top:1px dashed #4a5f59;font-size:18pt;font-weight:700;line-height:1.55;color:#fff}
+.sq span{display:block;font-family:var(--m);font-size:14px;color:#f0a37e;margin-bottom:6px}
+#start{font-size:18pt}
+.intro .kicker{font-size:16pt;margin-top:56px}
+.intro .note{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;max-width:none;width:100%;min-height:calc(18pt*1.65 + 40px);display:flex;align-items:center;justify-content:center;padding:20px 12px;font-size:min(14pt,calc((100vw - 100px)/57));line-height:1.7;color:var(--ink);margin:24px 0 0;white-space:nowrap;text-align:center}
+@media (max-width:760px){.intro .note{white-space:normal;font-size:16px;text-align:left;word-break:keep-all;padding:16px}}
+.intro .lead2{margin:0 0 2px}
+.intro .lead2 + .form{margin-top:44px}
+.hud-row,.meter{display:none}
+.hud{padding-bottom:6px;margin-bottom:12px}
+.big2{font-family:var(--f);font-size:18pt;font-weight:700}
+.sc p{line-height:1.8;font-size:18pt;font-weight:700}
+.sc .qt{font-size:18pt}
+.sq{font-size:18pt}
+.qo{font-size:18pt;line-height:1.6}
+</style>
+</head>
+<body>
+<main>
+<div class="hud hidden" id="hud">
+  <div class="me" id="me"></div>
+  <div class="hud-row"><span>감염 확산 지수 <b id="sp">20%</b></span><span>열쇠 <b id="cnt">0개</b></span><span>경과 <b id="tm">0:00</b></span></div>
+  <div class="meter" role="progressbar" aria-label="감염 확산 지수" aria-valuemin="0" aria-valuemax="100" id="mt"><i id="bar"></i></div>
+</div>
+
+<section id="v-intro" class="intro">
+  <div class="kicker">우리학교 감염병 대응 모의훈련</div>
+  <h1 class="hero">교실 문이 잠겼습니다.<br>지침으로 열고 나오세요.</h1>
+  <p class="lead2">감염병 위기경보가 '경계' 단계로 올라갔습니다. 지역사회 전파가 우려되는 가운데 학교에도 의심환자가 나타났습니다.</p>
+  <p class="lead2">조직도에서 내 직책을 고르면, 그 자리에서 마주칠 장면 5개가 차례로 열립니다. 매번 바른 조치를 골라야 다음 방으로 넘어갑니다.</p>
+  <div class="form">
+    <label for="nm">이름</label>
+    <input id="nm" type="text" maxlength="10" autocomplete="name">
+    <div class="err" id="nerr" aria-live="polite"></div>
+  </div>
+  <button class="enter" id="start">모의훈련</button>
+  <p class="note">기록은 학교 훈련 결과 시트에 저장됩니다.</p>
+</section>
+
+<section id="v-brief" class="hidden">
+  <div class="bcard">
+    <div class="bmeta">질병관리청 → 교육부 → 관할 교육지원청 → 우리학교 · 10월 셋째 주 월요일 07:30</div>
+    <h2 class="bh">해외에서 번진 「신종 바이러스성 폐렴(가칭 NVP-26)」가 국내에 들어와 지역사회로 퍼지고 있습니다. 국가 감염병 위기경보가 ‘경계’로 올라갔습니다.</h2>
+    <p class="bp">인플루엔자 유행주의보도 이미 발령된 상태라 독감과 증상만으로는 구분하기 어렵습니다. 최근 14일 안에 유행국을 다녀왔거나 확진자와 접촉했는지가 판단의 열쇠입니다.</p>
+  </div>
+  <dl class="btab">
+    <div><dt>분류</dt><dd>제1급 감염병(신종감염병증후군) · 의심만으로도 보건소 즉시 신고</dd></div>
+    <div><dt>증상</dt><dd>38°C 이상 발열, 기침, 숨가쁨. 일부 설사·근육통</dd></div>
+    <div><dt>전파</dt><dd>비말(침방울)과 밀접 접촉. 증상 직전부터 전파 가능</dd></div>
+    <div><dt>잠복기</dt><dd>2~14일(평균 5일) → 최대 잠복기 14일</dd></div>
+    <div><dt>위험군</dt><dd>천식 등 기저질환자, 면역저하자, 임신부</dd></div>
+    <div><dt>치료·백신</dt><dd>아직 없음. 증상에 따른 치료만 가능</dd></div>
+  </dl>
+  <p class="bnote">훈련용 가상 감염병입니다. 실제 대응은 그때 방역당국이 내리는 지침을 따릅니다. 대응 절차는 2026 학교 감염병 예방·관리 계획과 교육부 매뉴얼(제3차 개정판), 모의훈련 교재(메르스 시나리오)를 기준으로 했습니다.</p>
+  <button class="enter" id="openorg">학교 감염병 관리조직 열기</button>
+</section>
+
+<section id="v-map" class="hidden">
+  <h2>우리학교 감염병 관리조직</h2>
+  <p style="color:var(--muted);margin:6px 0 16px">선생님이 맡은 직책을 누르면 업무를 볼 수 있고, 입장하기를 누르면 방으로 들어갑니다.</p>
+  <div class="ch" id="plan"></div>
+</section>
+
+<section id="v-stage" class="hidden"><div class="card" id="panel"></div></section>
+
+<section id="v-end" class="hidden"><div class="card" id="endcard"></div></section>
+</main>
+
+<script>
+const Q=(q,o,e)=>({q,o,e});
+const S=[
+{id:'a',room:'교실 및 교과교실',sub:'발생감시팀',time:'09:10',scn:'2학년 3반 학생 3명이 열과 기침을 호소합니다. 어제부터 같은 증상으로 결석한 학생도 2명 있습니다.',
+ hint:'발생감시팀의 업무는 (의심)환자의 신속한 파악과 밀접접촉자 파악입니다.',
+ done:'발생감시팀은 (의심)환자와 밀접접촉자를 빠르게 파악해 대응의 출발점을 만듭니다.',
+ qs:[
+ Q('담임교사가 열과 기침이 있는 학생 3명을 발견했습니다. 발생감시팀의 담임교사가 먼저 할 일은?',['증상이 있는 학생이 더 있는지 신속히 파악한다','학부모 전체에게 상황을 전파한다','교실 바닥과 책상을 소독한다'],'환자 파악은 발생감시팀 업무입니다. 학부모 전파는 학사관리팀, 소독은 행정지원팀의 몫입니다.'),
+ Q('증상 학생 3명과 같은 모둠에서 급식과 쉬는 시간을 함께한 친구들은 누구로 분류해 파악해야 할까요?',['밀접접촉자','등교중지 학생','협력기관 담당자'],'발생감시팀은 (의심)환자뿐 아니라 밀접접촉자도 파악합니다.'),
+ Q('어제부터 결석한 2명도 같은 증상이라는 사실을 알게 되었습니다. 알맞은 조치는?',['결석 학생도 의심환자로 보고 파악해 팀에 공유한다','출결 처리만 하고 넘어간다','언론 문의에 대비해 답변을 만든다'],'결석 중인 학생도 의심환자 파악 범위에 들어갑니다. 정보를 빠르게 공유해야 합니다.'),
+ Q('발생감시팀을 이끄는 책임자와 구성원으로 알맞은 것은?',['생활안전부장, 담임·전담교사, 보건교사','행정실장, 행정실 직원','교무부장, 교감'],'발생감시팀은 생활안전부장이 팀장이고, 담임·전담교사와 보건교사가 함께합니다.'),
+ Q('전담교사가 수업 중 열이 나는 학생을 발견했습니다. 발생감시팀 구성원으로서 할 일은?',['증상 학생을 파악해 팀에 알린다','예산 및 행정을 지원한다','언론 보도에 대응한다'],'담임·전담교사는 수업 중에도 (의심)환자를 발견하고 파악하는 발생감시팀 구성원입니다. 예산은 행정지원팀, 언론 대응은 교감의 업무입니다.')]},
+{id:'b',room:'보건실',sub:'예방관리팀',time:'09:40',scn:'증상 학생들이 보건실에서 귀가를 기다리고 있습니다. 보건소가 역학조사를 위해 학교에 연락했습니다.',
+ hint:'예방관리팀의 업무는 보건교육, (의심)환자·접촉자 관리, 유행 확산 방지, 외부기관 역학조사 협조입니다.',
+ done:'예방관리팀은 교육과 관리로 확산을 막고, 역학조사 때 보건소와 협력합니다.',
+ qs:[
+ Q('보건소에서 역학조사를 나왔습니다. 예방관리팀이 할 일은?',['조사에 협조한다','조사 내용을 언론에 설명한다','결석 학생의 출결을 처리한다'],'외부기관 역학조사 시 협조는 예방관리팀 업무입니다. 언론 대응은 교감, 출결은 학사관리팀입니다.'),
+ Q('이번 주 모든 학급에서 하면 좋은 예방 활동은?',['손 씻기, 기침 예절 등 위생수칙 보건교육','방역 예산 편성','교사 공백 시간표 조정'],'위생수칙 등 보건교육은 예방관리팀의 대표 업무입니다.'),
+ Q('의심 증상 학생이 보건실에서 귀가를 기다립니다. 예방관리팀이 하는 일은?',['(의심)환자로서 증상을 살피며 관리한다','등교중지 행정 처리를 한다','학부모 전체에게 안내 문자를 보낸다'],'(의심)환자 관리는 예방관리팀, 행정 처리와 학부모 전파는 학사관리팀입니다.'),
+ Q('유행 확산을 막기 위해 예방관리팀이 하는 일은?',['접촉자를 관리하며 확산을 방지한다','수업 결손을 보충한다','소독약을 구매한다'],'환자와 접촉자를 관리하는 것이 유행 확산 방지로 이어집니다.'),
+ Q('담임교사가 예방관리팀 구성원으로서 할 수 있는 일은?',['학급에서 위생수칙을 교육하고 증상 학생과 접촉자를 관리한다','출결 통계를 작성한다','위생시설을 보수한다'],'담임·전담교사는 보건교사와 함께 예방관리팀에서 교육과 관리를 맡습니다.')]},
+{id:'c',room:'교무부장',sub:'학사관리팀',time:'10:30',scn:'진료를 받은 학생들이 등교중지 대상이 되었습니다. 담임교사는 환자 대응으로 교실을 비워야 하고, 학부모 문의가 늘고 있습니다.',
+ hint:'학사관리팀의 업무는 수업·출결 관리, 교사 공백 조치, 등교중지 행정 처리, 가정학습·생활 관리, 학부모 상황 전파입니다.',
+ done:'학사관리팀은 감염병 상황에서도 수업과 출결, 학생 생활, 학부모 소통이 이어지게 합니다.',
+ qs:[
+ Q('담임교사가 환자 대응으로 교실을 비우게 됩니다. 학사관리팀의 조치는?',['교사 공백에 대한 조치를 한다','방역 소독을 실시한다','역학조사에 협조한다'],'(의심)환자 대응으로 생기는 교사 공백 조치는 학사관리팀 업무입니다.'),
+ Q('의심 학생 3명이 등교중지가 되었습니다. 학사관리팀이 할 일은?',['등교중지 학생에 대한 행정 처리를 한다','증상을 살피며 환자를 관리한다','손 소독제를 구입한다'],'등교중지 학생의 행정 처리는 학사관리팀 업무입니다.'),
+ Q('등교중지 기간 중 학생들을 위해 학사관리팀이 챙길 일은?',['가정학습과 생활 관리','언론 보도 대응','밀접접촉자 파악'],'등교중지나 휴업·휴교 시 학생의 가정학습과 생활 관리도 학사관리팀이 맡습니다.'),
+ Q('학부모 문의가 폭주합니다. 학부모 대상 상황 전파를 맡은 팀은?',['학사관리팀','행정지원팀','발생감시팀'],'학부모 대상 상황 전파는 학사관리팀(교무부장, 담임·전담교사)의 업무입니다.'),
+ Q('학사관리팀의 평소 핵심 업무로 알맞은 것은?',['수업 및 출결 관리','위생시설 관리','보건교육'],'감염병 상황에서도 수업과 출결 관리는 학사관리팀이 계속 책임집니다.')]},
+{id:'d',room:'행정실',sub:'행정지원팀',time:'11:00',scn:'교실과 공용 공간 소독이 필요하고, 화장실 비누와 손 소독제가 부족합니다.',
+ hint:'행정지원팀의 업무는 위생시설 관리, 방역·소독 활동, 예산 및 행정 지원입니다.',
+ done:'행정지원팀은 시설, 소독, 예산으로 다른 팀이 일할 수 있게 뒷받침합니다.',
+ qs:[
+ Q('교실과 복도 손잡이를 소독해야 합니다. 맡을 팀은?',['행정지원팀','학사관리팀','발생감시팀'],'방역·소독 활동은 행정지원팀(행정실장, 행정실 직원)의 업무입니다.'),
+ Q('화장실 비누와 손 소독제가 떨어졌습니다. 행정실의 역할은?',['위생시설을 점검하고 관리한다','학부모에게 안내 문자를 보낸다','접촉자 명단을 작성한다'],'위생시설 관리는 행정지원팀 업무입니다.'),
+ Q('방역물품을 긴급 구입해야 합니다. 필요한 지원은?',['예산 및 행정 지원','등교중지 행정 처리','역학조사 협조'],'물품 구입에 필요한 예산과 행정 처리는 행정지원팀이 지원합니다.'),
+ Q('행정지원팀 업무를 모두 맞게 적은 것은?',['위생시설 관리, 방역·소독 활동, 예산 및 행정 지원','수업·출결 관리, 환자 파악, 보건교육','언론 대응, 대외홍보, 정책 판단'],'나머지 선택지는 각각 다른 팀과 교감의 업무입니다.'),
+ Q('다음 중 행정지원팀의 업무가 아닌 것은?',['교사 공백에 대한 조치','방역·소독 활동','예산 지원'],'교사 공백 조치는 학사관리팀 업무입니다.')]},
+{id:'e',room:'교장실',sub:'학교장',time:'11:30',scn:'집단 발생 우려가 커지고 있습니다. 학교 전체를 이끌고 외부 기관에 알려야 하는 상황입니다.',
+ hint:'학교장의 업무는 지휘·통제, 조정, 보고 및 신고입니다.',
+ done:'학교장은 감염병 대응 전체를 총괄하며 지휘하고, 팀 간 업무를 조정하며, 외부 기관에 보고·신고합니다.',
+ qs:[
+ Q('학생감염병관리조직 전체를 총괄하는 사람은?',['학교장','교감','보건교사'],'학교장이 감염병 관리조직을 총괄합니다.'),
+ Q('발생감시팀과 학사관리팀의 대응이 엇갈려 혼선이 생겼습니다. 학교장이 할 일은?',['팀 간 업무를 조정한다','직접 환자를 파악한다','위생시설을 점검한다'],'조정은 학교장 업무입니다. 환자 파악은 발생감시팀, 위생시설 관리는 행정지원팀의 몫입니다.'),
+ Q('집단 발생이 확인되어 교육지원청과 보건소에 알려야 합니다. 학교장의 역할은?',['보고 및 신고','보건교육','수업 및 출결 관리'],'외부 기관에 대한 보고와 신고는 학교장이 맡습니다.'),
+ Q('상황이 급변해 즉각 대응 지침을 내려야 합니다. 학교장의 역할은?',['상황을 지휘하고 통제한다','예산 집행을 지원한다','언론 보도에 대응한다'],'지휘와 통제는 학교장 업무입니다. 예산 지원은 행정지원팀, 언론 대응은 교감의 몫입니다.'),
+ Q('학교장의 업무를 알맞게 묶은 것은?',['지휘·통제, 조정, 보고 및 신고','위기 상황진단, 대책논의, 대외홍보','수업·출결 관리, 학부모 안내'],'두 번째 보기는 교감, 세 번째 보기는 학사관리팀의 업무입니다.')]},
+{id:'f',room:'교감실',sub:'교감',time:'11:40',scn:'기자가 학교로 문의 전화를 걸어옵니다. 현재 상황이 어느 정도 위기인지 판단하고 대책을 논의해야 합니다.',
+ hint:'교감의 업무는 위기 상황진단·정책 판단, 대책논의, 언론 보도 대응, 대외홍보입니다.',
+ done:'교감은 상황을 진단해 정책을 판단하고, 대책을 논의하며, 언론과 외부에 학교 입장을 알립니다.',
+ qs:[
+ Q('현재 상황이 얼마나 위급한지 진단하고 정책을 판단하는 사람은?',['교감','보건교사','행정실 직원'],'위기 상황진단과 정책 판단은 교감 업무입니다.'),
+ Q('각 팀장이 모여 앞으로의 대책을 논의합니다. 교감의 역할은?',['위기 상황을 진단하고 대책을 논의한다','접촉자를 관리한다','방역 예산을 집행한다'],'대책논의는 교감이 맡습니다. 접촉자 관리는 예방관리팀, 예산은 행정지원팀의 몫입니다.'),
+ Q('기자가 전화로 학교 상황을 묻습니다. 누가 응대해야 할까요?',['교감','담임교사','영양교사'],'언론 보도에 대한 대응은 교감 업무입니다.'),
+ Q('학교의 감염병 상황과 대응을 외부에 정확히 알리는 대외홍보를 맡은 사람은?',['교감','교무부장','행정실장'],'대외홍보는 교감 업무입니다. 학부모 대상 안내는 학사관리팀이 맡습니다.'),
+ Q('교감의 업무를 알맞게 묶은 것은?',['위기 상황진단·정책 판단, 대책논의, 언론 보도 대응, 대외홍보','지휘·통제, 조정, 보고 및 신고','위생시설 관리, 방역·소독 활동'],'두 번째 보기는 학교장, 세 번째 보기는 행정지원팀의 업무입니다.')]},
+{id:'g',room:'2학년 3반 교실',sub:'담임교사',time:'09:10',stage:'대응 제1단계 · 의심환자 발생',quote:'“선생님, 저 어제부터 열이 났어요. 짝꿍도 어제 결석했어요.”',scn:'2학년 3반 담임교사입니다. 1교시 직전, 학생 몇 명이 열과 기침을 호소합니다. 곧 학부모 문의도 시작될 것 같습니다.',
+ hint:'담임교사는 의심환자·밀접접촉자 파악(발생감시팀), 위생수칙 교육과 환자·접촉자 관리(예방관리팀), 출결 관리와 학부모 안내(학사관리팀)에 참여합니다.',
+ done:'담임교사는 학급에서 환자를 가장 먼저 발견하고, 예방 교육과 출결, 학부모 소통까지 이어가는 현장의 핵심입니다.',
+ qs:[
+ Q('1교시 직전 학생이 열과 기침을 호소합니다. 담임교사가 먼저 할 일은?',['증상이 있는 학생을 파악해 보건교사 등 팀에 알린다','방역 예산을 편성한다','언론에 상황을 설명한다'],'담임교사는 발생감시팀 구성원으로 (의심)환자를 신속히 파악합니다.'),
+ Q('증상 학생과 가까이 지낸 친구들도 확인해야 합니다. 이 일은 무엇일까요?',['밀접접촉자 파악','방역·소독 활동','등교중지 행정 처리'],'밀접접촉자 파악은 발생감시팀 업무이며 담임교사가 함께합니다.'),
+ Q('학급 전체에 손 씻기와 기침 예절을 지도합니다. 담임교사가 하는 이 일은?',['위생수칙 보건교육(예방관리팀)','위생시설 관리','대외홍보'],'보건교육은 예방관리팀 업무이고 담임교사도 이 팀의 구성원입니다.'),
+ Q('의심 학생이 귀가해 등교중지가 되었습니다. 담임교사가 학사관리팀 구성원으로서 챙길 일은?',['출결 관리와 등교중지 학생의 가정학습·생활 관리','언론에 학교 상황 발표','방역 예산 집행'],'수업·출결 관리와 가정학습·생활 관리는 학사관리팀 업무입니다.'),
+ Q('학부모 문의가 늘어납니다. 담임교사의 역할은?',['학부모 대상 상황 전파에 참여한다','지역 언론 인터뷰에 응한다','교육청에 직접 신고한다'],'학부모 대상 상황 전파는 학사관리팀 업무입니다. 언론은 교감, 보고·신고는 학교장이 맡습니다.')]},
+{id:'h',room:'전담교실',sub:'전담교사',time:'10:10',stage:'대응 제1단계 · 수업 중 발견',quote:'“선생님, 머리가 아프고 으슬으슬해요.”',scn:'전담 수업 중 한 학생이 기침을 하며 열이 있어 보입니다. 이 학급을 매일 만나지는 않아 더 세심하게 살펴야 합니다.',
+ hint:'전담교사는 발생감시팀 구성원으로, 수업 중 (의심)환자를 발견·파악하고 팀에 알립니다.',
+ done:'전담교사는 수업 중에 환자를 발견해 발생감시팀에 빠르게 연결하는 역할을 합니다.',
+ qs:[
+ Q('수업 중 열이 나는 학생을 발견했습니다. 전담교사가 속한 팀은?',['발생감시팀','행정지원팀','학사관리팀'],'발생감시팀은 담임, 보건교사, 전담교사로 구성됩니다.'),
+ Q('전담교사가 먼저 할 일은?',['증상 학생을 파악해 담임과 보건교사에게 알린다','학부모에게 등교중지를 직접 안내한다','교실을 직접 방역한다'],'환자 파악과 공유가 우선입니다. 학부모 안내는 학사관리팀, 방역은 행정지원팀의 몫입니다.'),
+ Q('이 학생이 오늘 누구와 가까이 지냈는지 확인하는 일은?',['밀접접촉자 파악','예산 지원','대외홍보'],'밀접접촉자 파악은 발생감시팀 업무입니다.'),
+ Q('발생감시팀의 업무로 알맞은 것은?',['(의심)환자의 신속한 파악, 밀접접촉자 파악','보건교육, 역학조사 협조','위생시설 관리, 예산 지원'],'나머지는 각각 예방관리팀과 행정지원팀의 업무입니다.'),
+ Q('발생감시팀의 팀장은?',['생활안전부장','교무부장','행정실장'],'발생감시팀장은 생활안전부장입니다.')]},
+{id:'i',room:'상담실',sub:'전문상담교사',time:'10:40',stage:'대응 제2단계 · 심리지원',quote:'“저 때문에 반 친구들도 아픈 건가요?”',scn:'증상으로 귀가한 학생이 불안해하고, 같은 반 친구들도 감염에 대한 걱정을 이야기합니다.',
+ hint:'전문상담교사는 예방관리팀 구성원으로, 환자·접촉자 관리와 심리지원을 맡습니다.',
+ done:'전문상담교사는 예방관리팀에서 환자와 접촉자의 마음을 살피며 확산 방지를 돕습니다.',
+ qs:[
+ Q('전문상담교사가 속한 팀은?',['예방관리팀','학사관리팀','행정지원팀'],'예방관리팀은 보건교사, 담임교사, 전문상담교사로 구성됩니다.'),
+ Q('불안해하는 학생과 접촉자에게 필요한 지원은?',['심리적 안정을 돕는 심리지원','방역 예산 편성','등교중지 행정 처리'],'예방관리팀에서 전문상담교사는 심리지원을 맡습니다.'),
+ Q('예방관리팀의 팀장은?',['보건교사','교무부장','생활안전부장'],'예방관리팀장은 보건교사입니다.'),
+ Q('예방관리팀 업무로 알맞은 것은?',['보건교육, (의심)환자·접촉자 관리, 역학조사 협조','수업·출결 관리, 학부모 안내','방역·소독, 위생시설 관리'],'나머지는 각각 학사관리팀과 행정지원팀의 업무입니다.'),
+ Q('보건소가 역학조사를 나왔을 때 예방관리팀이 할 일은?',['조사에 협조한다','언론 문의에 응대한다','소독 약품을 구매한다'],'외부기관 역학조사 협조는 예방관리팀 업무입니다.')]},
+{id:'j',room:'급식실',sub:'영양교사',time:'11:00',stage:'대응 제4단계 · 급식 방역',quote:'“급식실 식탁과 배식대는 어떻게 관리하나요?”',scn:'급식실에서는 많은 학생이 같은 시간에 식사합니다. 감염병 확산을 막기 위해 급식 방역을 강화해야 합니다.',
+ hint:'영양교사는 행정지원팀 구성원으로, 급식 방역과 위생시설 관리, 방역·소독 활동을 지원합니다.',
+ done:'영양교사는 급식실의 방역과 위생을 책임지며 행정지원팀과 함께 확산을 막습니다.',
+ qs:[
+ Q('영양교사가 속한 팀은?',['행정지원팀','발생감시팀','학사관리팀'],'행정지원팀은 행정실장, 행정실 직원, 영양교사로 구성됩니다.'),
+ Q('급식실 식탁과 배식대를 소독하는 일은?',['방역·소독 활동','보건교육','학부모 안내'],'방역·소독 활동은 행정지원팀 업무입니다.'),
+ Q('급식실 손 씻는 곳의 비누와 소독제를 점검하는 일은?',['위생시설 관리','환자 파악','정책 판단'],'위생시설 관리는 행정지원팀 업무입니다.'),
+ Q('급식 방역 물품 구입 비용이 필요합니다. 영양교사는 어떻게 할까요?',['행정실장과 협력해 예산 및 행정 지원을 받는다','학사관리팀에 예산을 요청한다','발생감시팀에 예산을 요청한다'],'예산 및 행정 지원은 행정지원팀이 맡습니다.'),
+ Q('행정지원팀의 팀장은?',['행정실장','교감','보건교사'],'행정지원팀장은 행정실장입니다.')]}
+];
+const X=[['대응 제1단계 · 의심환자 발생','“어제부터 열이 나고 기침이 계속 나요. 옆자리 친구도 어제 결석했어요.”'],['대응 제2단계 · 예방과 환자 관리','“보건소에서 역학조사를 나온다고 연락이 왔어요.”'],['대응 제3단계 · 등교중지와 학사 운영','“우리 아이는 언제까지 학교에 못 가나요?”'],['대응 제4단계 · 방역과 행정 지원','“화장실에 비누도 손 소독제도 다 떨어졌어요.”'],['대응 제5단계 · 지휘와 보고','“선생님, 집단 발생으로 봐야 하나요? 어디까지 알려야 하죠?”'],['대응 제6단계 · 판단과 대외 소통','“기자입니다. 학교 감염병 상황을 확인하고 싶습니다.”']];
+S.forEach((r,j)=>{if(X[j]){r.stage=X[j][0];r.quote=X[j][1]}});
+const STG=['경계 단계 · 상황 발생','경계 단계 · 초기 조치','경계 단계 · 확산 방지','경계 단계 · 보고와 협력','경계 단계 · 상황 정리'];
+const hm=(t,k)=>{let [h,m]=t.split(':').map(Number);m+=k*8;h+=Math.floor(m/60);m%=60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')};
+const SC={
+a:[["월요일 오전 8시 50분, 생활안전부장입니다. 2학년 3반 담임교사가 서윤, 민준, 하준 세 학생이 38.7도 발열과 기침 증상을 보인다고 알려 옵니다. 서윤이는 책상에 엎드려 있다고 합니다.","“부장님, 저희 반 세 명이 열이 나고 기침을 해요.”"],
+["담임교사가 세 학생이 지난 금요일 같은 모둠으로 급식을 먹고 쉬는 시간에도 붙어 지냈다고 전합니다. 같은 모둠에는 지호, 유나, 도윤도 있습니다.","“저희 모둠은 점심도 같이 먹었어요.”"],
+["출석부를 확인하니 어제부터 결석한 학생 2명의 사유가 모두 발열입니다. 어제 저녁 한 학부모가 아이가 열이 난다고 전화를 주셨습니다.","“어제부터 열이 나서 오늘도 학교에 못 갔어요.”"],
+["대응회의가 열렸습니다. 새로 부임한 교사가 발생감시팀은 누가 이끌고 누가 함께하는지 묻습니다.","“발생감시팀은 누가 이끌고 누가 함께하죠?”"],
+["2교시 과학실 전담교사가 다른 반 학생이 얼굴이 붉고 기침을 계속한다고 알려 옵니다. 그 반은 전담교사가 일주일에 한 번만 만납니다.","“부장님, 다른 반 학생도 몸이 안 좋아 보여요.”"]],
+b:[['오전 9시 40분, 관할 보건소 담당자가 학교를 방문했습니다. 증상 학생 명단과 증상 시작 시각, 결석 현황을 확인하고 싶다고 합니다.','“학생 명단과 증상 발생 시각을 확인하고 싶습니다.”'],
+['이번 주 모든 학급에 예방 활동을 하려 합니다. 점심 직전 손 씻는 시간에 아이들이 물만 묻히고 나옵니다.','“손은 언제, 어떻게 씻어야 하나요?”'],
+['보건실 침대에 서윤이가 누워 있습니다. 체온은 38.7도이고 어지럽다고 합니다. 보호자가 오기까지 약 40분이 남았습니다.','“선생님, 아직 어지럽고 열이 있어요.”'],
+['서윤이와 같은 모둠 친구 유나가 보건실에 와서 목이 칼칼하다고 합니다. 아직 열은 없습니다.','“저도 목이 조금 칼칼해요.”'],
+['2학년 3반 담임교사가 보건실에 들러 우리 반에서 무엇을 하면 되는지 묻습니다. 교실 창문은 닫혀 있고 마스크를 쓴 학생은 몇 명뿐입니다.','“우리 반에서는 무엇부터 하면 될까요?”']],
+c:[['오전 10시 30분, 담임교사가 서윤이의 귀가를 돕고 보호자와 상담하느라 교실을 비워야 합니다. 2학년 3반은 3교시 국어 수업이 남아 있습니다.','“선생님이 안 계시면 우리 수업은 어떻게 되나요?”'],
+['병원에서 진료를 받은 학생 3명이 의사 소견에 따라 5일간 등교중지가 되었다는 연락이 왔습니다. 출결 처리가 필요합니다.','“병원에서 학교에 못 가게 하셨어요.”'],
+['등교중지 5일 동안 학생들은 집에 있어야 합니다. 학부모가 수업 진도와 숙제는 어떻게 하느냐고 묻습니다.','“집에서 공부는 어떻게 하나요?”'],
+['교무실 전화가 30분 사이에 12통 울렸습니다. 같은 학년 학부모들이 우리 아이 반에도 환자가 있는지 묻습니다.','“우리 아이 반에도 환자가 있나요?”'],
+['일부 교사가 감염병 상황이니 오늘은 수업과 출결 관리를 잠시 미뤄도 되는지 묻습니다.','“오늘 수업과 출결은 평소처럼 진행하나요?”']],
+d:[['환자가 머문 2학년 3반 교실과 복도 손잡이, 계단 난간을 오늘 안에 소독해야 합니다. 담임교사가 소독은 누가 하는지 묻습니다.','“어디부터 소독하면 될까요?”'],
+['점심시간 직후 학생이 와서 3층 화장실에 비누도 손 소독제도 없다고 알려 왔습니다.','“선생님, 화장실에 비누가 없어요.”'],
+['방역 업체에 연락해 보니 마스크와 소독제가 이틀 치만 남았습니다. 긴급 구입에는 예산 품의와 계약 절차가 필요합니다.','“마스크와 소독제가 곧 바닥나요.”'],
+['조직도 점검 회의에서 새로 온 행정실 직원이 우리 팀이 맡는 일이 정확히 무엇인지 묻습니다.','“행정실이 맡는 일이 정확히 무엇이죠?”'],
+['업무 분담표를 점검하다 보니 행정실이 맡지 않는 업무가 섞여 있는지 확인해야 합니다.','“이건 우리 팀 일이 맞나요?”']],
+e:[['오전 11시 30분, 의심환자가 5명으로 늘었습니다. 교직원들이 최종 결정은 누가 하는지 묻습니다.','“최종 책임은 누구에게 있나요?”'],
+['발생감시팀은 즉시 귀가 조치를, 학사관리팀은 수업을 마친 뒤 귀가를 요청해 지침이 서로 다릅니다. 현장이 혼란스럽습니다.','“팀마다 말이 달라 현장이 혼란스러워요.”'],
+['의심환자가 5명으로 늘어 집단 발생이 우려됩니다. 관할 교육지원청과 보건소에 공식적으로 알려야 합니다.','“교육지원청과 보건소에 어떻게 연락하죠?”'],
+['오후 1시 전교생 급식 여부를 정해야 합니다. 시간이 30분밖에 없어 즉각 대응 지침이 필요합니다.','“지금 바로 결정이 필요합니다.”'],
+['직책별 업무 정리 회의에서 신규 교직원이 학교장의 업무를 정확히 알고 싶어 합니다.','“학교장 업무는 무엇이죠?”']],
+f:[['집단 발생 가능성이 커져 휴업까지 고려할지 논의 중입니다. 현재 상황이 얼마나 위급한지 진단이 필요합니다.','“휴업까지 고려해야 하나요?”'],
+['각 팀장이 교감실에 모였습니다. 팀별로 무엇을 더 해야 할지 대책을 논의합니다.','“팀별로 무엇을 더 해야 할까요?”'],
+['낮 12시 10분, 지역 기자가 학교 대표번호로 전화해 감염병 환자가 나왔는지 묻습니다.','“기자입니다. 감염병 환자가 나왔나요?”'],
+['학부모 모임과 지역 커뮤니티에 학교 소문이 퍼져 불안이 커지고 있습니다. 학교의 대응을 정확히 알려야 합니다.','“학부모와 지역 주민이 불안해합니다.”'],
+['업무 정리 회의에서 교감의 업무를 확인하려 합니다.','“교감 업무는 무엇인가요?”']],
+g:[['월요일 1교시 직전, 2학년 3반 담임교사입니다. 민준이가 열이 나고 기침을 합니다. 짝꿍도 어제 결석했습니다.','“선생님, 저 어제부터 열이 났어요.”'],
+['민준이와 같은 모둠 친구들이 쉬는 시간마다 함께 놀았다고 합니다. 이 친구들도 확인해야 합니다.','“저 아픈 친구랑 같은 모둠이에요.”'],
+['점심 전, 학급 26명 중 여러 명이 손을 물만 묻히고 나옵니다. 기침할 때 손으로 입을 막는 학생도 많습니다.','“손은 어떻게 씻어야 해요?”'],
+['민준이는 병원 진료 후 5일간 등교중지 판정을 받았습니다. 학부모가 숙제와 수업 자료는 어떻게 받느냐고 묻습니다.','“병원에서 며칠 쉬라고 했어요.”'],
+['오후 4시, 학급 학부모 대화방에 문의가 이어집니다. 우리 아이 반 상황이 어떤지 알려 달라고 합니다.','“우리 아이 반 상황이 어떤가요?”']],
+h:[['4교시 과학실 수업 중 5학년 2반 학생이 기침과 오한을 호소합니다. 전담교사는 이 반 담임이 아닙니다.','“선생님, 으슬으슬 추워요.”'],
+['수업 중이라 담임교사는 교실에 없고, 학생은 점점 힘들어 보입니다. 다른 학생들은 실험을 계속하고 있습니다.','“선생님, 머리가 어지러워요.”'],
+['이 학생이 오늘 아침부터 누구와 함께 있었는지 확인하려 합니다. 쉬는 시간에는 다른 반 친구들과 놀았다고 합니다.','“쉬는 시간엔 친구들과 같이 있었어요.”'],
+['발생감시팀 회의에서 신규 전담교사가 우리 팀이 하는 일이 정확히 무엇인지 묻습니다.','“우리 팀은 무슨 일을 하나요?”'],
+['전담교사가 발견한 학생의 상황을 팀에 보고해야 합니다. 누구에게 보고해야 하는지 팀장을 확인합니다.','“보고는 누구에게 해야 하나요?”']],
+i:[['귀가한 민준이 소식을 듣고 같은 반 학생이 상담실을 찾아와 눈물을 보입니다. 전문상담교사는 어느 팀에서 이 일을 맡는지 확인하려 합니다.','“저 때문에 반 친구들도 아픈 건가요?”'],
+['같은 반 친구 여러 명이 나도 걸리면 어떡하느냐며 불안을 호소하고 상담을 신청합니다.','“저도 걸리면 어떡해요?”'],
+['상담 일정을 조율하려고 팀장과 연락해야 합니다. 예방관리팀을 이끄는 사람은 누구일까요?','“우리 팀을 이끄는 분은 누구죠?”'],
+['새 업무 분장표를 만드는 중입니다. 예방관리팀의 업무를 정확히 적어야 합니다.','“우리 팀은 정확히 무엇을 하나요?”'],
+['보건소 역학조사관이 학교에 연락해 자료 협조를 요청했습니다.','“자료 협조를 부탁드립니다.”']],
+j:[['오전 11시, 곧 400여 명이 급식을 먹습니다. 영양교사는 감염병 대응에서 자신이 어느 팀에 속하는지 확인하려 합니다.','“오늘도 급식 먹어도 되나요?”'],
+['급식 전 식탁과 배식대를 소독해야 합니다. 조리원이 소독은 누가 하는지 묻습니다.','“식탁은 누가 닦나요?”'],
+['급식실 입구 손 씻는 곳의 비누가 거의 떨어졌고 소독제 펌프도 고장이 났습니다.','“비누가 거의 없어요.”'],
+['급식 방역을 위해 소독제와 비닐장갑을 추가로 사야 합니다. 비용 처리가 필요합니다.','“소독제를 더 사야 해요.”'],
+['행정지원팀 회의에서 급식 방역 상황을 보고하려 합니다. 팀장이 누구인지 확인해야 합니다.','“팀장님은 누구세요?”']]};
+const QN={
+a:[{"q": "위기경보가 경계 단계로 올라 지역사회 전파가 우려됩니다. 담임교사의 보고를 받은 생활안전부장이 발생감시팀장으로서 가장 먼저 할 일은?", "o": ["증상 학생이 더 있는지 신속히 파악해 정보를 모은다", "하루 정도 지켜본 뒤 판단한다", "학급 전체에 문자로 상황을 알린다"], "e": "경계 단계에서는 의심증상 파악과 공유가 출발점입니다. 지켜보기만 하면 신속한 파악에서 멀어지고, 학부모 전파는 학사관리팀의 업무입니다."},
+{"q": "경계 단계에서는 접촉 범위를 빠르게 좁혀야 합니다. 증상 학생과 급식과 쉬는 시간을 함께한 지호, 유나, 도윤은 어떻게 분류해야 할까요?", "o": ["밀접접촉자로 보고 명단을 파악한다", "증상이 없으니 파악하지 않는다", "등교중지 학생으로 처리한다"], "e": "밀접접촉자 파악은 발생감시팀 업무입니다. 증상이 없어도 접촉 사실이 있으면 파악 대상입니다."},
+{"q": "결석 중인 학생 2명이 같은 발열 증상이라는 사실을 알게 되었습니다. 발생감시팀의 조치는?", "o": ["의심환자로 보고 파악해 팀에 공유한다", "출결 처리만 하고 넘어간다", "결석 사유를 학급 전체에 알린다"], "e": "결석 학생도 (의심)환자 파악 범위입니다. 경계 단계에서는 정보를 빨리 모아 팀이 함께 봐야 합니다."},
+{"q": "대응회의에서 발생감시팀 구성을 확인합니다. 알맞은 것은?", "o": ["생활안전부장(팀장), 담임·전담교사, 보건교사", "교무부장(팀장), 담임교사", "행정실장(팀장), 행정실 직원"], "e": "발생감시팀은 생활안전부장이 이끌고 담임·전담교사와 보건교사가 함께합니다."},
+{"q": "과학실 수업 중 다른 반 학생이 기침을 하고 얼굴이 붉어졌다는 전담교사의 보고입니다. 생활안전부장의 조치는?", "o": ["의심환자로 보고 파악해 담임교사·보건교사와 정보를 공유한다", "수업이 끝날 때까지 지켜본다", "과학실 소독을 직접 지시한다"], "e": "전담교사가 수업 중 발견한 (의심)환자도 발생감시팀이 파악해 공유합니다. 소독은 행정지원팀의 몫입니다."}],
+b:[{"q": "경계 단계라 보건소의 역학조사가 이어지고 있습니다. 학교를 찾은 담당자가 명단과 증상 시작 시각을 요청합니다. 예방관리팀의 역할은?", "o": ["조사에 협조한다", "조사 내용을 언론에 직접 설명한다", "자료 제공을 보류한다"], "e": "외부기관의 역학조사 시 협조는 예방관리팀 업무입니다. 언론 대응은 교감의 몫입니다."},
+{"q": "경계 단계에서는 학교 전체의 예방 활동이 중요합니다. 아이들이 손을 물만 묻히고 나옵니다. 예방관리팀이 할 일은?", "o": ["위생수칙 보건교육을 한다", "방역 예산을 편성한다", "교사 공백 시간표를 조정한다"], "e": "위생수칙 등 보건교육은 예방관리팀의 대표 업무입니다."},
+{"q": "보건실에서 체온 38.7도의 서윤이가 보호자를 기다립니다. 예방관리팀이 할 일은?", "o": ["(의심)환자로서 증상을 살피며 관리한다", "등교중지 행정 처리를 한다", "가정통신문으로 학부모 전체에 알린다"], "e": "(의심)환자 관리는 예방관리팀, 등교중지 행정 처리와 학부모 전파는 학사관리팀입니다."},
+{"q": "유나가 목이 칼칼하다며 보건실을 찾아왔습니다. 아직 열은 없습니다. 알맞은 조치는?", "o": ["접촉자로 관리하며 증상 변화를 살펴 확산을 막는다", "열이 없으니 관리 대상에서 뺀다", "소독 약품 구매를 요청한다"], "e": "접촉자 관리와 유행 확산 방지는 예방관리팀 업무입니다. 약품 구매는 행정지원팀이 맡습니다."},
+{"q": "담임교사가 우리 반에서 무엇부터 하면 되는지 묻습니다. 예방관리팀 구성원으로서 알려 줄 일은?", "o": ["위생수칙을 교육하고 증상 학생과 접촉자를 관리한다", "출결 통계를 작성한다", "위생시설 보수를 의뢰한다"], "e": "담임·전담교사는 보건교사와 함께 예방관리팀에서 교육과 관리를 맡습니다."}],
+c:[{"q": "경계 단계에서 담임교사가 환자 대응으로 교실을 비워야 합니다. 3교시 수업이 남아 있습니다. 학사관리팀의 조치는?", "o": ["교사 공백에 대한 조치를 한다", "방역 소독을 한다", "역학조사에 협조한다"], "e": "환자 대응으로 생기는 교사 공백 조치는 학사관리팀 업무입니다."},
+{"q": "진료를 받은 학생 3명이 5일간 등교중지가 되었습니다. 학사관리팀이 할 일은?", "o": ["등교중지 학생에 대한 행정 처리를 한다", "접촉자를 관리한다", "위생시설을 관리한다"], "e": "등교중지 학생의 행정 처리는 학사관리팀 업무입니다."},
+{"q": "학부모가 5일 동안 수업 진도와 숙제를 어떻게 하느냐고 묻습니다. 학사관리팀이 챙길 일은?", "o": ["학생들의 가정학습과 생활을 관리한다", "언론 보도에 대응한다", "밀접접촉자를 파악한다"], "e": "휴업·휴교나 등교중지 시 가정학습과 생활 관리는 학사관리팀이 맡습니다."},
+{"q": "학부모 문의 전화가 쏟아지고 있습니다. 학부모 대상 상황 전파는 어느 팀의 업무일까요?", "o": ["학사관리팀", "행정지원팀", "발생감시팀"], "e": "학부모 대상 상황 전파는 학사관리팀(교무부장, 담임·전담교사)의 업무입니다."},
+{"q": "일부 교사가 감염병 상황이니 수업과 출결 관리를 잠시 미뤄도 되는지 묻습니다. 알맞은 답은?", "o": ["수업과 출결 관리는 학사관리팀이 계속 이어간다", "출결 관리를 잠시 멈춘다", "수업을 중단하고 모두 귀가시킨다"], "e": "경계 단계에서도 수업 및 출결 관리는 학사관리팀의 기본 업무로 이어집니다."}],
+d:[{"q": "경계 단계에서 환자가 머문 교실과 복도 손잡이, 계단 난간을 소독해야 합니다. 소독은 어느 팀의 업무일까요?", "o": ["행정지원팀", "학사관리팀", "발생감시팀"], "e": "방역·소독 활동은 행정지원팀(행정실장, 행정실 직원)의 업무입니다."},
+{"q": "3층 화장실에 비누와 손 소독제가 없다는 신고가 들어왔습니다. 행정실의 역할은?", "o": ["위생시설을 점검하고 관리한다", "학부모에게 안내 문자를 보낸다", "접촉자 명단을 만든다"], "e": "위생시설 관리는 행정지원팀 업무입니다."},
+{"q": "마스크와 소독제가 이틀 치만 남았습니다. 긴급 구입에 필요한 일은?", "o": ["예산 및 행정 지원으로 구입 절차를 진행한다", "학사관리팀이 구입하도록 넘긴다", "구입을 미루고 있는 물품으로 버틴다"], "e": "물품 구입에 필요한 예산과 행정 처리는 행정지원팀이 지원합니다."},
+{"q": "새로 온 행정실 직원이 우리 팀 업무를 정확히 알고 싶어 합니다. 알맞은 것은?", "o": ["위생시설 관리, 방역·소독 활동, 예산 및 행정 지원", "수업·출결 관리, 환자 파악, 보건교육", "언론 대응, 대외홍보, 정책 판단"], "e": "나머지는 각각 다른 팀과 교감의 업무입니다."},
+{"q": "업무 분담표를 점검합니다. 다음 중 행정지원팀의 업무가 아닌 것은?", "o": ["교사 공백에 대한 조치", "방역·소독 활동", "예산 지원"], "e": "교사 공백 조치는 학사관리팀 업무입니다."}],
+e:[{"q": "경계 단계에서 의심환자가 5명으로 늘었습니다. 감염병 관리조직 전체를 총괄하며 최종 판단을 책임지는 사람은?", "o": ["학교장", "교감", "보건교사"], "e": "학생감염병관리조직의 총괄은 학교장입니다."},
+{"q": "발생감시팀은 즉시 귀가를, 학사관리팀은 수업 후 귀가를 요청해 지침이 엇갈립니다. 학교장이 할 일은?", "o": ["팀 간 업무를 조정해 하나의 지침으로 정리한다", "한 팀의 의견만 따르고 나머지는 무시한다", "각 팀이 알아서 하도록 맡긴다"], "e": "조정은 학교장 업무입니다. 혼선이 생기면 팀 간 업무를 조정합니다."},
+{"q": "집단 발생이 우려되어 교육지원청과 보건소에 알려야 합니다. 이 일을 맡는 사람은?", "o": ["학교장", "행정실 직원", "전담교사"], "e": "외부 기관에 대한 보고 및 신고는 학교장이 맡습니다."},
+{"q": "오후 1시 전교생 급식 여부를 30분 안에 정해야 합니다. 학교장의 역할은?", "o": ["상황을 지휘하고 통제해 즉각 대응 지침을 내린다", "결정을 각 학급 담임에게 넘긴다", "상황이 정리될 때까지 결정을 보류한다"], "e": "지휘와 통제는 학교장 업무입니다."},
+{"q": "신규 교직원이 학교장의 업무를 정확히 알고 싶어 합니다. 알맞은 것은?", "o": ["지휘·통제, 조정, 보고 및 신고", "위기 상황진단, 대책논의, 대외홍보", "수업·출결 관리, 학부모 안내"], "e": "두 번째는 교감, 세 번째는 학사관리팀의 업무입니다."}],
+f:[{"q": "경계 단계에서 휴업까지 고려할지 논의 중입니다. 현재 상황이 얼마나 위급한지 진단하고 정책을 판단하는 사람은?", "o": ["교감", "행정실 직원", "담임교사"], "e": "위기 상황진단과 정책 판단은 교감 업무입니다."},
+{"q": "각 팀장이 교감실에 모였습니다. 교감의 역할은?", "o": ["위기 상황을 진단하고 대책논의를 이끈다", "접촉자를 관리한다", "방역 예산을 집행한다"], "e": "대책논의는 교감이 맡습니다. 접촉자 관리는 예방관리팀, 예산은 행정지원팀의 몫입니다."},
+{"q": "지역 기자가 학교 대표번호로 감염병 환자가 나왔는지 묻습니다. 누가 응대해야 할까요?", "o": ["교감", "담임교사", "영양교사"], "e": "언론 보도에 대한 대응은 교감 업무입니다."},
+{"q": "학부모와 지역 주민의 불안이 커지고 있습니다. 학교의 대응을 정확히 알리는 대외홍보를 맡은 사람은?", "o": ["교감", "교무부장", "행정실장"], "e": "대외홍보는 교감 업무입니다. 학부모 대상 안내는 학사관리팀이 맡습니다."},
+{"q": "교감의 업무를 알맞게 묶은 것은?", "o": ["위기 상황진단·정책 판단, 대책논의, 언론 보도 대응, 대외홍보", "지휘·통제, 조정, 보고 및 신고", "위생시설 관리, 방역·소독 활동"], "e": "두 번째는 학교장, 세 번째는 행정지원팀의 업무입니다."}],
+g:[{"q": "경계 단계의 월요일 1교시 직전, 민준이가 열이 나고 기침을 하며 짝꿍은 어제 결석했습니다. 담임교사가 먼저 할 일은?", "o": ["증상 학생을 파악해 보건교사에게 알린다", "증상을 대수롭지 않게 보고 수업을 이어간다", "학급 전체에 병명을 단정해 안내한다"], "e": "담임교사는 발생감시팀 구성원으로 (의심)환자를 신속히 파악해 공유합니다."},
+{"q": "민준이와 같은 모둠 친구들이 쉬는 시간마다 함께 놀았다고 합니다. 이 친구들을 확인하는 일은?", "o": ["밀접접촉자 파악", "방역·소독 활동", "등교중지 행정 처리"], "e": "밀접접촉자 파악은 발생감시팀 업무이며 담임교사가 함께합니다."},
+{"q": "학급 26명이 손을 물만 묻히고 기침할 때 손으로 입을 막습니다. 담임교사가 할 일은?", "o": ["위생수칙 보건교육을 한다", "위생시설을 보수한다", "대외홍보를 한다"], "e": "보건교육은 예방관리팀 업무이고 담임교사도 이 팀의 구성원입니다."},
+{"q": "민준이가 5일간 등교중지 판정을 받았습니다. 담임교사가 학사관리팀 구성원으로서 챙길 일은?", "o": ["출결 관리와 가정학습·생활 관리", "언론 대응", "예산 집행"], "e": "출결과 가정학습·생활 관리는 학사관리팀 업무입니다."},
+{"q": "학부모 대화방에 우리 아이 반 상황을 묻는 글이 이어집니다. 담임교사의 올바른 대응은?", "o": ["학부모 상황 전파에 참여해 학교가 정리한 내용으로 안내한다", "개인 의견으로 병명을 추측해 알린다", "대화방에서 환자 학생의 이름을 알려 준다"], "e": "학부모 대상 상황 전파는 학사관리팀 업무입니다. 추측과 개인 정보 공개는 피해야 합니다."}],
+h:[{"q": "4교시 과학실에서 5학년 2반 학생이 기침과 오한을 호소합니다. 전담교사는 감염병 관리조직의 어느 팀 구성원일까요?", "o": ["발생감시팀", "행정지원팀", "학사관리팀"], "e": "발생감시팀은 생활안전부장, 담임·전담교사, 보건교사로 구성됩니다."},
+{"q": "담임교사는 교실에 없고 학생은 점점 힘들어 합니다. 전담교사가 먼저 할 일은?", "o": ["학생을 파악해 담임교사와 보건교사에게 바로 알린다", "실험이 끝날 때까지 기다린다", "학생을 혼자 두고 수업을 계속한다"], "e": "발견한 (의심)환자를 팀에 빨리 알리는 것이 우선입니다."},
+{"q": "이 학생이 오늘 아침부터 누구와 함께 있었는지 확인하려 합니다. 이 일은?", "o": ["밀접접촉자 파악", "예산 지원", "대외홍보"], "e": "밀접접촉자 파악은 발생감시팀 업무입니다."},
+{"q": "신규 전담교사가 발생감시팀의 업무가 무엇인지 묻습니다. 알맞은 것은?", "o": ["(의심)환자의 신속한 파악, 밀접접촉자 파악", "보건교육, 역학조사 협조", "위생시설 관리, 예산 지원"], "e": "나머지는 각각 예방관리팀과 행정지원팀의 업무입니다."},
+{"q": "발견한 학생의 상황을 팀에 보고하려 합니다. 발생감시팀의 팀장은?", "o": ["생활안전부장", "교무부장", "행정실장"], "e": "발생감시팀장은 생활안전부장입니다."}],
+i:[{"q": "귀가한 민준이 소식을 듣고 같은 반 학생이 상담실에서 눈물을 보입니다. 전문상담교사는 어느 팀에서 이 일을 맡을까요?", "o": ["예방관리팀", "학사관리팀", "행정지원팀"], "e": "예방관리팀은 보건교사, 담임교사, 전문상담교사로 구성됩니다."},
+{"q": "같은 반 친구들이 나도 걸리면 어떡하느냐며 불안을 호소합니다. 필요한 지원은?", "o": ["심리적 안정을 돕는 심리지원", "방역 예산 편성", "등교중지 행정 처리"], "e": "예방관리팀에서 전문상담교사는 학생들의 심리지원을 맡습니다."},
+{"q": "상담 일정을 조율하려고 팀장과 연락해야 합니다. 예방관리팀의 팀장은?", "o": ["보건교사", "교무부장", "생활안전부장"], "e": "예방관리팀장은 보건교사입니다."},
+{"q": "새 업무 분장표에 예방관리팀 업무를 적어야 합니다. 알맞은 것은?", "o": ["보건교육, (의심)환자·접촉자 관리, 역학조사 협조", "수업·출결 관리, 학부모 안내", "방역·소독, 위생시설 관리"], "e": "나머지는 각각 학사관리팀과 행정지원팀의 업무입니다."},
+{"q": "보건소 역학조사관이 자료 협조를 요청했습니다. 예방관리팀이 할 일은?", "o": ["조사에 협조한다", "언론 문의에 응대한다", "소독 약품을 구매한다"], "e": "외부기관 역학조사 협조는 예방관리팀 업무입니다."}],
+j:[{"q": "경계 단계에서 곧 400여 명이 급식을 먹습니다. 영양교사는 감염병 관리조직의 어느 팀 구성원일까요?", "o": ["행정지원팀", "발생감시팀", "학사관리팀"], "e": "행정지원팀은 행정실장, 행정실 직원, 영양교사로 구성됩니다."},
+{"q": "급식 전 식탁과 배식대를 소독해야 합니다. 이 일은?", "o": ["방역·소독 활동", "보건교육", "학부모 안내"], "e": "방역·소독 활동은 행정지원팀 업무입니다."},
+{"q": "급식실 손 씻는 곳의 비누가 거의 없고 소독제 펌프도 고장 났습니다. 이 일은?", "o": ["위생시설 관리", "환자 파악", "정책 판단"], "e": "위생시설 관리는 행정지원팀 업무입니다."},
+{"q": "소독제와 비닐장갑을 추가로 사야 합니다. 영양교사가 할 일은?", "o": ["행정실장과 협력해 예산 및 행정 지원을 받는다", "학사관리팀에 구입을 요청한다", "발생감시팀에 구입을 요청한다"], "e": "예산 및 행정 지원은 행정지원팀이 맡습니다."},
+{"q": "행정지원팀 회의에서 급식 방역 상황을 보고합니다. 행정지원팀의 팀장은?", "o": ["행정실장", "교감", "보건교사"], "e": "행정지원팀장은 행정실장입니다."}],
+};
+S.forEach(r=>{if(QN[r.id])r.qs=QN[r.id]});
+const SQ={"a": ["위기경보가 경계 단계로 올라 지역사회 전파가 우려됩니다. 담임교사의 보고를 받은 생활안전부장이 발생감시팀장으로서 가장 먼저 할 일은?", "이 학생들은 어떻게 분류해야 할까요?", "발생감시팀의 조치는?", "발생감시팀 구성으로 알맞은 것은?", "생활안전부장의 조치는?"], "b": ["예방관리팀의 역할은?", "예방관리팀이 할 일은?", "예방관리팀이 할 일은?", "알맞은 조치는?", "예방관리팀 구성원으로서 알려 줄 일은?"], "c": ["학사관리팀의 조치는?", "학사관리팀이 할 일은?", "학사관리팀이 챙길 일은?", "학부모 대상 상황 전파는 어느 팀의 업무일까요?", "알맞은 답은?"], "d": ["소독은 어느 팀의 업무일까요?", "행정실의 역할은?", "긴급 구입에 필요한 일은?", "행정지원팀 업무로 알맞은 것은?", "다음 중 행정지원팀의 업무가 아닌 것은?"], "e": ["조직 전체를 총괄하며 최종 판단을 책임지는 사람은?", "학교장이 할 일은?", "이 일을 맡는 사람은?", "학교장의 역할은?", "학교장의 업무로 알맞은 것은?"], "f": ["상황을 진단하고 정책을 판단하는 사람은?", "교감의 역할은?", "누가 응대해야 할까요?", "대외홍보를 맡은 사람은?", "교감의 업무로 알맞은 것은?"], "g": ["담임교사가 먼저 할 일은?", "이 친구들을 확인하는 일은?", "담임교사가 할 일은?", "담임교사가 학사관리팀 구성원으로서 챙길 일은?", "담임교사의 올바른 대응은?"], "h": ["전담교사는 어느 팀 구성원일까요?", "전담교사가 먼저 할 일은?", "이 일은 무엇일까요?", "발생감시팀 업무로 알맞은 것은?", "발생감시팀의 팀장은?"], "i": ["전문상담교사는 어느 팀에서 이 일을 맡을까요?", "필요한 지원은?", "예방관리팀의 팀장은?", "예방관리팀 업무로 알맞은 것은?", "예방관리팀이 할 일은?"], "j": ["영양교사는 어느 팀 구성원일까요?", "식탁과 배식대 소독은 어떤 업무일까요?", "이 일은 어떤 업무일까요?", "영양교사가 할 일은?", "행정지원팀의 팀장은?"]};
+S.forEach(r=>r.qs.forEach((q,k)=>{q.q=SQ[r.id][k];q.o=q.o.map(x=>{x=x.replace(/\.$/,'');return /다$/.test(x)?x+'.':x})}));
+function quiz(i){
+  const s=S[i],P=$('#panel'),n=s.qs.length,L='ABCD';
+  let k=st.qi[s.id]||0,ord=null,fb='',ok=false,wrong=[],hinted=false;
+  const allDone=()=>!!st.solved[s.id];
+  const head=kk=>`<div class="qh"><div class="big2">방 ${Math.min(kk+1,n)} / ${n}</div><span class="badge">${STG[Math.min(kk,n-1)]}</span></div>`;
+  const RL={a:"생활안전부장",b:"보건교사",c:"교무부장",d:"행정실장",e:"학교장",f:"교감",g:"담임교사",h:"전담교사",i:"전문상담교사",j:"영양교사"};const PL={a:"교실 및 교과교실",c:"교무실"};
+  const sc=kk=>(SC[s.id]||[])[kk]||[s.scn,s.quote];
+  function goNext(){
+    if(allDone()){win();return}
+    let j=S.findIndex((r,x)=>x>i&&!st.solved[r.id]);
+    if(j<0)j=S.findIndex(r=>!st.solved[r.id]);
+    quiz(j);
+  }
+  function draw(){
+    if(k>=n){
+      P.innerHTML=`${head(n-1)}<h2 class="unlock">🔓 ${s.room} 탈출 성공!</h2><p style="margin:10px 0 16px"><b>문이 열렸습니다.</b> ${s.done}</p><button class="enter" data-a="nr">탈출하기</button>`;
+      return;
+    }
+    const q=s.qs[k];ord=ord||shuffle(q.o.map((x,j)=>j));
+    P.innerHTML=`${head(k)}
+    <div class="sc"><div class="meta">위기경보 경계 · 월 ${hm(s.time,k)} · ${PL[s.id]||s.room} · ${RL[s.id]} 시점</div><p>${sc(k)[0]}</p><div class="qt">${sc(k)[1]}</div><div class="sq"><span>문제 ${k+1}/${n}</span>${q.q}</div></div>
+    <div class="qos">${ord.map((j,x)=>`<button class="qo ${ok?(j===0?'ok':'dim'):''} ${wrong.includes(j)?'wr':''}" data-j="${j}" ${ok||wrong.includes(j)?'disabled':''}><span class="lt">${L[x]}</span><span>${q.o[j]}</span></button>`).join('')}</div>
+    <div id="fb" aria-live="polite">${hinted&&!ok?`<div class="hint">${s.hint}</div>`:''}${fb}</div>
+    ${ok?`<button class="enter" data-a="nx">${k+1<n?'다음 방으로':'탈출하기'}</button>`:''}`;
+  }
+  P.onclick=e=>{
+    const b=e.target.closest('button');if(!b||b.disabled)return;
+    const a=b.dataset.a;
+    if(a==='bk'){map();return}
+    if(a==='nr'){goNext();return}
+    if(a==='hn'){hinted=true;st.hints++;bump(5);draw();return}
+    if(a==='nx'){
+      if(k+1>=n){goNext();return}
+      k++;ord=null;ok=false;wrong=[];fb='';hinted=false;draw();window.scrollTo(0,0);return;
+    }
+    if(b.dataset.j!==undefined){
+      const j=+b.dataset.j;
+      if(j===0){
+        ok=true;st.qi[s.id]=k+1;
+        const last=k+1>=n;
+        if(last){st.solved[s.id]=1;if(allDone())st.run=false}
+        bump(-3);
+        fb=`<div class="fbk"><div class="ft">🗝 정답입니다. 열쇠를 얻었습니다.</div><p>${s.qs[k].e}</p>${last?'<p><b>🔓 열쇠 5개를 모두 모았습니다. 문이 열렸습니다. 탈출하세요!</b></p>':''}<div class="src">근거 · 「우리학교 감염병 관리조직표」 ${s.sub} 업무 분장 · 위기경보 경계 단계</div></div>`;
+      }else{
+        wrong.push(j);st.miss++;bump(10);
+        fb=`<div class="fbk bad shake"><div class="ft">아직 열쇠를 얻지 못했습니다.</div><p>확산 지수가 10% 올랐습니다. 다른 보기를 골라 보세요.</p></div>`;
+      }
+      draw();
+    }
+  };
+  P.onchange=null;draw();show('stage');window.scrollTo(0,0);
+}
+const $=s=>document.querySelector(s);
+let st,timer,me,selRole=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function setWho(){$('#me').textContent=[me.dept,me.role,me.name].filter(Boolean).join(' ')+' 님'}
+function begin(){
+  const n=$('#nm').value.trim();
+  if(!n){$('#nerr').textContent='이름을 입력해 주세요.';$('#nm').focus();return}
+  me={dept:'',name:n,role:''};start();
+}
+const fmt=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+const show=v=>['intro','brief','map','stage','end'].forEach(k=>$('#v-'+k).classList.toggle('hidden',k!==v));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function hud(){
+  $('#sp').textContent=st.spread+'%';
+  $('#bar').style.width=Math.min(st.spread,100)+'%';
+  $('#mt').setAttribute('aria-valuenow',st.spread);
+  $('#cnt').textContent=Object.values(st.qi).reduce((a,b)=>a+b,0)+'개';
+  $('#tm').textContent=fmt(st.t);
+}
+function bump(n){
+  st.spread=Math.max(5,st.spread+n);
+  hud();
+  if(st.spread>=100)lose();
+}
+function start(){
+  st={qi:{},solved:{},spread:20,t:0,hints:0,miss:0,run:true};
+  $('#hud').classList.remove('hidden');
+  setWho();
+  clearInterval(timer);
+  timer=setInterval(()=>{if(!st.run)return;st.t++;if(st.t%15===0)st.spread++;hud();if(st.spread>=100)lose()},1000);
+  hud();brief();
+}
+function brief(){show('brief');window.scrollTo(0,0)}
+$('#openorg').onclick=()=>map();
+function map(){
+  const ROLE={
+   '학교장':{team:'총괄',room:4,d:['지휘, 통제','조정','보고 및 신고']},
+   '교감':{team:'부총괄',room:5,d:['위기 상황진단, 정책 판단','대책논의','언론 보도 대응, 대외홍보']},
+   '생활안전부장':{team:'발생감시팀장',room:0,d:['감염병 (의심)환자의 신속한 파악','밀접접촉자 파악','팀원(담임·보건교사·전담교사)과 정보 공유']},
+   '보건교사':{team:'예방관리팀장',room:1,d:['감염병 여부 확인, 일시적 격리 판단','교육청(NEIS) 보고·보건소 신고, 능동감시 범위 결정','고위험군 관리, 보건교육, 유행 종료 판단']},
+   '교무부장':{team:'학사관리팀장',room:2,d:['수업 및 출결 관리, 교사 공백 조치','등교중지 학생 행정 처리, 가정학습·생활 관리','학부모 대상 상황 전파']},
+   '행정실장':{team:'행정지원팀장',room:3,d:['위생시설 관리','방역·소독 활동','예산 및 행정 지원']},
+   '담임교사':{team:'현장 교직원',room:6,d:['학급 학생의 (의심)증상 확인, 밀접접촉자 파악','위생수칙 교육, 환자·접촉자 관리','수업·출결 관리, 학부모 안내']},
+   '전담교사':{team:'현장 교직원 · 발생감시팀',room:7,d:['수업 중 (의심)환자 발견 및 파악','밀접접촉자 파악, 팀에 신속히 알림']},
+   '전문상담교사':{team:'현장 교직원 · 예방관리팀',room:8,d:['(의심)환자·접촉자 심리지원','예방관리팀과 협력해 보건교육 지원']},
+   '영양교사':{team:'현장 교직원 · 행정지원팀',room:9,d:['급식 방역','위생시설 관리, 방역·소독 지원']}};
+  
+  const stt=i=>st.solved[S[i].id]?'🔓 탈출 완료':'🔒 잠김 '+(st.qi[S[i].id]||0)+'/5';
+  const R=(lab,role,i,ex)=>`<button class="rb ${ex||''} ${st.solved[S[i].id]?'done':''} ${selRole===role?'sel':''}" data-r="${role}" aria-pressed="${selRole===role}"><small>${lab}</small><b>${role}</b><span class="st">${stt(i)}</span></button>`;
+  const ul=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+  const T=[
+   [0,'발생감시팀','발생감시팀장','생활안전부장','담임·보건교사·전담교사','(의심)환자 신속 파악, 밀접접촉자 파악'],
+   [1,'예방관리팀','예방관리팀장','보건교사','담임교사·전문상담교사','보건교육, 환자·접촉자 관리, 역학조사 협조'],
+   [2,'학사관리팀','학사관리팀장','교무부장','담임·전담교사','수업·출결, 등교중지 행정, 학부모 안내'],
+   [3,'행정지원팀','행정지원팀장','행정실장','행정실 직원·영양교사','방역·소독, 위생시설, 예산 지원']];
+  const r=ROLE[selRole];
+  const panel=r?`<div class="selp" id="selp"><div class="sl">선택한 직책</div><div class="sr"><b>${selRole}</b> <span>· ${r.team}</span></div>${ul(r.d)}<button class="enter" data-enter="${r.room}">${selRole}(으)로 입장하기</button></div>`:`<div class="selp" id="selp"><div class="sl">직책을 눌러 업무를 확인하세요.</div></div>`;
+  $('#plan').innerHTML=
+   `<div class="top2">${R('총괄','학교장',4)}<div class="ln"></div>${R('부총괄','교감',5)}</div>
+   <div class="dash"><span>협력 관할 교육지원청</span><span>협력 관할 보건소</span></div><hr class="hr">
+   <div class="tcards">${T.map(x=>`<div class="tc ${st.solved[S[x[0]].id]?'done':''}"><h3>${x[1]}</h3>${R(x[2],x[3],x[0])}<p>${x[4]}</p><p>${x[5]}</p></div>`).join('')}</div>
+   <div class="fl">현장 교직원</div>
+   <div class="fcards">${R('예방·발생감시팀','담임교사',6,'l')}${R('전담 · 발생감시팀','전담교사',7,'l')}${R('예방관리팀 · 심리지원','전문상담교사',8,'l')}${R('급식 방역','영양교사',9,'l')}</div>
+   ${panel}`;
+  show('map');
+}
+$('#plan').addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(r){selRole=r.dataset.r;map();const el=$('#selp');if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'});return}const en=e.target.closest('[data-enter]');if(en){me.role=selRole;setWho();open(+en.dataset.enter)}});
+
+function open(i){if(S[i].qs)return quiz(i);
+  const s=S[i];
+  let ans=s.type==='order'?[]:s.type==='pick'?[]:{};
+  let pool=s.type==='order'?shuffle(s.items.map((t,k)=>k)):null;
+  let order=s.type==='pick'?shuffle(s.items.map((t,k)=>k)):null;
+  let hinted=false,solved=!!st.solved[s.id];
+  const P=$('#panel');
+  function draw(){
+    let body='';
+    if(s.type==='order'){
+      body=`<div class="opts">`+pool.map(k=>{const pos=ans.indexOf(k);return `<button class="opt ${pos>-1?'on':''}" data-k="${k}">${pos>-1?`<span class="n">${pos+1}</span>`:''}<span>${s.items[k]}</span></button>`}).join('')+`</div>`;
+    }else if(s.type==='pick'){
+      body=`<div class="opts">`+order.map(k=>`<button class="opt ${ans.includes(k)?'on':''}" data-k="${k}" aria-pressed="${ans.includes(k)}"><span>${s.items[k][0]}</span></button>`).join('')+`</div>`;
+    }else{
+      const opts=shuffle([...new Set(s.rows.map(r=>r[1]))]);
+      s.opts=s.opts||opts;
+      body=s.rows.map((r,k)=>`<div class="row"><label for="m${k}"><b>${r[0]}</b></label><select id="m${k}" data-m="${k}"><option value="">선택하세요</option>${s.opts.map(o=>`<option ${ans[k]===o?'selected':''}>${o}</option>`).join('')}</select></div>`).join('');
+    }
+    P.innerHTML=`<div class="place">${s.room}</div><h2>${s.sub}</h2><p style="margin-top:10px">${s.q}</p>${body}
+    <div class="acts">${solved?'':`<button class="btn" id="chk">정답 확인</button>`}${s.type==='order'&&!solved?`<button class="btn ghost" id="rst">처음부터</button>`:''}${solved?'':`<button class="btn ghost" id="hn" ${hinted?'disabled':''}>힌트 보기 (+5%)</button>`}<button class="btn ghost" id="bk">지도로</button></div>
+    <div id="fb" aria-live="polite">${hinted?`<div class="hint">${s.hint}</div>`:''}${solved?`<div class="fb good">${s.ok}</div>`:''}</div>`;
+  }
+  P.onclick=e=>{
+    const t=e.target.closest('button');if(!t||solved&&t.id!=='bk')return;
+    if(t.id==='bk'){map();return}
+    if(t.id==='rst'){ans=[];draw();return}
+    if(t.id==='hn'){hinted=true;st.hints++;bump(5);draw();return}
+    if(t.id==='chk'){check();return}
+    if(t.dataset.k!==undefined){
+      const k=+t.dataset.k;
+      if(s.type==='order'){const p=ans.indexOf(k);p>-1?ans.splice(p,1):ans.push(k)}
+      else{const p=ans.indexOf(k);p>-1?ans.splice(p,1):ans.push(k)}
+      draw();
+    }
+  };
+  P.onchange=e=>{const m=e.target.dataset.m;if(m!==undefined)ans[m]=e.target.value};
+  function check(){
+    let ok=false;
+    if(s.type==='order')ok=ans.length===s.items.length&&ans.every((k,n)=>k===n);
+    else if(s.type==='pick')ok=ans.length===s.need&&ans.every(k=>s.items[k][1]);
+    else ok=s.rows.every((r,k)=>ans[k]===r[1]);
+    const fb=$('#fb');
+    if(ok){
+      solved=true;st.solved[s.id]=1;bump(-10);
+      draw();
+      if(Object.keys(st.solved).length===5){st.run=false;setTimeout(win,900)}
+    }else{
+      st.miss++;bump(10);
+      if(st.spread>=100)return;
+      const el=document.createElement('div');el.className='fb bad shake';
+      el.textContent='아직 맞지 않습니다. 확산 지수가 10% 올랐습니다. 다시 확인해 보세요.';
+      fb.querySelectorAll('.fb').forEach(n=>n.remove());fb.appendChild(el);
+    }
+  }
+  draw();show('stage');window.scrollTo(0,0);
+}
+function mine(T){
+  const r=me.role,ul=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+  const M={'생활안전부장':[0],'보건교사':[0,1],'교무부장':[2],'담임교사':[0,1,2],'전담교사':[0],'전문상담교사':[1],'행정실장':[3],'행정실 직원':[3],'영양교사':[3]};
+  let it=[];
+  if(r==='학교장')it=[['총괄',['지휘, 통제','조정, 보고 및 신고']]];
+  else if(r==='교감')it=[['교감',['위기 상황진단, 정책 판단','대책논의','언론 보도에 대응','대외홍보']]];
+  else it=(M[r]||[]).map(i=>[T[i][0],T[i][2]]);
+  return `<div class="box top"><b>${esc(me.name)} ${esc(r)}의 역할</b>`+it.map(x=>`<div class="who" style="margin-top:6px">${x[0]}</div>${ul(x[1])}`).join('')+'</div>';
+}
+function orgHTML(){
+  const T=[
+   ['발생감시팀','생활안전부장 · 담임·전담교사 · 보건교사',['감염병 (의심)환자의 신속한 파악','밀접접촉자 파악']],
+   ['예방관리팀','보건교사 · 담임·전담교사',['보건교육(위생수칙 등)','(의심)환자/접촉자 관리','유행 확산 방지','보건소 등 외부기관의 역학조사 시 협조']],
+   ['학사관리팀','교무부장 · 담임·전담교사',['수업 및 출결 관리','(의심)환자 이동이나 일시적 격리로 인한 교사 공백 조치','등교중지 학생에 대한 행정 처리','휴업/휴교나 등교중지 시 학생들의 가정학습과 생활 관리','학부모 대상 상황 전파']],
+   ['행정지원팀','행정실장 · 행정실 직원',['위생시설 관리','방역/소독 활동','예산 및 행정 지원']]
+  ];
+  const li=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+  return `<div class="org"><h3>우리 학교 감염병 관리조직</h3><div class="sub">먼저 내 역할을 확인하고, 아래에서 전체 조직을 살펴보세요.</div>${mine(T)}
+  <div class="box top"><b>학교장 (총괄)</b>${li(['지휘, 통제','조정, 보고 및 신고'])}</div>
+  <div class="box"><b>교감</b>${li(['위기 상황진단, 정책 판단','대책논의','언론 보도에 대응','대외홍보'])}</div>
+  <div class="tg">${T.map(t=>`<div class="box"><b>${t[0]}</b><div class="who">${t[1]}</div>${li(t[2])}</div>`).join('')}</div>
+  <div class="box" style="margin-top:10px"><b>협력기관</b>${li(['구리남양주교육지원청','경기도교육청 감염병 관리 협의체','풍양보건소 (031-590-4771)'])}</div></div>`;
+}
+function win(){
+  st.run=false;clearInterval(timer);
+  const g=st.spread<=40?['S','완벽한 초기 대응']:st.spread<=65?['A','안정적인 대응']:['B','아슬아슬한 방어'];
+  let best='';
+  try{const b=+localStorage.getItem('infEscBest')||0;if(!b||st.t<b){localStorage.setItem('infEscBest',st.t);best=b?'최고 기록을 갱신했습니다.':''}else best='최고 기록 '+fmt(b);}catch(x){}
+  $('#endcard').innerHTML=`<div class="place">${esc([me.dept,me.role,me.name].filter(Boolean).join(' '))} 님, 출입문 해제</div><div class="big">등급 ${g[0]}</div><h2>${g[1]}</h2>
+  <div class="stats"><div><b>${fmt(st.t)}</b>소요 시간</div><div><b>${st.miss}</b>오답</div><div><b>${st.hints}</b>힌트</div></div>
+  <p>확산 지수 ${st.spread}%에서 상황을 정리하고 방을 탈출했습니다. 선택한 직책의 문제 5개를 모두 풀었습니다. ${best}</p>${orgHTML()}
+  <div class="acts"><button class="btn" id="again">다시 도전</button></div>
+  <p class="note">실제 대응은 최신 질병관리청 지침과 학교 감염병 관리 매뉴얼을 확인하세요.</p>`;
+  $('#again').onclick=start;show('end');
+  saveRes(g[0]);
+}
+async function saveRes(grade){
+  try{
+    const db=await claude.use('db');if(!db)return;
+    const u0=await claude.use('user');const uid=u0?await u0.id():'anon';
+    const ref=db.collection('results').doc(uid);
+    const cur=await ref.get();const runs=(cur.exists&&cur.data().runs)||[];
+    runs.push({name:me.name,role:me.role||selRole||'',seconds:st.t,miss:st.miss,hints:st.hints,spread:st.spread,grade,at:new Date().toISOString()});
+    await ref.set({runs:runs.slice(-50)});
+    const u=await claude.use('user');
+    if(u&&u.canEdit()&&!$('#dlres')){
+      const b=document.createElement('button');b.className='btn';b.id='dlres';b.textContent='훈련 결과 시트 내려받기';
+      b.onclick=async()=>{try{
+        const d=await claude.use('downloads');if(!d)return;
+        const snap=await db.collection('results').get();const rows=[];
+        snap.docs.forEach(x=>((x.data()||{}).runs||[]).forEach(r=>rows.push(r)));
+        rows.sort((a,b)=>(a.at||'').localeCompare(b.at||''));
+        const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+        const csv='\ufeff'+['일시,이름,직책,소요시간(초),오답,힌트,확산지수,등급',...rows.map(r=>[r.at,r.name,r.role,r.seconds,r.miss,r.hints,r.spread,r.grade].map(q).join(','))].join('\n');
+        await d.save({filename:'학교_훈련_결과.csv',data:csv});
+      }catch(e){}};
+      document.querySelector('#endcard .acts').appendChild(b);
+    }
+  }catch(e){}
+}
+function lose(){
+  if(!st.run)return;st.run=false;clearInterval(timer);
+  $('#endcard').innerHTML=`<div class="place">대응 실패</div><div class="big" style="color:var(--red)">확산 100%</div><h2>학교 전체로 퍼졌습니다</h2>
+  <p style="margin-top:10px">해결한 과제는 ${Object.keys(st.solved).length}개였습니다. 힌트를 활용하고, 오답을 줄이면 막을 수 있습니다.</p>
+  <div class="acts"><button class="btn" id="again">다시 도전</button></div>`;
+  $('#again').onclick=start;show('end');
+}
+$('#start').onclick=begin;
+$('#nm').addEventListener('keydown',e=>{if(e.key==='Enter')begin()});
+</script>
+</body>
+</html>
