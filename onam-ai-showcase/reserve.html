@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>온이음터 사용 예약</title>
+<meta name="claude:search" content="학교 특별실(AI융합실 온이음터) 주간 사용 예약표 웹앱입니다. 날짜별 1~6교시 칸을 눌러 1-1부터 6-2까지 학급을 지정하거나 취소하고, 학급별 사용 횟수를 봅니다. 밝은 회보라 바탕에 남색 글자. 시간표, 예약 시스템, 교실 예약.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/gmarket-sans-medium@0.1.0/index.css">
+<style>
+:root{color-scheme:light;--bg:#f2f4f8;--card:#fff;--ink:#1f3b8f;--txt:#26304f;--mute:#5b6483;--rule:#dfe3ee;--hi:#2f5fbf}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:linear-gradient(160deg,#f7f8fb,#eceff6);color:var(--txt);font:15px/1.45 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;display:flex;flex-direction:column;padding:16px 18px;gap:12px;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-family:"GmarketSansMedium","Pretendard Variable",sans-serif;font-weight:400;font-size:22px;color:var(--ink);margin:0;letter-spacing:-.02em}
+.wk{display:flex;align-items:center;gap:6px;margin-left:auto}
+.wk button{height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--rule);background:#fff;font-weight:600;color:var(--ink)}
+.wk button:hover{border-color:#b9c3e2}
+.wk span{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;padding:0 6px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:14px}
+.tbl{background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow:auto;box-shadow:0 4px 14px rgba(31,59,143,.06)}
+table{width:100%;height:100%;border-collapse:collapse;table-layout:fixed}
+th,td{border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);text-align:center;padding:0}
+th{font-size:13px;font-weight:700;color:var(--mute);padding:8px 4px;background:#f7f8fc}
+th.today{color:var(--hi)}
+th small{display:block;font-weight:600;font-variant-numeric:tabular-nums}
+tr>*:last-child{border-right:0}tbody tr:last-child>*{border-bottom:0}
+td.p{font-weight:700;color:var(--ink);background:#f7f8fc;width:64px;font-size:13px}
+td.p small{display:block;font-weight:500;color:var(--mute);font-size:11px}
+td button{width:100%;height:100%;min-height:44px;border:0;background:transparent;display:grid;place-items:center;transition:background .15s}
+td button:hover{background:#f0f3fb}
+td button .add{color:#b6bfd8;font-size:13px}
+.chip{display:inline-block;padding:5px 10px;border-radius:7px;font-weight:700;font-size:14px;color:#fff;font-variant-numeric:tabular-nums}
+aside{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+aside h2{font-size:14px;margin:0 0 4px;color:var(--ink)}
+.st{display:grid;grid-template-columns:36px minmax(0,1fr) 22px;align-items:center;gap:8px;font-size:13px}
+.st .t{height:8px;border-radius:4px;background:#edf0f7;overflow:hidden}
+.st .t i{display:block;height:100%}
+.st b{text-align:right;font-variant-numeric:tabular-nums}
+.foot{font-size:12px;color:var(--mute);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.foot button{border:0;background:none;color:var(--hi);text-decoration:underline;text-underline-offset:3px;padding:4px}
+.pop{position:fixed;z-index:5;background:#fff;border:1px solid var(--rule);border-radius:12px;box-shadow:0 12px 32px rgba(31,59,143,.18);padding:12px;width:268px;display:none}
+.pop.show{display:block}
+.pop p{margin:0 0 8px;font-weight:700;color:var(--ink);font-size:14px}
+.pop .g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pop .g button{height:40px;border-radius:8px;border:1px solid var(--rule);background:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+.pop .g button:hover{border-color:var(--hi);color:var(--hi)}
+.pop .g button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pop .row{display:flex;justify-content:space-between;margin-top:10px}
+.pop .row button{height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--rule);background:#fff}
+.pop .row .del{color:#b03a6b;border-color:#efc9d8}
+@media(max-height:560px){body{padding:10px 12px;gap:8px;font-size:13px}h1{font-size:17px}.wk button{height:30px;padding:0 9px}th{padding:4px 2px;font-size:12px}td.p{font-size:12px;width:54px}td.p small{display:none}td button{min-height:30px}.chip{padding:3px 8px;font-size:12px}aside{padding:10px;gap:5px}.st{font-size:12px}.foot{font-size:11px}}
+@media(max-width:720px){main{grid-template-columns:1fr}aside{display:none}body{padding:10px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>온이음터 사용 예약</h1>
+<div class="wk"><button id="prev" aria-label="이전 주">이전 주</button><span id="range"></span><button id="today">이번 주</button><button id="next" aria-label="다음 주">다음 주</button></div></header>
+<main>
+<div class="tbl"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+<aside><h2>이번 주 학급별 사용</h2><div id="stats"></div></aside>
+</main>
+<p class="foot"><span>칸을 눌러 학급을 지정하거나 취소합니다. 처음 보이는 예약은 예시입니다.</span><button id="reset">예시로 되돌리기</button><button id="clear">이번 주 비우기</button></p>
+<div class="pop" id="pop" role="dialog" aria-label="학급 선택"><p id="popT"></p><div class="g" id="popG"></div><div class="row"><button class="del" id="popDel">예약 취소</button><button id="popX">닫기</button></div></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const CL=[];for(let g=1;g<=6;g++)for(let c=1;c<=2;c++)CL.push(`${g}-${c}`);
+const COL=['#8fa6dc','#6f8bd1','#5373c2','#3c5db0','#2c4a9a','#1f3b8f'];
+const col=k=>COL[+k[0]-1];
+const PER=[['1교시','09:00'],['2교시','09:50'],['3교시','10:50'],['4교시','11:40'],['5교시','13:20'],['6교시','14:10']];
+const DAY=['월','화','수','목','금'];
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const monday=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return x};
+let wk=monday(new Date());
+const SK='onieum-reserve-v1';
+function seed(){
+  const m=monday(new Date()),o={};
+  const plan=[[0,1,'6-1'],[0,2,'6-2'],[0,4,'4-1'],[1,0,'5-1'],[1,1,'5-2'],[1,3,'3-1'],[2,2,'1-1'],[2,3,'1-2'],[2,5,'6-1'],[3,0,'4-2'],[3,1,'4-1'],[3,4,'2-1'],[4,2,'3-2'],[4,3,'2-2'],[4,5,'5-1']];
+  for(const[d,p,c]of plan){const x=new Date(m);x.setDate(m.getDate()+d);o[`${key(x)}|${p}`]=c}
+  return o;
+}
+let data;
+try{data=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
+if(!data||typeof data!=='object')data=seed();
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(data))}catch(e){}};
+function days(){return DAY.map((n,i)=>{const d=new Date(wk);d.setDate(wk.getDate()+i);return[n,d]})}
+function render(){
+  const ds=days(),tk=key(new Date());
+  $('range').textContent=`${ds[0][1].getMonth()+1}. ${ds[0][1].getDate()}. ~ ${ds[4][1].getMonth()+1}. ${ds[4][1].getDate()}.`;
+  $('th').innerHTML='<tr><th>교시</th>'+ds.map(([n,d])=>`<th class="${key(d)===tk?'today':''}">${n}<small>${d.getMonth()+1}/${d.getDate()}</small></th>`).join('')+'</tr>';
+  $('tb').innerHTML=PER.map(([p,t],pi)=>`<tr><td class="p">${p}<small>${t}</small></td>`+ds.map(([n,d])=>{const k=`${key(d)}|${pi}`,v=data[k];
+    return `<td><button data-k="${k}" data-l="${n} ${d.getMonth()+1}/${d.getDate()} ${p}" aria-label="${n} ${p} ${v?v+' 예약됨':'비어 있음'}">${v?`<span class="chip" style="background:${col(v)}">${v}</span>`:'<span class="add">+</span>'}</button></td>`}).join('')+'</tr>').join('');
+  const cnt={};CL.forEach(c=>cnt[c]=0);
+  ds.forEach(([,d])=>PER.forEach((_,pi)=>{const v=data[`${key(d)}|${pi}`];if(v)cnt[v]++}));
+  const mx=Math.max(1,...Object.values(cnt));
+  $('stats').innerHTML=CL.map(c=>`<div class="st"><span>${c}</span><div class="t"><i style="width:${cnt[c]/mx*100}%;background:${col(c)}"></i></div><b>${cnt[c]}</b></div>`).join('');
+}
+let cur=null;
+$('popG').innerHTML=CL.map(c=>`<button data-c="${c}">${c}</button>`).join('');
+$('tb').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-k]');if(!b)return;
+  cur=b.dataset.k;$('popT').textContent=b.dataset.l;
+  [...$('popG').children].forEach(x=>x.setAttribute('aria-pressed',data[cur]===x.dataset.c));
+  $('popDel').hidden=!data[cur];
+  const r=b.getBoundingClientRect(),P=$('pop');P.classList.add('show');
+  const w=P.offsetWidth,h=P.offsetHeight;
+  P.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';
+  P.style.top=(r.bottom+h+8<innerHeight?r.bottom+6:Math.max(8,r.top-h-6))+'px';
+  $('popG').querySelector('[aria-pressed=true]')?.focus()||$('popG').firstChild.focus();
+});
+const close=()=>{$('pop').classList.remove('show');cur=null};
+$('popG').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)return;data[cur]=b.dataset.c;save();close();render()});
+$('popDel').onclick=()=>{if(cur){delete data[cur];save()}close();render()};
+$('popX').onclick=close;
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+addEventListener('pointerdown',e=>{if($('pop').classList.contains('show')&&!e.target.closest('#pop,button[data-k]'))close()});
+$('prev').onclick=()=>{wk.setDate(wk.getDate()-7);render()};
+$('next').onclick=()=>{wk.setDate(wk.getDate()+7);render()};
+$('today').onclick=()=>{wk=monday(new Date());render()};
+$('reset').onclick=()=>{data=seed();save();wk=monday(new Date());render()};
+$('clear').onclick=()=>{days().forEach(([,d])=>PER.forEach((_,pi)=>delete data[`${key(d)}|${pi}`]));save();render()};
+render();
+}
+</script>
+</body>
+</html>
