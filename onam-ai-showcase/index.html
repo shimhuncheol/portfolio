@@ -1302,7 +1302,7 @@ body.onphoto .nextfab:hover,body.onphoto .nextfab:focus-visible{opacity:1}
 </style>
 <section class="slide photo" data-sec="사진 촬영" data-notop data-bgm data-note="[사진 촬영] 이 화면을 띄운 채 단체 사진을 찍습니다.
 · 이 장에 오면 잔잔한 배경음악이 서서히 나옵니다.
-· 마우스를 움직이면 왼쪽 아래에 배경음악 조절이 보입니다: 일시정지·재생, 소리 줄이기(−)·키우기(+). 키보드 M은 일시정지·재생.
+· 마우스를 움직이면 왼쪽 위에 배경음악 조절이 보입니다(음악이 멈춰 있으면 계속 보임): 일시정지·재생, 소리 줄이기(−)·키우기(+). 키보드 M은 일시정지·재생.
 · 다음 장으로 넘기면 음악이 서서히 꺼집니다."><div class="st">
 <svg class="arcs" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <g opacity=".75"><circle cx="-120" cy="560" r="260"/><circle cx="-120" cy="560" r="300"/><circle cx="-120" cy="560" r="340"/><circle cx="-120" cy="560" r="380"/><circle cx="-120" cy="560" r="420"/><circle cx="-120" cy="560" r="460"/><circle cx="-120" cy="560" r="500"/><circle cx="-120" cy="560" r="540"/></g>
@@ -1416,7 +1416,7 @@ body.on3d .bar{bottom:auto;top:14px;transform:translate(-50%,-8px)}
 body.on3d.awake .bar{transform:translate(-50%,0)}
 .bgmbar{position:fixed;left:16px;top:16px;z-index:8;display:none;flex-wrap:wrap;align-items:center;gap:6px;max-width:440px;padding:8px 10px;border-radius:12px;background:rgba(24,40,100,.94);border:1px solid rgba(255,255,255,.18);color:#dfe5f7;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.2);opacity:0;transition:opacity .3s var(--ease)}
 body.onphoto .bgmbar{display:flex}
-body.onphoto.awake .bgmbar,.bgmbar:focus-within,.bgmbar:hover{opacity:1}
+body.onphoto.awake .bgmbar,body.onphoto.bgmoff .bgmbar,.bgmbar:focus-within,.bgmbar:hover{opacity:1}
 .bgmbar .bgm-t{display:flex;align-items:center;gap:6px;font-weight:700;color:#fff;margin-right:4px}
 .bgmbar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bgmbar button{height:36px;min-width:44px;padding:0 12px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:transparent;color:#dfe5f7;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
@@ -1443,7 +1443,7 @@ body.presenter .bgmbar{display:none}
 </div>
 <button class="nextfab" id="nextFab" aria-label="다음 슬라이드">다음<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 <audio id="anthem" src="anthem.mp3" preload="auto"></audio>
-<audio id="bgm" src="onieum-piano.mp3" loop preload="metadata"></audio>
+<audio id="bgm" src="bgm-photo.mp3" loop preload="auto"></audio>
 <div class="bgmbar" id="bgmBar" role="group" aria-label="사진 촬영 배경음악">
 <span class="bgm-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>사진 촬영 배경음악</span>
 <button id="bgmPlay">일시정지</button>
@@ -1598,15 +1598,15 @@ function startAnthem(remote){
 anthem.addEventListener('ended',()=>{if(isFlag()){setA('ended');if(ch)try{ch.postMessage({anthem:'ended'})}catch(e){}}});
 anthem.addEventListener('error',()=>{if(isFlag()){setA('ready');toast('애국가 음원을 불러오지 못했습니다.')}});
 function nextStep(){go(idx+1)}
-const bgm=$('bgm');let bgmVol=.35,fadeT;
-try{const v=parseFloat(localStorage.getItem('onieum-bgm-vol'));if(v>=0&&v<=1)bgmVol=v}catch(e){}
+const bgm=$('bgm');let bgmVol=.8,fadeT;
+try{const v=parseFloat(localStorage.getItem('onieum-bgm-vol2'));if(v>=0&&v<=1)bgmVol=v}catch(e){}
 const isPhoto=()=>slides[idx]?.hasAttribute('data-bgm');
-function bgmUI(){$('bgmVol').textContent=Math.round(bgmVol*100)+'%';$('bgmPlay').textContent=bgm.paused?'재생':'일시정지'}
+function bgmUI(){$('bgmVol').textContent=Math.round(bgmVol*100)+'%';$('bgmPlay').textContent=bgm.paused?'재생':'일시정지';document.body.classList.toggle('bgmoff',bgm.paused)}
 function fadeTo(t,done){clearInterval(fadeT);fadeT=setInterval(()=>{const d=t-bgm.volume;if(Math.abs(d)<=.02){bgm.volume=Math.max(0,Math.min(1,t));clearInterval(fadeT);done&&done();return}bgm.volume=Math.max(0,Math.min(1,bgm.volume+(d>0?.02:-.02)))},45)}
-function bgmStart(){if(!bgm.paused){fadeTo(bgmVol);return}bgm.volume=0;const pr=bgm.play();if(pr&&pr.catch)pr.catch(()=>{bgmUI();toast('배경음악은 왼쪽 아래 「재생」을 눌러 주세요')});fadeTo(bgmVol);bgmUI()}
+function bgmStart(){if(!bgm.paused){fadeTo(bgmVol);return}bgm.volume=0;const pr=bgm.play();if(pr&&pr.catch)pr.catch(()=>{bgmUI();toast('배경음악은 왼쪽 위 「재생」을 눌러 주세요')});fadeTo(bgmVol);bgmUI()}
 function bgmStop(){if(bgm.paused)return;fadeTo(0,()=>{bgm.pause();bgmUI()})}
 function bgmFor(){const on=isPhoto();document.body.classList.toggle('onphoto',on);if(on&&!document.body.classList.contains('presenter'))bgmStart();else bgmStop()}
-function bgmSet(v){bgmVol=Math.round(Math.max(0,Math.min(1,v))*100)/100;clearInterval(fadeT);bgm.volume=bgmVol;try{localStorage.setItem('onieum-bgm-vol',bgmVol)}catch(e){}bgmUI()}
+function bgmSet(v){bgmVol=Math.round(Math.max(0,Math.min(1,v))*100)/100;clearInterval(fadeT);bgm.volume=bgmVol;try{localStorage.setItem('onieum-bgm-vol2',bgmVol)}catch(e){}bgmUI()}
 bgm.addEventListener('play',bgmUI);bgm.addEventListener('pause',bgmUI);
 $('bgmPlay').onclick=()=>{if(bgm.paused)bgmStart();else{clearInterval(fadeT);bgm.pause()}};
 $('bgmDown').onclick=()=>bgmSet(bgmVol-.1);
