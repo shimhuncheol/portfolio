@@ -20,6 +20,7 @@ button{font:inherit;color:inherit}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="onG" x1="0" x2="1"><stop offset="0" stop-color="#3a4ea6"/><stop offset=".55" stop-color="#8e529d"/><stop offset="1" stop-color="#5692bd"/></linearGradient>
 <g id="net" fill="none"><circle cx="620" cy="0" r="70" stroke="rgba(31,59,143,0.05)" stroke-width="1.6"/><circle cx="620" cy="0" r="104" stroke="rgba(31,59,143,0.054000000000000006)" stroke-width="1.6"/><circle cx="620" cy="0" r="138" stroke="rgba(31,59,143,0.058)" stroke-width="1.6"/><circle cx="620" cy="0" r="172" stroke="rgba(31,59,143,0.05)" stroke-width="1.6"/><circle cx="620" cy="0" r="206" stroke="rgba(31,59,143,0.054000000000000006)" stroke-width="1.6"/><circle cx="620" cy="0" r="240" stroke="rgba(31,59,143,0.058)" stroke-width="1.6"/><circle cx="620" cy="0" r="274" stroke="rgba(31,59,143,0.05)" stroke-width="1.6"/><circle cx="620" cy="0" r="308" stroke="rgba(31,59,143,0.054000000000000006)" stroke-width="1.6"/><circle cx="620" cy="0" r="342" stroke="rgba(31,59,143,0.058)" stroke-width="1.6"/><circle cx="620" cy="0" r="376" stroke="rgba(31,59,143,0.05)" stroke-width="1.6"/><circle cx="620" cy="0" r="410" stroke="rgba(31,59,143,0.054000000000000006)" stroke-width="1.6"/><circle cx="620" cy="0" r="444" stroke="rgba(31,59,143,0.058)" stroke-width="1.6"/><circle cx="620" cy="0" r="478" stroke="rgba(31,59,143,0.05)" stroke-width="1.6"/><circle cx="620" cy="0" r="512" stroke="rgba(31,59,143,0.054000000000000006)" stroke-width="1.6"/><circle cx="620" cy="0" r="546" stroke="rgba(31,59,143,0.058)" stroke-width="1.6"/><circle cx="620" cy="0" r="580" stroke="rgba(31,59,143,0.05)" stroke-width="1.6"/><circle cx="620" cy="0" r="614" stroke="rgba(31,59,143,0.054000000000000006)" stroke-width="1.6"/><circle cx="620" cy="0" r="206" stroke="#8e529d" stroke-opacity=".35" stroke-width="2.2"/><circle cx="620" cy="0" r="410" stroke="#5692bd" stroke-opacity=".3" stroke-width="2.2"/><circle cx="414" cy="0" r="7" fill="#8e529d"/><circle cx="330" cy="270" r="6" fill="#5692bd"/><circle cx="460" cy="160" r="5" fill="#3a4ea6"/></g></defs></svg>
 
 <style>
@@ -170,11 +171,10 @@ h2{font-family:var(--head);font-size:3.4cqw;line-height:1.3;font-weight:400;lett
 <section class="slide" data-sec="내빈 소개" data-at="14:33" data-note="[사회 김경희 · 4분]
 오늘 자리를 빛내 주시기 위해 참석해 주신 귀한 내빈 여러분을 소개해 올리겠습니다.
 소개되는 분께서는 잠시 자리에서 일어서 주시거나 가벼운 인사로 화답해 주시면 감사하겠습니다.
-(내빈 명단 순차 호명)"><div class="st">
+(내빈 명단 순차 호명)"><div class="st center">
+<svg class="net dim" viewBox="0 0 620 580"><use href="#net"/></svg>
 <div class="body">
-<h2>함께해 주신 분들</h2>
-<ul class="guests hv" data-list="guests"></ul>
-<div class="edbar"><button class="edbtn" data-edit="guests">명단 수정</button><button class="edreset" data-reset="guests">처음 명단으로</button></div>
+<h1 class="frame">내빈 소개</h1>
 </div></div></section>
 
 <section class="slide" data-sec="환영사" data-at="14:37" data-note="[사회 김경희 · 1분]
@@ -203,11 +203,27 @@ h2{font-family:var(--head);font-size:3.4cqw;line-height:1.3;font-weight:400;lett
 .sec .part{font-size:1.6cqw;font-weight:700;color:var(--on)}
 .sec .who{font-size:1.9cqw;color:var(--mute)}
 .sec .who b{color:var(--ink);margin-left:1cqw}
+.onmark{position:absolute;right:4.5cqw;top:50%;transform:translateY(-44%);width:30cqw;height:auto;z-index:0;pointer-events:none;opacity:.55;overflow:visible}
+.onmark text{font-family:var(--head)}
+.on-big{font-size:168px;text-anchor:middle;fill:url(#onG);fill-opacity:.1;stroke:url(#onG);stroke-width:2.4;letter-spacing:4px}
+.on-k{font-size:22px;font-weight:700;text-anchor:end}
+.on-r .on-k{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:800}
+.on-r:first-child .on-k,.r1 .on-k{font-family:"Noto Serif KR","Nanum Myeongjo",serif}
+.on-d{font-size:17px;fill:#5b6483;font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:600}
+.on-r{animation:onr 9s ease-in-out infinite;opacity:.45}
+.on-r.r2{animation-delay:3s}.on-r.r3{animation-delay:6s}
+@keyframes onr{0%,40%,100%{opacity:.45}10%,30%{opacity:1}}
 </style>
 <section class="slide" data-sec="온이음터 구축 사례" data-at="14:47" data-note="[사회 김경희 · 1분]
 이제 본교의 새로운 배움 공간인 AI융합실 ‘온이음터’의 개관을 기념하며, 공간 구축 사례와 운영 방향을 공유하는 시간을 갖겠습니다. 본교의 정보부장인 심훈철 선생님께서 발표해 주시겠습니다.
 [발표 심훈철 · 7분, 14:48~14:55]"><div class="st sec">
 <svg class="net" viewBox="0 0 620 580"><use href="#net"/></svg>
+<svg class="onmark" viewBox="0 0 360 300" aria-hidden="true">
+<text x="180" y="168" class="on-big">ON</text>
+<g class="on-r r1"><text x="108" y="214" class="on-k" fill="#2f5fbf">溫</text><text x="122" y="214" class="on-d">따뜻할 온 · 따뜻하게 잇다</text></g>
+<g class="on-r r2"><text x="108" y="248" class="on-k" fill="#8e3f98">ON</text><text x="122" y="248" class="on-d">ON going · 계속 나아가다</text></g>
+<g class="on-r r3"><text x="108" y="282" class="on-k" fill="#4f97c4">ONam</text><text x="122" y="282" class="on-d">오남에서 시작하다</text></g>
+</svg>
 <div class="body">
 <p class="part">발표 1</p>
 <h1 class="frame"><span class="g">AI</span>융합실 온이음터<br>구축 사례와 운영 방향</h1>
@@ -417,6 +433,12 @@ h2{font-family:var(--head);font-size:3.4cqw;line-height:1.3;font-weight:400;lett
 <section class="slide" data-sec="성과발표회" data-at="14:55" data-note="[사회 김경희 · 1분]
 이어서 2026학년도 한 해 동안 오남초등학교가 추진한 AI 중점학교 운영 성과와 교육과정 연계 수업 사례를 나누겠습니다."><div class="st sec">
 <svg class="net" viewBox="0 0 620 580"><use href="#net"/></svg>
+<svg class="onmark" viewBox="0 0 360 300" aria-hidden="true">
+<text x="180" y="168" class="on-big">ON</text>
+<g class="on-r r1"><text x="108" y="214" class="on-k" fill="#2f5fbf">溫</text><text x="122" y="214" class="on-d">따뜻할 온 · 따뜻하게 잇다</text></g>
+<g class="on-r r2"><text x="108" y="248" class="on-k" fill="#8e3f98">ON</text><text x="122" y="248" class="on-d">ON going · 계속 나아가다</text></g>
+<g class="on-r r3"><text x="108" y="282" class="on-k" fill="#4f97c4">ONam</text><text x="122" y="282" class="on-d">오남에서 시작하다</text></g>
+</svg>
 <div class="body">
 <p class="part">성과발표회</p>
 <h1 class="frame">2026학년도<br><span class="g">AI</span> 중점학교 성과발표회</h1>
@@ -568,6 +590,9 @@ h2{font-family:var(--head);font-size:3.4cqw;line-height:1.3;font-weight:400;lett
 .ax-key{opacity:0;animation:axIn2 6s steps(1) infinite}
 @keyframes axIn2{0%,80%{opacity:0}82%,94%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.ax-face.f3{opacity:1}.ax-face.f1{opacity:0}.ax-px.on{fill:#a8468f}.ax-fill,.ax-bar{transform:none}.ax-in,.ax-key,.ax-l1{opacity:1}.ax-draw{stroke-dashoffset:0}}
+.ax-4{gap:1.4cqw}
+.ax-4 .ax-txt b{font-size:1.6cqw}
+.ax-4 .ax-txt p{font-size:1.2cqw}
 .ax-6{gap:1.5cqw 1.6cqw}
 .ax-6 .ax-card{flex-direction:row;min-height:12.4cqw}
 .ax-6 .ax-stage{flex:0 0 44%;height:auto;border-bottom:0;border-right:1px solid rgba(31,59,143,.1)}
@@ -589,31 +614,33 @@ h2{font-family:var(--head);font-size:3.4cqw;line-height:1.3;font-weight:400;lett
 <h2>세 갈래로 보는 오남초 AI 수업</h2>
 <div class="ax-ov">
 <div class="ax-c"><div class="ax-hd"><span class="ax-no">01</span><h3>AI를 배우다</h3></div><p class="ax-sub">원리를 직접 경험하는 AI 이해 교육</p><ul>
-<li><a href="#ax-h1" data-goto="ax-h1"><b>티처블 머신으로 지도학습 체험</b><small>6학년 · 박재훈</small><i>→</i></a></li>
-<li><a href="#ax-g4a" data-goto="ax-g4a"><b>Quick Draw·마이크로비트로 AI 원리 체험</b><small>4학년 · 심훈철</small><i>→</i></a></li>
+<li><a href="#ax-h1" data-goto="ax-h1"><b>티처블 머신으로 지도학습 체험</b><small>고학년</small><i>→</i></a></li>
+<li><a href="#ax-h1" data-goto="ax-h1"><b>Quick Draw·마이크로비트로 AI 원리 체험</b><small>중학년</small><i>→</i></a></li>
 </ul></div>
 <div class="ax-c"><div class="ax-hd"><span class="ax-no">02</span><h3>AI로 배우다</h3></div><p class="ax-sub">교과 속에서 AI를 도구로 쓰는 교과 융합</p><ul>
-<li><a href="#ax-h2" data-goto="ax-h2"><b>평화통일 AI 노래·뮤직비디오</b><small>4학년 · 심훈철 · 도덕</small><i>→</i></a></li>
-<li><a href="#ax-h2" data-goto="ax-h2"><b>상상의 날개 전자책</b><small>4학년 · 심훈철 · 국어</small><i>→</i></a></li>
-<li><a href="#ax-h2" data-goto="ax-h2"><b>캔바 활용 AI 교과 융합</b><small>6학년 · 박재훈</small><i>→</i></a></li>
-<li><a href="#ax-h2" data-goto="ax-h2"><b>캔바로 영화 포스터 만들기</b><small>5학년 · 심상훈</small><i>→</i></a></li>
-<li><a href="#ax-h2" data-goto="ax-h2"><b>AI로 만든 우리 마을 노래·여행</b><small>2학년 · 지웅</small><i>→</i></a></li>
+<li><a href="#ax-h2" data-goto="ax-h2"><b>평화통일 AI 노래·뮤직비디오</b><small>중학년 · 도덕</small><i>→</i></a></li>
+<li><a href="#ax-h2" data-goto="ax-h2"><b>상상의 날개 전자책</b><small>중학년 · 국어</small><i>→</i></a></li>
+<li><a href="#ax-h2" data-goto="ax-h2"><b>캔바 활용 AI 교과 융합</b><small>고학년</small><i>→</i></a></li>
+<li><a href="#ax-h2" data-goto="ax-h2"><b>캔바로 영화 포스터 만들기</b><small>고학년</small><i>→</i></a></li>
+<li><a href="#ax-h2" data-goto="ax-h2"><b>AI로 만든 우리 마을 노래·여행</b><small>저학년</small><i>→</i></a></li>
 </ul></div>
 <div class="ax-c last"><div class="ax-hd"><span class="ax-no">03</span><h3>선생님이 만들다</h3></div><p class="ax-sub">선생님이 직접 설계하고 만든 수업·업무</p><ul>
-<li><a href="#ax-h3" data-goto="ax-h3"><b>스노클·팅커캐드 평면도형 단원설계</b><small>5학년 · 심상훈</small><i>→</i></a></li>
-<li><a href="#ax-h3" data-goto="ax-h3"><b>AI로 만든 수업 웹앱 퀴즈 포트리스</b><small>4학년 · 심훈철</small><i>→</i></a></li>
-<li><a href="#ax-bo" data-goto="ax-bo"><b>감염병 대응 모의훈련 웹앱</b><small>보건 · 강현정</small><i>→</i></a></li>
+<li><a href="#ax-h3" data-goto="ax-h3"><b>스노클·팅커캐드 평면도형 단원설계</b><small>고학년</small><i>→</i></a></li>
+<li><a href="#ax-h3" data-goto="ax-h3"><b>AI로 만든 수업 웹앱 퀴즈 포트리스</b><small>중학년</small><i>→</i></a></li>
+<li><a href="#ax-bo" data-goto="ax-bo"><b>감염병 대응 모의훈련 웹앱</b><small>보건 · 교직원</small><i>→</i></a></li>
 </ul></div>
 </div>
 </div></div></section>
 
 <section class="slide" id="ax-h1" data-sec="AI 수업 사례" data-at="14:58" data-note="[사회 김경희] 첫 번째 갈래, AI를 배우는 수업입니다.
 · 티처블 머신: 예시를 모아 학습시키며 지도학습 체험 (박재훈 · 6학년)
-· Quick Draw·마이크로비트: AI가 작동하는 원리 체험 (심훈철 · 4학년, 다음 장)"><div class="st case">
+· Quick Draw·AutoDraw: AI가 내 낙서를 알아맞히는 경험 (심훈철 · 4학년)
+· 마이크로비트: 흔들면 1~6이 나오는 주사위, 버튼 숫자 세기 코딩
+· 센서 신호를 코드가 처리해 결과를 내는 흐름, 입력→처리→출력으로 AI의 원리를 연결했습니다."><div class="st case">
 <div class="body">
 <h2><span class="ax-k">01 · AI를 배우다</span>원리를 직접 경험하며 AI를 이해합니다</h2>
-<div class="ax-cards" style="--n:2">
-<div class="ax-card it"><div class="ax-stage" style="--h:17cqw"><svg viewBox="0 0 320 150" aria-hidden="true">
+<div class="ax-cards ax-4" style="--n:4">
+<div class="ax-card it"><div class="ax-stage" style="--h:15cqw"><svg viewBox="0 0 320 150" aria-hidden="true">
 <text x="20" y="16" font-size="9" fill="#5b6483">동그라미</text>
 <g><rect x="20" y="22" width="26" height="26" rx="5" fill="#fff" stroke="#c9d0e4" class="ax-pop"/><circle cx="33" cy="35" r="7" fill="#4f97c4" class="ax-pop"/></g>
 <g style="--d:.2s"><rect x="52" y="22" width="26" height="26" rx="5" fill="#fff" stroke="#c9d0e4" class="ax-pop" style="animation-delay:.2s"/><circle cx="65" cy="35" r="8" fill="#4f97c4" class="ax-pop" style="animation-delay:.2s"/></g>
@@ -634,39 +661,15 @@ h2{font-family:var(--head);font-size:3.4cqw;line-height:1.3;font-weight:400;lett
 <text x="230" y="104" font-size="9" fill="#26304f">세모</text><rect x="230" y="108" width="80" height="8" rx="4" fill="#e4e8f6"/><rect x="230" y="108" width="5" height="8" rx="4" fill="#8e529d" class="ax-bar"/>
 <text x="310" y="76" font-size="10" fill="#2f5fbf" text-anchor="end" class="ax-in">96%</text>
 </svg></div><div class="ax-txt"><b>티처블 머신으로 지도학습 체험</b><p>예시를 모아 분류하고 학습시키며 AI가 배우는 방식을 직접 체험</p></div></div>
-<div class="ax-card it"><div class="ax-stage" style="--h:17cqw"><svg viewBox="0 0 320 150" aria-hidden="true">
-<rect x="18" y="30" width="70" height="70" rx="8" fill="#fff" stroke="#c9d0e4"/>
-<path class="ax-draw" d="M30 88V58h46v30H30M27 60l26-20 26 20" fill="none" stroke="#26304f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<g class="ax-in"><rect x="16" y="108" width="74" height="20" rx="10" fill="#2f5fbf"/><text x="53" y="122" font-size="10" fill="#fff" text-anchor="middle">“집이네요!”</text></g>
-<g class="ax-board">
-<rect x="112" y="18" width="96" height="114" rx="14" fill="#1d2a63"/>
-<circle cx="124" cy="75" r="6" fill="#2f3c7a" stroke="#8fa1db"/><text x="124" y="78.5" font-size="8" fill="#fff" text-anchor="middle">A</text>
-<circle cx="196" cy="75" r="6" fill="#2f3c7a" stroke="#8fa1db"/><text x="196" y="78.5" font-size="8" fill="#fff" text-anchor="middle">B</text>
-<circle cx="132" cy="44" r="4" class="ax-led"/><circle cx="132" cy="58" r="4" class="ax-led"/><circle cx="132" cy="72" r="4" class="ax-led"/><circle cx="132" cy="86" r="4" class="ax-led"/><circle cx="132" cy="100" r="4" class="ax-led"/><circle cx="146" cy="44" r="4" class="ax-led"/><circle cx="146" cy="58" r="4" class="ax-led"/><circle cx="146" cy="72" r="4" class="ax-led"/><circle cx="146" cy="86" r="4" class="ax-led"/><circle cx="146" cy="100" r="4" class="ax-led"/><circle cx="160" cy="44" r="4" class="ax-led"/><circle cx="160" cy="58" r="4" class="ax-led"/><circle cx="160" cy="72" r="4" class="ax-led"/><circle cx="160" cy="86" r="4" class="ax-led"/><circle cx="160" cy="100" r="4" class="ax-led"/><circle cx="174" cy="44" r="4" class="ax-led"/><circle cx="174" cy="58" r="4" class="ax-led"/><circle cx="174" cy="72" r="4" class="ax-led"/><circle cx="174" cy="86" r="4" class="ax-led"/><circle cx="174" cy="100" r="4" class="ax-led"/><circle cx="188" cy="44" r="4" class="ax-led"/><circle cx="188" cy="58" r="4" class="ax-led"/><circle cx="188" cy="72" r="4" class="ax-led"/><circle cx="188" cy="86" r="4" class="ax-led"/><circle cx="188" cy="100" r="4" class="ax-led"/><g class="ax-face f1" style="animation-delay:0s"><circle cx="160" cy="72" r="5" class="ax-ledon"/></g><g class="ax-face f2" style="animation-delay:1s"><circle cx="146" cy="58" r="5" class="ax-ledon"/><circle cx="174" cy="86" r="5" class="ax-ledon"/></g><g class="ax-face f3" style="animation-delay:2s"><circle cx="146" cy="58" r="5" class="ax-ledon"/><circle cx="160" cy="72" r="5" class="ax-ledon"/><circle cx="174" cy="86" r="5" class="ax-ledon"/></g><g class="ax-face f4" style="animation-delay:3s"><circle cx="146" cy="58" r="5" class="ax-ledon"/><circle cx="174" cy="58" r="5" class="ax-ledon"/><circle cx="146" cy="86" r="5" class="ax-ledon"/><circle cx="174" cy="86" r="5" class="ax-ledon"/></g><g class="ax-face f5" style="animation-delay:4s"><circle cx="146" cy="58" r="5" class="ax-ledon"/><circle cx="174" cy="58" r="5" class="ax-ledon"/><circle cx="160" cy="72" r="5" class="ax-ledon"/><circle cx="146" cy="86" r="5" class="ax-ledon"/><circle cx="174" cy="86" r="5" class="ax-ledon"/></g><g class="ax-face f6" style="animation-delay:5s"><circle cx="146" cy="58" r="5" class="ax-ledon"/><circle cx="174" cy="58" r="5" class="ax-ledon"/><circle cx="146" cy="72" r="5" class="ax-ledon"/><circle cx="174" cy="72" r="5" class="ax-ledon"/><circle cx="146" cy="86" r="5" class="ax-ledon"/><circle cx="174" cy="86" r="5" class="ax-ledon"/></g>
-<rect x="138" y="118" width="44" height="6" rx="3" fill="#c9a548"/>
-</g>
-<text x="232" y="52" font-size="10" fill="#5b6483">입력</text><text x="232" y="66" font-size="12" fill="#1f3b8f">흔들기</text>
-<path d="M240 76v12" stroke="#8fa1db" stroke-width="2" marker-end="url(#axArr)"/>
-<text x="232" y="106" font-size="10" fill="#5b6483">출력</text><text x="232" y="120" font-size="12" fill="#a8468f">주사위 1~6</text>
-</svg></div><div class="ax-txt"><b>Quick Draw·마이크로비트로 AI 원리 체험</b><p>AI가 낙서를 알아맞히는 체험에서 센서·버튼 코딩까지</p></div></div>
-</div>
-</div></div></section>
 
-<section class="slide" id="ax-g4a" data-sec="AI 수업 사례" data-note="[심훈철 · 약 1분]
-· Quick Draw·AutoDraw로 AI가 내 낙서를 알아맞히는 경험부터 시작했습니다.
-· 마이크로비트로 흔들면 1~6이 나오는 주사위, 버튼 숫자 세기를 코딩했습니다.
-· 센서 신호를 코드가 처리해 결과를 내는 흐름, 입력→처리→출력으로 AI의 원리를 연결했습니다."><div class="st case">
-<div class="body">
-<h2><span class="ax-k">01 · AI를 배우다</span>만지고 움직이며 AI의 원리를 알다</h2>
-<div class="ax-cards" style="--n:3">
-<div class="ax-card it"><div class="ax-stage" style="--h:16cqw"><svg viewBox="0 0 240 120" aria-hidden="true">
+<div class="ax-card it"><div class="ax-stage" style="--h:15cqw"><svg viewBox="0 0 240 120" aria-hidden="true">
 <rect x="22" y="14" width="96" height="92" rx="8" fill="#fff" stroke="#c9d0e4"/>
 <path class="ax-draw" d="M42 92V60h56v32H42M38 62l32-24 32 24M62 92V74h16v18" fill="none" stroke="#26304f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 <g class="ax-in"><rect x="134" y="24" width="88" height="24" rx="12" fill="#e4e8f6"/><text x="178" y="40" font-size="10" fill="#5b6483" text-anchor="middle">고양이인가요?</text></g>
 <g class="ax-key"><rect x="134" y="60" width="88" height="26" rx="13" fill="#2f5fbf"/><text x="178" y="77" font-size="11" fill="#fff" text-anchor="middle">“집이네요!”</text></g>
 <g class="ax-spin" ><circle cx="150" cy="100" r="6" fill="none" stroke="#8e529d" stroke-width="2" stroke-dasharray="3 3"/></g><text x="162" y="104" font-size="9" fill="#5b6483">AI가 추측 중</text>
 </svg></div><div class="ax-txt"><b>AI가 내 그림을 맞혀요</b><p>Quick Draw·AutoDraw로 그림 인식 체험</p></div></div>
-<div class="ax-card it"><div class="ax-stage" style="--h:16cqw"><svg viewBox="40 8 240 134" aria-hidden="true"><g class="ax-board">
+<div class="ax-card it"><div class="ax-stage" style="--h:15cqw"><svg viewBox="40 8 240 134" aria-hidden="true"><g class="ax-board">
 <rect x="112" y="18" width="96" height="114" rx="14" fill="#1d2a63"/>
 <circle cx="124" cy="75" r="6" fill="#2f3c7a" stroke="#8fa1db"/><text x="124" y="78.5" font-size="8" fill="#fff" text-anchor="middle">A</text>
 <circle cx="196" cy="75" r="6" fill="#2f3c7a" stroke="#8fa1db"/><text x="196" y="78.5" font-size="8" fill="#fff" text-anchor="middle">B</text>
@@ -674,7 +677,7 @@ h2{font-family:var(--head);font-size:3.4cqw;line-height:1.3;font-weight:400;lett
 <rect x="138" y="118" width="44" height="6" rx="3" fill="#c9a548"/>
 </g>
 <text x="226" y="62" font-size="10" fill="#5b6483">흔들면</text><text x="226" y="78" font-size="12" fill="#a8468f">1~6</text></svg></div><div class="ax-txt"><b>마이크로비트 코딩</b><p>흔들면 주사위, 버튼으로 숫자 세기</p></div></div>
-<div class="ax-card it"><div class="ax-stage" style="--h:16cqw"><svg viewBox="0 0 240 120" aria-hidden="true">
+<div class="ax-card it"><div class="ax-stage" style="--h:15cqw"><svg viewBox="0 0 240 120" aria-hidden="true">
 <path d="M58 60H94M146 60H182" stroke="#8fa1db" stroke-width="2" stroke-dasharray="4 3"/>
 <circle r="4" fill="#a8468f"><animateMotion dur="2.4s" repeatCount="indefinite" path="M40 60H200"/></circle>
 <rect x="14" y="38" width="44" height="44" rx="10" fill="#fff" stroke="#5873c2" stroke-width="1.6"/>
@@ -690,6 +693,8 @@ h2{font-family:var(--head);font-size:3.4cqw;line-height:1.3;font-weight:400;lett
 </div>
 </div></div></section>
 
+
+
 <section class="slide" id="ax-h2" data-sec="AI 수업 사례" data-at="15:04" data-note="[사회 김경희] 두 번째 갈래, 교과 속에서 AI를 도구로 쓴 교과 융합 수업입니다.
 · 평화통일 AI 노래: 가사를 쓰고 7요소 프롬프트로 노래 6곡 (심훈철 · 도덕)
 · 뮤직비디오 「2026 에피소드」: 버튼으로 유튜브 재생
@@ -700,7 +705,7 @@ h2{font-family:var(--head);font-size:3.4cqw;line-height:1.3;font-weight:400;lett
 <div class="ax-cards ax-6" style="--n:3">
 <div class="ax-card it"><div class="ax-stage"><svg viewBox="0 0 240 120" aria-hidden="true"><rect x="46" y="34" width="9" height="56" rx="3" fill="#3a4ea6" class="ax-eq" style="animation-delay:0s"/><rect x="60" y="34" width="9" height="56" rx="3" fill="#5873c2" class="ax-eq" style="animation-delay:0.3s"/><rect x="74" y="34" width="9" height="56" rx="3" fill="#8a4f9e" class="ax-eq" style="animation-delay:0.15s"/><rect x="88" y="34" width="9" height="56" rx="3" fill="#a8468f" class="ax-eq" style="animation-delay:0.45s"/><rect x="102" y="34" width="9" height="56" rx="3" fill="#5692bd" class="ax-eq" style="animation-delay:0.05s"/><rect x="116" y="34" width="9" height="56" rx="3" fill="#3a4ea6" class="ax-eq" style="animation-delay:0.35s"/><rect x="130" y="34" width="9" height="56" rx="3" fill="#8a4f9e" class="ax-eq" style="animation-delay:0.2s"/><rect x="144" y="34" width="9" height="56" rx="3" fill="#5873c2" class="ax-eq" style="animation-delay:0.5s"/><rect x="158" y="34" width="9" height="56" rx="3" fill="#a8468f" class="ax-eq" style="animation-delay:0.1s"/><rect x="172" y="34" width="9" height="56" rx="3" fill="#3a4ea6" class="ax-eq" style="animation-delay:0.4s"/>
 <g transform="translate(196 52)"><g class="ax-note"><path d="M0 0v-20l14-4v18" fill="none" stroke="#a8468f" stroke-width="2.4"/><ellipse cx="-3" cy="0" rx="5" ry="4" fill="#a8468f"/><ellipse cx="11" cy="-6" rx="5" ry="4" fill="#a8468f"/></g></g>
-<text x="46" y="108" font-size="9" fill="#5b6483">가사 · 장르 · 분위기 · 보컬 · 악기 · 템포</text></svg></div><div class="ax-txt"><b>평화통일 AI 노래</b><p>가사를 쓰고 프롬프트로 노래 6곡 완성</p></div></div>
+<text x="46" y="108" font-size="9" fill="#5b6483">가사 · 장르 · 분위기 · 보컬 · 악기 · 템포</text></svg></div><div class="ax-txt"><b>평화통일 AI 노래</b><p>가사를 쓰고 프롬프트로 노래 6곡 완성</p><a class="lk" href="https://www.canva.com/design/DAHaYrYn7bU/UU_sj05JqNapofcK4dx1uw/edit" target="_blank" rel="noopener">노래 듣기</a></div></div>
 <div class="ax-card it"><div class="ax-stage"><svg viewBox="0 0 240 120" aria-hidden="true">
 <defs><clipPath id="axFilm"><rect x="10" y="22" width="220" height="54" rx="4"/></clipPath></defs>
 <rect x="10" y="22" width="220" height="54" rx="4" fill="#1d2a63"/>
@@ -874,6 +879,12 @@ if(i<0)return;const d=document.getElementById('deck');d.scrollTo({left:i*d.clien
 이어서 본교에서 진행했던 AI 중점학교의 사업 경과와 추진 과정을 살펴보겠습니다. AI 중점학교의 주무인 정보부장 심훈철 선생님이 발표하겠습니다.
 [발표 심훈철 · 6분, 15:19~15:25]"><div class="st sec">
 <svg class="net" viewBox="0 0 620 580"><use href="#net"/></svg>
+<svg class="onmark" viewBox="0 0 360 300" aria-hidden="true">
+<text x="180" y="168" class="on-big">ON</text>
+<g class="on-r r1"><text x="108" y="214" class="on-k" fill="#2f5fbf">溫</text><text x="122" y="214" class="on-d">따뜻할 온 · 따뜻하게 잇다</text></g>
+<g class="on-r r2"><text x="108" y="248" class="on-k" fill="#8e3f98">ON</text><text x="122" y="248" class="on-d">ON going · 계속 나아가다</text></g>
+<g class="on-r r3"><text x="108" y="282" class="on-k" fill="#4f97c4">ONam</text><text x="122" y="282" class="on-d">오남에서 시작하다</text></g>
+</svg>
 <div class="body">
 <p class="part">발표 2</p>
 <h1 class="frame"><span class="g">AI</span> 중점학교<br>사업 경과와 추진 과정</h1>
