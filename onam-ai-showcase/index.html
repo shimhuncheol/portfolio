@@ -1268,6 +1268,69 @@ if(i<0)return;const d=document.getElementById('deck');d.scrollTo({left:i*d.clien
 </div></div></section>
 
 <style>
+.photo .st{background:radial-gradient(ellipse 60% 70% at 18% 62%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 70%),linear-gradient(160deg,#f8f9fc 0%,#eef1f7 55%,#e7ebf5 100%)}
+.photo .st::after{display:none}
+.photo .arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.photo .arcs circle{fill:none;stroke:#fff;stroke-width:1.6}
+.ph-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:2.4cqw;z-index:1}
+.ph-drone{width:10cqw;height:auto;animation:phov 4.5s ease-in-out infinite}
+@keyframes phov{0%,100%{transform:translateY(0)}50%{transform:translateY(-.5cqw)}}
+.ph-drone .pr{transform-box:fill-box;transform-origin:center;animation:pspin .5s linear infinite}
+@keyframes pspin{to{transform:rotate(360deg)}}
+.ph-year{font-family:var(--head);font-size:2.55cqw;color:#15192e;letter-spacing:-.02em;margin-top:.8cqw}
+.pframe{position:relative;margin-top:1.5cqw;padding:1.7cqw 5.4cqw 1.9cqw;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(100deg,#8e3f98 0%,#5a63b6 40%,#2bb5c2 100%) border-box;border:.6cqw solid transparent;border-radius:1.6cqw;box-shadow:0 .6cqw 2cqw rgba(31,59,143,.14)}
+.pframe::before,.pframe::after{content:"";position:absolute;top:16%;height:46%;width:1.5cqw;background:linear-gradient(180deg,#4c4ca6,#3a4ea6)}
+.pframe::before{left:-2.05cqw;border-radius:.9cqw 0 0 .9cqw}
+.pframe::after{right:-2.05cqw;top:30%;background:linear-gradient(180deg,#6a59b0,#8e3f98);border-radius:0 .9cqw .9cqw 0}
+.pframe h1{font-family:var(--head);font-weight:400;font-size:4.5cqw;line-height:1.32;color:#24449c;text-align:center;letter-spacing:-.025em}
+.pframe .ai{position:relative;display:inline-block;background:linear-gradient(135deg,#4b55b2 0%,#8e3f98 70%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:.4cqw}
+.pframe .ai::after{content:"";position:absolute;right:-.7cqw;top:-.3cqw;width:1.3cqw;height:1.3cqw;background:#3fa7c4;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:ptw 2.6s ease-in-out infinite}
+.pframe h1 span+br+.ai::after{animation-delay:1.3s}
+@keyframes ptw{0%,100%{transform:scale(.75);opacity:.7}50%{transform:scale(1.1);opacity:1}}
+.ph-meta{display:flex;gap:5cqw;margin-top:2.4cqw;font-family:var(--head);font-size:2.25cqw;color:#15192e;letter-spacing:-.02em}
+.ph-meta span{display:flex;align-items:center;gap:1cqw}
+.ph-meta i{width:2.9cqw;height:2.9cqw;border-radius:.6cqw;background:linear-gradient(135deg,#3a4ea6,#8e3f98);display:grid;place-items:center;flex:none}
+.ph-meta svg{width:1.8cqw;height:1.8cqw;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ph-foot{position:absolute;left:50%;bottom:2.4cqw;transform:translateX(-50%);display:flex;align-items:center;gap:1.1cqw;z-index:2}
+.ph-foot img{width:5.2cqw;height:5.2cqw}
+.ph-foot b{display:block;font-family:var(--head);font-weight:400;font-size:2.4cqw;color:#15192e;letter-spacing:-.02em}
+.ph-foot small{display:block;font-size:1.05cqw;font-weight:600;color:var(--mute)}
+.photo .il.l{left:3.5cqw;bottom:2cqw;width:15.5cqw}
+.photo .il.r{right:3.5cqw;bottom:1.8cqw;width:13.5cqw}
+body.onphoto .nextfab{opacity:0}
+body.onphoto .nextfab:hover,body.onphoto .nextfab:focus-visible{opacity:1}
+</style>
+<section class="slide photo" data-sec="사진 촬영" data-notop data-bgm data-note="[사진 촬영] 이 화면을 띄운 채 단체 사진을 찍습니다.
+· 이 장에 오면 잔잔한 배경음악이 서서히 나옵니다.
+· 마우스를 움직이면 왼쪽 아래에 배경음악 조절이 보입니다: 일시정지·재생, 소리 줄이기(−)·키우기(+). 키보드 M은 일시정지·재생.
+· 다음 장으로 넘기면 음악이 서서히 꺼집니다."><div class="st">
+<svg class="arcs" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g opacity=".75"><circle cx="-120" cy="560" r="260"/><circle cx="-120" cy="560" r="300"/><circle cx="-120" cy="560" r="340"/><circle cx="-120" cy="560" r="380"/><circle cx="-120" cy="560" r="420"/><circle cx="-120" cy="560" r="460"/><circle cx="-120" cy="560" r="500"/><circle cx="-120" cy="560" r="540"/></g>
+<g opacity=".7"><circle cx="1720" cy="140" r="300"/><circle cx="1720" cy="140" r="340"/><circle cx="1720" cy="140" r="380"/><circle cx="1720" cy="140" r="420"/><circle cx="1720" cy="140" r="460"/><circle cx="1720" cy="140" r="500"/><circle cx="1720" cy="140" r="540"/></g>
+<g opacity=".6"><circle cx="820" cy="1180" r="420"/><circle cx="820" cy="1180" r="460"/><circle cx="820" cy="1180" r="500"/><circle cx="820" cy="1180" r="540"/></g>
+</svg>
+<img class="il l" src="il-left.png" alt="">
+<img class="il r" src="il-right.png" alt="">
+<div class="ph-wrap">
+<svg class="ph-drone" viewBox="0 0 200 150" aria-hidden="true">
+<path d="M100 92v34" stroke="#26304f" stroke-width="2"/><circle cx="100" cy="128" r="3" fill="#26304f"/>
+<path d="M38 52l62 34 62-34" fill="none" stroke="#1f2a5c" stroke-width="13" stroke-linejoin="round"/>
+<path d="M38 52l62 34 62-34" fill="none" stroke="#5873c2" stroke-width="8" stroke-linejoin="round"/>
+<path d="M44 92l56-30 56 30" fill="none" stroke="#1f2a5c" stroke-width="12" stroke-linejoin="round"/>
+<path d="M44 92l56-30 56 30" fill="none" stroke="#8fa1db" stroke-width="7" stroke-linejoin="round"/>
+<path d="M76 74a24 16 0 0 1 48 0z" fill="#ef6b6b" stroke="#1f2a5c" stroke-width="2.4"/>
+<g fill="#fff" stroke="#1f2a5c" stroke-width="2.2"><rect x="31" y="36" width="14" height="18" rx="3"/><rect x="155" y="36" width="14" height="18" rx="3"/><rect x="37" y="78" width="14" height="18" rx="3"/><rect x="149" y="78" width="14" height="18" rx="3"/></g>
+<g stroke="#1f2a5c" stroke-width="2.4" stroke-linecap="round"><path class="pr" d="M20 32h30"/><path class="pr" d="M150 32h30"/><path class="pr" d="M26 74h30"/><path class="pr" d="M144 74h30"/></g>
+</svg>
+<p class="ph-year">2026학년도 오남초등학교</p>
+<div class="pframe"><h1><span class="ai">AI</span> 중점학교 성과발표회 및<br><span class="ai">AI</span> 융합실 개관행사</h1></div>
+<p class="ph-meta"><span><i><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg></i>2026. 12. 17.(목) 14:30~</span><span><i><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></i>오남초등학교 AI융합실 온이음터</span></p>
+</div>
+<div class="ph-foot"><img src="logo.png" alt="오남초등학교 교표"><span><b>오남초등학교</b><small>Onam Elementary School</small></span></div>
+</div></section>
+
+
+<style>
 .cut{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:4cqw}
 .cut li{padding:1.5cqw 0;border-bottom:1px solid var(--rule)}
 .cut span{display:block;font-size:1.35cqw;color:var(--mute)}
@@ -1351,6 +1414,16 @@ body.blanked .blank{display:block}
 body.on3d .edge{display:none}
 body.on3d .bar{bottom:auto;top:14px;transform:translate(-50%,-8px)}
 body.on3d.awake .bar{transform:translate(-50%,0)}
+.bgmbar{position:fixed;left:16px;top:16px;z-index:8;display:none;flex-wrap:wrap;align-items:center;gap:6px;max-width:440px;padding:8px 10px;border-radius:12px;background:rgba(24,40,100,.94);border:1px solid rgba(255,255,255,.18);color:#dfe5f7;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.2);opacity:0;transition:opacity .3s var(--ease)}
+body.onphoto .bgmbar{display:flex}
+body.onphoto.awake .bgmbar,.bgmbar:focus-within,.bgmbar:hover{opacity:1}
+.bgmbar .bgm-t{display:flex;align-items:center;gap:6px;font-weight:700;color:#fff;margin-right:4px}
+.bgmbar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bgmbar button{height:36px;min-width:44px;padding:0 12px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:transparent;color:#dfe5f7;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
+.bgmbar button:hover{background:rgba(255,255,255,.1);color:#fff}
+.bgmbar .bgm-v{min-width:42px;text-align:center;font-variant-numeric:tabular-nums;color:#fff}
+.bgmbar .bgm-c{flex-basis:100%;font-size:11px;color:#aab6dc}
+body.presenter .bgmbar{display:none}
 .toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:rgba(24,40,100,.95);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:14px;padding:10px 16px;border-radius:10px;z-index:12;opacity:0;transition:opacity .3s}
 .toast.show{opacity:1}
 </style>
@@ -1370,6 +1443,13 @@ body.on3d.awake .bar{transform:translate(-50%,0)}
 </div>
 <button class="nextfab" id="nextFab" aria-label="다음 슬라이드">다음<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 <audio id="anthem" src="anthem.mp3" preload="auto"></audio>
+<audio id="bgm" src="onieum-piano.mp3" loop preload="metadata"></audio>
+<div class="bgmbar" id="bgmBar" role="group" aria-label="사진 촬영 배경음악">
+<span class="bgm-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>사진 촬영 배경음악</span>
+<button id="bgmPlay">일시정지</button>
+<button id="bgmDown" aria-label="소리 줄이기">소리 −</button><span class="bgm-v" id="bgmVol">35%</span><button id="bgmUp" aria-label="소리 키우기">소리 +</button>
+<small class="bgm-c">Meditation Impromptu 01 · Kevin MacLeod (incompetech.com) · CC BY 4.0</small>
+</div>
 <div class="dot" id="dot"></div>
 <div class="blank" id="blank"></div>
 <div class="toast" id="toast" role="status"></div>
@@ -1518,9 +1598,24 @@ function startAnthem(remote){
 anthem.addEventListener('ended',()=>{if(isFlag()){setA('ended');if(ch)try{ch.postMessage({anthem:'ended'})}catch(e){}}});
 anthem.addEventListener('error',()=>{if(isFlag()){setA('ready');toast('애국가 음원을 불러오지 못했습니다.')}});
 function nextStep(){go(idx+1)}
+const bgm=$('bgm');let bgmVol=.35,fadeT;
+try{const v=parseFloat(localStorage.getItem('onieum-bgm-vol'));if(v>=0&&v<=1)bgmVol=v}catch(e){}
+const isPhoto=()=>slides[idx]?.hasAttribute('data-bgm');
+function bgmUI(){$('bgmVol').textContent=Math.round(bgmVol*100)+'%';$('bgmPlay').textContent=bgm.paused?'재생':'일시정지'}
+function fadeTo(t,done){clearInterval(fadeT);fadeT=setInterval(()=>{const d=t-bgm.volume;if(Math.abs(d)<=.02){bgm.volume=Math.max(0,Math.min(1,t));clearInterval(fadeT);done&&done();return}bgm.volume=Math.max(0,Math.min(1,bgm.volume+(d>0?.02:-.02)))},45)}
+function bgmStart(){if(!bgm.paused){fadeTo(bgmVol);return}bgm.volume=0;const pr=bgm.play();if(pr&&pr.catch)pr.catch(()=>{bgmUI();toast('배경음악은 왼쪽 아래 「재생」을 눌러 주세요')});fadeTo(bgmVol);bgmUI()}
+function bgmStop(){if(bgm.paused)return;fadeTo(0,()=>{bgm.pause();bgmUI()})}
+function bgmFor(){const on=isPhoto();document.body.classList.toggle('onphoto',on);if(on&&!document.body.classList.contains('presenter'))bgmStart();else bgmStop()}
+function bgmSet(v){bgmVol=Math.round(Math.max(0,Math.min(1,v))*100)/100;clearInterval(fadeT);bgm.volume=bgmVol;try{localStorage.setItem('onieum-bgm-vol',bgmVol)}catch(e){}bgmUI()}
+bgm.addEventListener('play',bgmUI);bgm.addEventListener('pause',bgmUI);
+$('bgmPlay').onclick=()=>{if(bgm.paused)bgmStart();else{clearInterval(fadeT);bgm.pause()}};
+$('bgmDown').onclick=()=>bgmSet(bgmVol-.1);
+$('bgmUp').onclick=()=>bgmSet(bgmVol+.1);
+bgmUI();
 function changed(remote){
   $('pos').textContent=`${idx+1} / ${N}`;
   anthemFor();
+  bgmFor();
   document.body.classList.toggle('onflag',!!isFlag());
   $('nextFab').hidden=idx>=N-1;
   load3d();
@@ -1567,7 +1662,7 @@ function setPresenter(v){
   document.body.classList.toggle('presenter',v);
   $('bPres').setAttribute('aria-pressed',v);
   try{history.replaceState(null,'',v?'#presenter':location.pathname+location.search)}catch(e){}
-  if(v){renderPv();if(!t0)t0=Date.now()}
+  if(v){renderPv();if(!t0)t0=Date.now();bgmStop()}
   else requestAnimationFrame(()=>deck.scrollTo({left:idx*deck.clientWidth}));
 }
 const pad=n=>String(n).padStart(2,'0');
@@ -1620,6 +1715,7 @@ addEventListener('keydown',e=>{
   else if(k==='b'||k==='B'||k==='.')setBlank(!b.contains('blanked'));
   else if(k==='t'||k==='T'){t0=Date.now();toast('타이머를 다시 시작했습니다')}
   else if(k==='n'||k==='N')setNum(document.body.classList.contains('nonum'));
+  else if((k==='m'||k==='M')&&isPhoto())$('bgmPlay').click();
   else if(k==='Escape'){if(b.contains('presenter'))setPresenter(false);setLaser(false);setBlank(false)}
 });
 addEventListener('resize',()=>{lock=true;deck.scrollTo({left:idx*deck.clientWidth});setTimeout(()=>{lock=false},150)});
