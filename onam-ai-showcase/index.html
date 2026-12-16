@@ -611,6 +611,12 @@ h2{font-family:var(--head);font-size:3.4cqw;line-height:1.3;font-weight:400;lett
 .ax-h3g{grid-template-columns:repeat(6,minmax(0,1fr))}
 .ax-h3g>.ax-card{grid-column:span 2}
 .ax-h3g>.ax-card:nth-child(n+4){grid-column:span 3}
+.ax-h3g .wb{transform-box:fill-box;transform-origin:center;animation:wbp 4s infinite}
+@keyframes wbp{0%,10%{transform:scale(0)}18%,50%{transform:scale(1)}53%{transform:scale(1.25)}56%,100%{transform:scale(0)}}
+.ax-h3g .wx{transform-box:fill-box;transform-origin:center;opacity:0;animation:wbx 4s infinite}
+@keyframes wbx{0%,53%{opacity:0;transform:scale(.2)}58%{opacity:.95;transform:scale(1)}78%{opacity:.8}88%,100%{opacity:0;transform:scale(1)}}
+.ax-h3g .wq{animation:wqf 6s ease-in-out infinite}
+@keyframes wqf{0%,8%{opacity:0;transform:translateY(6px)}16%,86%{opacity:1;transform:none}96%,100%{opacity:0}}
 .ax-h3g .ax-txt b{font-size:1.45cqw}
 .ax-h3g .ax-txt p{font-size:1.1cqw}
 .case .ax-h3g .ax-txt .lk{white-space:nowrap;font-size:1.05cqw;padding:.5cqw .8cqw .5cqw 1.1cqw}
@@ -876,7 +882,7 @@ h2{font-family:var(--head);font-size:3.4cqw;line-height:1.3;font-weight:400;lett
 
 <section class="slide" id="ax-h3" data-sec="AI 수업 사례" data-at="15:13" data-note="[사회 김경희] 세 번째 갈래, 선생님이 직접 설계하고 만든 수업과 업무입니다.
 · 스노클·팅커캐드 평면도형 단원설계 (심상훈 · 5학년)
-· 수업 웹앱 퀴즈 포트리스 (심훈철 · 4학년)
+· 수업 게임 웹앱 물방울 대작전: 판마다 정비 시간에 3문제를 풀어 맞힌 만큼 능력(물풍선·물줄기·속도)을 뽑고, 물풍선으로 대결합니다. 수학·맞춤법·한국사·과학·영어 단어·직접 만든 문제, 1~6학년. 혼자·둘이 대전과 스테이지 모드, 선생님은 학급 코드로 학생 기록을 봅니다. (심훈철)
 · 독서 SNS 웹앱 북스타그램: 읽은 책을 친구들과 나누고, 선생님 관리 페이지에서 학생 활동 확인 (바로가기 버튼으로 시연)
 · 업무 도구 차곡: 선생님 할 일 정리 (심훈철)
 · 감염병 대응 모의훈련 웹앱 (강현정 · 보건)
@@ -898,16 +904,18 @@ h2{font-family:var(--head);font-size:3.4cqw;line-height:1.3;font-weight:400;lett
 <text x="186" y="63" font-size="9" fill="#26304f">왜 그렇게 됐을까요?</text>
 <g transform="translate(200 98)"><rect x="-8" y="-10" width="62" height="22" rx="11" fill="#2f5fbf"/><circle cx="8" cy="1" r="3" fill="#fff" class="ax-dot"/><circle cx="20" cy="1" r="3" fill="#fff" class="ax-dot" style="animation-delay:.2s"/><circle cx="32" cy="1" r="3" fill="#fff" class="ax-dot" style="animation-delay:.4s"/></g>
 </svg></div><div class="ax-txt"><b>스노클·팅커캐드 평면도형 단원설계</b><p>스노클 AI 코치와 팅커캐드를 엮어 평면도형 단원을 새로 설계</p><a class="lk" href="https://snorkl.app" target="_blank" rel="noopener">스노클 바로가기</a></div></div>
-<div class="ax-card it"><div class="ax-stage" style="--h:13.5cqw"><svg viewBox="0 0 280 140" aria-hidden="true">
-<path d="M0 118Q70 96 140 112T280 108V140H0z" fill="#b8d8a8"/>
-<g><rect x="28" y="98" width="26" height="12" rx="4" fill="#4c8a52"/><rect x="44" y="94" width="16" height="4" rx="2" fill="#4c8a52" transform="rotate(-30 44 96)"/><circle cx="34" cy="111" r="3" fill="#2d5a32"/><circle cx="48" cy="111" r="3" fill="#2d5a32"/></g>
-<g><rect x="222" y="96" width="26" height="12" rx="4" fill="#a8468f"/><rect x="214" y="92" width="14" height="4" rx="2" fill="#a8468f" transform="rotate(30 228 94)"/><circle cx="228" cy="109" r="3" fill="#6d2a5c"/><circle cx="242" cy="109" r="3" fill="#6d2a5c"/></g>
-<path id="axArc" d="M60 90Q140 -10 228 92" fill="none" stroke="#3d5bb0" stroke-width="1.5" stroke-dasharray="4 4"/>
-<circle r="5" fill="#1d2a63"><animateMotion dur="2.4s" repeatCount="indefinite" path="M60 90Q140 -10 228 92"/></circle>
-<rect x="104" y="58" width="72" height="26" rx="6" fill="#fff" stroke="#5873c2"/>
-<text x="140" y="75" font-size="11" fill="#1f3b8f" text-anchor="middle">7 × 8 = ?</text>
-<g class="ax-twk"><circle cx="178" cy="58" r="8" fill="#2f5fbf"/><path d="M174 58l3 3 5-6" stroke="#fff" stroke-width="2" fill="none"/></g>
-</svg></div><div class="ax-txt"><b>수업 웹앱 퀴즈 포트리스</b><p>생성형 AI로 만든 퀴즈 포트리스를 수업과 숙제에 활용</p><a class="lk" href="https://shimhuncheol.github.io/portfolio/quiz-fortress/" target="_blank" rel="noopener">퀴즈 포트리스 바로가기</a></div></div>
+<div class="ax-card it"><div class="ax-stage"><svg viewBox="2 4 164 142" aria-hidden="true">
+<rect x="6" y="8" width="156" height="92" rx="8" fill="#7cc36b"/>
+<rect x="44" y="14" width="14" height="14" rx="3" fill="#ef4444"/><rect x="60" y="14" width="14" height="14" rx="3" fill="#22c55e"/><rect x="92" y="14" width="14" height="14" rx="3" fill="#3b82f6"/><rect x="124" y="14" width="14" height="14" rx="3" fill="#ef4444"/><rect x="140" y="14" width="14" height="14" rx="3" fill="#22c55e"/><rect x="28" y="30" width="14" height="14" rx="3" fill="#22c55e"/><rect x="44" y="30" width="14" height="14" rx="3" fill="#ef4444"/><rect x="60" y="30" width="14" height="14" rx="3" fill="#ef4444"/><rect x="108" y="30" width="14" height="14" rx="3" fill="#3b82f6"/><rect x="140" y="30" width="14" height="14" rx="3" fill="#3b82f6"/><rect x="12" y="46" width="14" height="14" rx="3" fill="#3b82f6"/><rect x="44" y="46" width="14" height="14" rx="3" fill="#22c55e"/><rect x="140" y="46" width="14" height="14" rx="3" fill="#22c55e"/><rect x="28" y="62" width="14" height="14" rx="3" fill="#f59e0b"/><rect x="44" y="62" width="14" height="14" rx="3" fill="#ef4444"/><rect x="60" y="62" width="14" height="14" rx="3" fill="#f59e0b"/><rect x="108" y="62" width="14" height="14" rx="3" fill="#f59e0b"/><rect x="124" y="62" width="14" height="14" rx="3" fill="#22c55e"/><rect x="28" y="78" width="14" height="14" rx="3" fill="#22c55e"/>
+<g transform="translate(19 21)"><circle r="6.5" fill="#ef6b6b"/><circle cx="-2.3" cy="-1" r="1.4" fill="#fff"/><circle cx="2.3" cy="-1" r="1.4" fill="#fff"/></g>
+<g transform="translate(147 85)"><circle r="6.5" fill="#34c28a"/><circle cx="-2.3" cy="-1" r="1.4" fill="#fff"/><circle cx="2.3" cy="-1" r="1.4" fill="#fff"/></g>
+<g transform="translate(84 46)"><g class="wb"><circle r="6" fill="#4aa8f0" stroke="#fff" stroke-width="1.2"/></g>
+<g class="wx"><rect x="-38" y="-4" width="76" height="8" rx="4" fill="#9fd8ff"/><rect x="-4" y="-34" width="8" height="68" rx="4" fill="#9fd8ff"/></g></g>
+<g class="wq"><rect x="6" y="106" width="156" height="34" rx="7" fill="#1e3a8a"/><text x="14" y="121" font-size="8" fill="#fde68a">정비 시간</text><text x="14" y="134" font-size="11" fill="#fff">24 ÷ 4 = ?</text>
+<g transform="translate(92 111)"><g class="ax-drop" style="animation-delay:1.2s"><circle cx="10" cy="12" r="9" fill="#3b82f6"/><path d="M5 10q2.5-3 5 0t5 0M5 14q2.5-3 5 0t5 0" stroke="#fff" stroke-width="1.4" fill="none"/></g>
+<g class="ax-drop" style="animation-delay:1.5s"><circle cx="34" cy="12" r="9" fill="#f59e0b"/><path d="M35 6l-4.5 7h4.5l-2 5.5 5.5-8h-4.5z" fill="#fff"/></g>
+<g class="ax-drop" style="animation-delay:1.8s"><circle cx="58" cy="12" r="9" fill="#22c55e"/><path d="M58 6l5 2.5v3.5c0 3.5-2.5 6-5 7-2.5-1-5-3.5-5-7V8.5z" fill="#fff"/></g></g></g>
+</svg></div><div class="ax-txt"><b>수업 게임 웹앱 물방울 대작전</b><p>문제를 풀어 능력을 얻고 물풍선으로 대결하는 1~6학년 과목별 게임</p><a class="lk" href="https://joo.is/%EB%AC%BC%EB%B0%A9%EC%9A%B8%EB%8C%80%EC%9E%91%EC%A0%84" target="_blank" rel="noopener">물방울 대작전 바로가기</a></div></div>
 <div class="ax-card it"><div class="ax-stage"><svg viewBox="0 0 280 140" aria-hidden="true">
 <defs><clipPath id="bsClip"><rect x="98" y="28" width="84" height="100" rx="4"/></clipPath></defs>
 <rect x="90" y="6" width="100" height="128" rx="14" fill="#fff" stroke="#5b4a9e" stroke-width="2"/>
