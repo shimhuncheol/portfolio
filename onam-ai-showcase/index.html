@@ -913,8 +913,6 @@ body.laser .deck,body.laser .deck *{cursor:none!important}
 .nextfab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .nextfab[hidden]{display:none}
 body.presenter .nextfab,body.gridopen .nextfab{display:none}
-body.onflag .nextfab{opacity:.25}
-body.onflag .nextfab:hover,body.onflag .nextfab:focus-visible{opacity:1}
 .dot{position:fixed;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#ff3b30;border:2px solid #fff;pointer-events:none;z-index:9;display:none}
 body.laser .dot{display:block}
 .blank{position:fixed;inset:0;background:#000;z-index:7;display:none}
@@ -1088,13 +1086,7 @@ function startAnthem(remote){
 }
 anthem.addEventListener('ended',()=>{if(isFlag()){setA('ended');if(ch)try{ch.postMessage({anthem:'ended'})}catch(e){}}});
 anthem.addEventListener('error',()=>{if(isFlag()){setA('ready');toast('애국가 음원을 불러오지 못했습니다.')}});
-function nextStep(){
-  if(isFlag()){
-    if(aState==='ready'){startAnthem();return}
-    if(aState==='playing'){toast('애국가가 끝나면 넘어갈 수 있습니다');return}
-  }
-  go(idx+1);
-}
+function nextStep(){go(idx+1)}
 function changed(remote){
   $('pos').textContent=`${idx+1} / ${N}`;
   anthemFor();
