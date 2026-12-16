@@ -130,16 +130,19 @@ h2{font-family:var(--head);font-size:3.4cqw;line-height:1.3;font-weight:400;lett
 .prog li.o::before{border-color:var(--on)}
 .prog b{font-size:2.35cqw;line-height:1.3;letter-spacing:-.015em}
 .prog p{font-size:1.55cqw;line-height:1.55;color:var(--soft)}
+.prog.p3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.prog.p3 li{padding-top:3.4cqw;padding-right:3cqw}
+.prog.p3 b{font-size:2.7cqw}
+.prog .pn{font-family:var(--head);font-size:1.5cqw;color:var(--ai);letter-spacing:.04em}
+.prog li.o .pn{color:var(--on)}
 </style>
 <section class="slide" data-sec="진행 순서" data-at="14:30" data-note="[대기 화면] 행사 순서 안내. 시작 직전에 다음 슬라이드(국민의례)로 넘깁니다."><div class="st">
 <div class="body">
-<h2>오늘은 이렇게 진행합니다</h2>
-<ol class="prog hv">
-<li class="it"><b>개관 행사</b><p>개회·국민의례, 내빈 소개, 환영사, 축사</p></li>
-<li class="it"><b>성과발표회</b><p>학년별 수업 사례, 사업 경과</p></li>
-<li class="it"><b>온이음터 구축 사례</b><p>공간 소개와 운영 방향</p></li>
-<li class="it o"><b>개관 기념 컷팅식</b><p>온이음터의 문을 엽니다</p></li>
-<li class="it o"><b>2부 체험</b><p>온이음터, 1층 체육관 체험부스</p></li>
+<h2>진행 순서</h2>
+<ol class="prog p3 hv">
+<li class="it"><span class="pn">1</span><b>AI 중점학교</b><p>2026학년도 AI 중점학교 성과발표</p></li>
+<li class="it"><span class="pn">2</span><b>AI 융합실 온이음터<br>구축 사례와 운영 방향</b><p>공간이 만들어진 과정과 앞으로의 쓰임</p></li>
+<li class="it o"><span class="pn">3</span><b>기념 커팅식</b><p>테이프커팅으로 온이음터의 문을 엽니다</p></li>
 </ol>
 </div></div></section>
 
@@ -700,22 +703,9 @@ if(i<0)return;const d=document.getElementById('deck');d.scrollTo({left:i*d.clien
 .next li span{font-weight:700;color:var(--ink)}
 </style>
 
-<section class="slide" data-sec="성과발표회" data-at="14:47" data-note="[사회 김경희 · 1분]
-이어서 2026학년도 한 해 동안 오남초등학교가 추진한 AI 중점학교 운영 성과를 나누겠습니다. 먼저 AI 중점학교의 사업 경과와 교육과정 연계 수업 사례를 본교 정보부장 심훈철 선생님께서 발표해 주시겠습니다."><div class="st sec">
-<svg class="net" viewBox="0 0 620 580"><use href="#net"/></svg>
-<svg class="onmark" viewBox="0 0 360 300" aria-hidden="true">
-<text x="180" y="168" class="on-big">ON</text>
-<g class="on-r r1"><text x="108" y="214" class="on-k" fill="#2f5fbf">溫</text><text x="122" y="214" class="on-d">따뜻할 온 · 따뜻하게 잇다</text></g>
-<g class="on-r r2"><text x="108" y="248" class="on-k" fill="#8e3f98">ON</text><text x="122" y="248" class="on-d">ON going · 계속 나아가다</text></g>
-<g class="on-r r3"><text x="108" y="282" class="on-k" fill="#4f97c4">ONam</text><text x="122" y="282" class="on-d">오남에서 시작하다</text></g>
-</svg>
-<div class="body">
-<p class="part">성과발표회</p>
-<h1 class="frame">2026학년도<br><span class="g">AI</span> 중점학교 성과발표회</h1>
-<p class="lead">한 해 동안의 운영 성과와 교육과정 연계 수업 사례를 나눕니다</p>
-</div></div></section>
-
-<section class="slide" data-sec="사업 경과" data-at="14:48" data-note="[발표 심훈철 · 사업 경과·운영 경과 7분, 14:48~14:55]
+<section class="slide" data-sec="AI 중점학교 성과발표" data-at="14:47" data-note="[사회 김경희 · 1분]
+이어서 2026학년도 한 해 동안 오남초등학교가 추진한 AI 중점학교 운영 성과를 나누겠습니다. 먼저 AI 중점학교의 사업 경과와 교육과정 연계 수업 사례를 본교 정보부장 심훈철 선생님께서 발표해 주시겠습니다.
+[발표 심훈철 · 사업 경과·운영 경과 7분, 14:48~14:55]
 12학급 242명 → 세 축 → 씨앗~열매 → 전문 인력 → 동아리·연구회 → 수업 나눔 → 2027·2028 순서로 이어집니다."><div class="st sec">
 <svg class="net" viewBox="0 0 620 580"><use href="#net"/></svg>
 <svg class="onmark" viewBox="0 0 360 300" aria-hidden="true">
@@ -726,7 +716,7 @@ if(i<0)return;const d=document.getElementById('deck');d.scrollTo({left:i*d.clien
 </svg>
 <div class="body">
 <p class="part">발표 1</p>
-<h1 class="frame"><span class="g">AI</span> 중점학교<br>사업 경과와 추진 과정</h1>
+<h1 class="frame">2026학년도<br><span class="g">AI</span> 중점학교 성과발표</h1>
 <p class="who">오남초등학교 정보부장<b>심훈철</b></p>
 </div></div></section>
 
@@ -1198,7 +1188,7 @@ if(i<0)return;const d=document.getElementById('deck');d.scrollTo({left:i*d.clien
 </div>
 </div></div></section>
 
-<section class="slide" data-sec="온이음터 구축 사례" data-at="15:14" data-note="[사회 김경희 · 1분]
+<section class="slide" data-sec="온이음터 구축 사례와 운영 방향" data-at="15:14" data-note="[사회 김경희 · 1분]
 알찬 사례를 공유해 주신 심훈철 선생님께 큰 박수 부탁드립니다. 이제 본교의 새로운 배움 공간인 AI융합실 ‘온이음터’의 개관을 기념하며, 공간 구축 사례와 운영 방향을 공유하는 시간을 갖겠습니다. 이번에도 심훈철 선생님께서 발표해 주시겠습니다.
 [발표 심훈철 · 7분, 15:15~15:22]"><div class="st sec">
 <svg class="net" viewBox="0 0 620 580"><use href="#net"/></svg>
@@ -1210,11 +1200,11 @@ if(i<0)return;const d=document.getElementById('deck');d.scrollTo({left:i*d.clien
 </svg>
 <div class="body">
 <p class="part">발표 2</p>
-<h1 class="frame"><span class="g">AI</span>융합실 온이음터<br>구축 사례와 운영 방향</h1>
+<h1 class="frame"><span class="g">AI</span> 융합실 온이음터<br>구축 사례와 운영 방향</h1>
 <p class="who">오남초등학교 정보부장<b>심훈철</b></p>
 </div></div></section>
 
-<section class="slide" data-sec="온이음터 구축 사례" data-note="[발표 포인트 · 약 1분]
+<section class="slide" data-sec="온이음터 구축 사례와 운영 방향" data-note="[발표 포인트 · 약 1분]
 · 우리 학교는 주변에 AI 교육 시설이 없는 읍 지역입니다. 아이들과 학부모가 AI를 만날 곳이 학교뿐이었습니다.
 · 기존 교실은 1인 1PC 고정형이라, 모둠으로 토의하고 로봇을 바닥에서 움직이는 수업이 어려웠습니다.
 · 교구를 교실마다 옮기느라 준비 시간도 많이 들었습니다."><div class="st">
@@ -1226,7 +1216,7 @@ if(i<0)return;const d=document.getElementById('deck');d.scrollTo({left:i*d.clien
 </div>
 </div></div></section>
 
-<section class="slide" data-sec="온이음터 구축 사례" data-note="[발표 포인트 · 약 1분]
+<section class="slide" data-sec="온이음터 구축 사례와 운영 방향" data-note="[발표 포인트 · 약 1분]
 · 설계 원칙은 하나의 문장이었습니다. ‘모둠이 함께 만들고, 바로 나누는 교실’.
 · 함께: 4~6명이 한 책상에서 기기와 교구를 같이 씁니다.
 · 유연: 이동형 가구라 수업·발표·캠프에 맞게 바꿉니다.
@@ -1241,7 +1231,7 @@ if(i<0)return;const d=document.getElementById('deck');d.scrollTo({left:i*d.clien
 </ul>
 </div></div></section>
 
-<section class="slide" data-sec="온이음터 구축 사례" data-note="[발표 포인트 · 약 1분]
+<section class="slide" data-sec="온이음터 구축 사례와 운영 방향" data-note="[발표 포인트 · 약 1분]
 · 의견 수렴 → 선진교 2곳 방문 → 설계 → 물품선정위원회(위원장 교감) 평가 회의 → 행정실 계약·감독으로 공사 → 2학기 개관.
 · 선진교 두 곳(청량초등학교, 서울양화초등학교)을 직접 보고, 공간 배치와 운영 방법을 우리 학교에 맞게 가져왔습니다.
 · 공사가 늦어져 1학기에는 정보익힘터와 학급 디바이스로 수업하고, 개관 후 프로젝트 수업을 이곳에 모았습니다."><div class="st">
@@ -1258,7 +1248,7 @@ if(i<0)return;const d=document.getElementById('deck');d.scrollTo({left:i*d.clien
 <p class="note">선진교 방문: 청량초등학교, 서울양화초등학교</p>
 </div></div></section>
 
-<section class="slide" data-sec="온이음터 구축 사례" data-note="[발표 포인트 · 약 1분 30초 · 위에서 본 비교]
+<section class="slide" data-sec="온이음터 구축 사례와 운영 방향" data-note="[발표 포인트 · 약 1분 30초 · 위에서 본 비교]
 · 왼쪽은 우리가 익숙한 교실입니다. 모두 칠판을 보고, 가운데가 책상으로 가득 차 있습니다.
 · 오른쪽 온이음터는 모둠 테이블 다섯 개를 뒤쪽 벽에 한 줄로 두고, 앞쪽 가운데를 비워 로봇 주행 트랙과 발표 공간으로 씁니다.
 · ① 모둠 협업 존 ② 가운데 활동 공간(로봇 주행 트랙·발표) ③ 전자칠판과 모둠 모니터 ④ 뒤쪽 벽 교구 보관·충전.
@@ -1298,7 +1288,7 @@ if(i<0)return;const d=document.getElementById('deck');d.scrollTo({left:i*d.clien
 <iframe data-src="onieum-3d.html" title="온이음터 3D 둘러보기" allow="fullscreen"></iframe>
 </div></section>
 
-<section class="slide" data-sec="온이음터 구축 사례" data-note="[발표 포인트 · 약 1분 · 예약 웹앱 시연]
+<section class="slide" data-sec="온이음터 구축 사례와 운영 방향" data-note="[발표 포인트 · 약 1분 · 예약 웹앱 시연]
 · 학년별로 날짜와 1~6교시를 골라 학급(1-1 ~ 6-2)을 지정합니다. 칸을 누르면 학급을 고르고, 다시 누르면 취소합니다.
 · 오른쪽에 이번 주 학급별 사용 횟수가 바로 보입니다.
 · 1학기 디지털 튜터, 2학기 AI 코디네이터가 교구 점검·충전과 첫 수업을 지원합니다.
@@ -1316,7 +1306,7 @@ if(i<0)return;const d=document.getElementById('deck');d.scrollTo({left:i*d.clien
 </div>
 </div></div></section>
 
-<section class="slide" data-sec="온이음터 구축 사례" data-note="[발표 포인트 · 약 1분 30초 · 마무리]
+<section class="slide" data-sec="온이음터 구축 사례와 운영 방향" data-note="[발표 포인트 · 약 1분 30초 · 마무리]
 · 2026 구축기: 문을 열었습니다.
 · 2027 도약기: 3월부터 정규 수업·방과후로 매일 씁니다. 학생 AI 해커톤도 엽니다.
 · 2028 정착기: 인근 학교 연합 캠프와 지역 해커톤의 거점이 됩니다.
@@ -1332,7 +1322,7 @@ if(i<0)return;const d=document.getElementById('deck');d.scrollTo({left:i*d.clien
 
 
 <!-- 컷팅식, 2부 -->
-<section class="slide" data-sec="컷팅식" data-at="15:22" data-note="[사회 김경희 · 2분]
+<section class="slide" data-sec="기념 커팅식" data-at="15:22" data-note="[사회 김경희 · 2분]
 알찬 사례를 공유해 주신 심훈철 선생님께 큰 박수 부탁드립니다. 이상으로 1부 개관식 및 성과발표회를 마치겠습니다.
 이어서 AI융합실 ‘온이음터’ 개관을 기념하는 컷팅식을 진행하겠습니다. 컷팅 참여 대상자께서는 안내에 따라 컷팅 위치로 이동해 주시고, 참석하신 선생님과 내빈 여러분께서도 함께 자리해 주시기 바랍니다.
 [컷팅 준비] 참여자 9명이 위치로 이동하는 동안 이 화면을 그대로 둡니다.
@@ -1340,8 +1330,8 @@ if(i<0)return;const d=document.getElementById('deck');d.scrollTo({left:i*d.clien
 (박수) AI융합실 ‘온이음터’의 개관을 진심으로 축하드립니다."><div class="st center">
 <svg class="net dim" viewBox="0 0 620 580"><use href="#net"/></svg>
 <div class="body">
-<p class="sub">1부를 마칩니다</p>
-<h1 class="frame">개관 기념 컷팅식</h1>
+<p class="sub">테이프커팅</p>
+<h1 class="frame">기념 커팅식</h1>
 <p class="lead">컷팅 참여자께서는 안내에 따라 컷팅 위치로 이동해 주시기 바랍니다</p>
 </div></div></section>
 
