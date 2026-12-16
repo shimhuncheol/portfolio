@@ -608,6 +608,13 @@ h2{font-family:var(--head);font-size:3.4cqw;line-height:1.3;font-weight:400;lett
 @keyframes axIn2{0%,80%{opacity:0}82%,94%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.ax-face.f3{opacity:1}.ax-face.f1{opacity:0}.ax-px.on{fill:#a8468f}.ax-fill,.ax-bar{transform:none}.ax-in,.ax-key,.ax-l1{opacity:1}.ax-draw{stroke-dashoffset:0}}
 .ax-4{gap:1.4cqw}
+.ax-h3g{grid-template-columns:repeat(6,minmax(0,1fr))}
+.ax-h3g>.ax-card{grid-column:span 2}
+.ax-h3g>.ax-card:nth-child(n+4){grid-column:span 3}
+.ax-h3g .ax-txt b{font-size:1.45cqw}
+.ax-h3g .ax-txt p{font-size:1.1cqw}
+.case .ax-h3g .ax-txt .lk{white-space:nowrap;font-size:1.05cqw;padding:.5cqw .8cqw .5cqw 1.1cqw}
+.ax-h3g>.ax-card:nth-child(-n+3) .ax-stage{flex-basis:46%}
 .ax-stage.pb{overflow:hidden;background:#141d45}
 .ax-stage.pb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:pbf 9s infinite}
 .ax-stage.pb img:nth-child(2){animation-delay:3s}.ax-stage.pb img:nth-child(3){animation-delay:6s}
@@ -652,6 +659,7 @@ h2{font-family:var(--head);font-size:3.4cqw;line-height:1.3;font-weight:400;lett
 <div class="ax-c last"><div class="ax-hd"><span class="ax-no">03</span><h3>선생님이 만들다</h3></div><p class="ax-sub">선생님이 직접 설계하고 만든 수업·업무</p><ul>
 <li><a href="#ax-h3" data-goto="ax-h3"><b>스노클·팅커캐드 평면도형 단원설계</b><small>고학년</small><i>→</i></a></li>
 <li><a href="#ax-h3" data-goto="ax-h3"><b>AI로 만든 수업 웹앱 퀴즈 포트리스</b><small>중학년</small><i>→</i></a></li>
+<li><a href="#ax-h3" data-goto="ax-h3"><b>독서 SNS 웹앱 북스타그램</b><small>독서 교육</small><i>→</i></a></li>
 <li><a href="#ax-h3" data-goto="ax-h3"><b>업무 도구 차곡 · 할 일 정리</b><small>교직원 업무</small><i>→</i></a></li>
 <li><a href="#ax-h3" data-goto="ax-h3"><b>감염병 대응 모의훈련 웹앱</b><small>보건 · 교직원</small><i>→</i></a></li>
 </ul></div>
@@ -869,6 +877,7 @@ h2{font-family:var(--head);font-size:3.4cqw;line-height:1.3;font-weight:400;lett
 <section class="slide" id="ax-h3" data-sec="AI 수업 사례" data-at="15:13" data-note="[사회 김경희] 세 번째 갈래, 선생님이 직접 설계하고 만든 수업과 업무입니다.
 · 스노클·팅커캐드 평면도형 단원설계 (심상훈 · 5학년)
 · 수업 웹앱 퀴즈 포트리스 (심훈철 · 4학년)
+· 독서 SNS 웹앱 북스타그램: 읽은 책을 친구들과 나누고, 선생님 관리 페이지에서 학생 활동 확인 (바로가기 버튼으로 시연)
 · 업무 도구 차곡: 선생님 할 일 정리 (심훈철)
 · 감염병 대응 모의훈련 웹앱 (강현정 · 보건)
 [강현정 · 보건]
@@ -876,7 +885,7 @@ h2{font-family:var(--head);font-size:3.4cqw;line-height:1.3;font-weight:400;lett
 [사회 김경희] 알찬 사례를 공유해 주신 발표자 선생님들께 큰 박수 부탁드립니다."><div class="st case">
 <div class="body">
 <h2><span class="ax-k">03 · 선생님이 만들다</span>수업과 업무를 직접 설계하고 만듭니다</h2>
-<div class="ax-cards ax-4" style="--n:4">
+<div class="ax-cards ax-6 ax-h3g" style="--n:6">
 <div class="ax-card it"><div class="ax-stage" style="--h:13.5cqw"><svg viewBox="0 0 280 140" aria-hidden="true">
 <defs><pattern id="axGrid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" fill="none" stroke="rgba(31,59,143,.1)"/></pattern></defs>
 <rect x="14" y="20" width="150" height="104" fill="url(#axGrid)" rx="6"/>
@@ -899,6 +908,24 @@ h2{font-family:var(--head);font-size:3.4cqw;line-height:1.3;font-weight:400;lett
 <text x="140" y="75" font-size="11" fill="#1f3b8f" text-anchor="middle">7 × 8 = ?</text>
 <g class="ax-twk"><circle cx="178" cy="58" r="8" fill="#2f5fbf"/><path d="M174 58l3 3 5-6" stroke="#fff" stroke-width="2" fill="none"/></g>
 </svg></div><div class="ax-txt"><b>수업 웹앱 퀴즈 포트리스</b><p>생성형 AI로 만든 퀴즈 포트리스를 수업과 숙제에 활용</p><a class="lk" href="https://shimhuncheol.github.io/portfolio/quiz-fortress/" target="_blank" rel="noopener">퀴즈 포트리스 바로가기</a></div></div>
+<div class="ax-card it"><div class="ax-stage"><svg viewBox="0 0 280 140" aria-hidden="true">
+<defs><clipPath id="bsClip"><rect x="98" y="28" width="84" height="100" rx="4"/></clipPath></defs>
+<rect x="90" y="6" width="100" height="128" rx="14" fill="#fff" stroke="#5b4a9e" stroke-width="2"/>
+<rect x="100" y="13" width="14" height="11" rx="3" fill="#9b87f5"/><path d="M103 16v5M107 16v5M111 16v5" stroke="#fff" stroke-width="1.2"/>
+<text x="118" y="22" font-size="8" fill="#3d2f73">북스타그램</text>
+<g clip-path="url(#bsClip)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -52;0 -52;0 -104;0 -104;0 0" keyTimes="0;.2;.3;.5;.6;.9;1" dur="9s" repeatCount="indefinite"/>
+<g transform="translate(0 30)"><rect x="102" y="0" width="26" height="36" rx="3" fill="#f6c453"/><rect x="132" y="4" width="44" height="5" rx="2.5" fill="#c9c0ee"/><rect x="132" y="13" width="34" height="5" rx="2.5" fill="#e4dffa"/><path d="M134 28c0-3 4-4 5-1 1-3 5-2 5 1 0 3-5 6-5 6s-5-3-5-6z" fill="#e45b8b"/></g>
+<g transform="translate(0 82)"><rect x="102" y="0" width="26" height="36" rx="3" fill="#7fb3d8"/><rect x="132" y="4" width="40" height="5" rx="2.5" fill="#c9c0ee"/><rect x="132" y="13" width="30" height="5" rx="2.5" fill="#e4dffa"/><path d="M134 28c0-3 4-4 5-1 1-3 5-2 5 1 0 3-5 6-5 6s-5-3-5-6z" fill="#e45b8b"/></g>
+<g transform="translate(0 134)"><rect x="102" y="0" width="26" height="36" rx="3" fill="#a98fd8"/><rect x="132" y="4" width="44" height="5" rx="2.5" fill="#c9c0ee"/><rect x="132" y="13" width="26" height="5" rx="2.5" fill="#e4dffa"/><path d="M134 28c0-3 4-4 5-1 1-3 5-2 5 1 0 3-5 6-5 6s-5-3-5-6z" fill="#e45b8b"/></g>
+<g transform="translate(0 186)"><rect x="102" y="0" width="26" height="36" rx="3" fill="#f6c453"/><rect x="132" y="4" width="44" height="5" rx="2.5" fill="#c9c0ee"/></g>
+</g></g>
+<g class="ax-twk"><path d="M60 40c0-6 8-8 10-2 2-6 10-4 10 2 0 7-10 12-10 12s-10-5-10-12z" fill="#e45b8b" opacity=".85"/></g>
+<g class="ax-twk" style="animation-delay:1s"><path d="M38 78c0-4 5-5 6-1 1-4 6-3 6 1 0 4-6 8-6 8s-6-4-6-8z" fill="#9b87f5"/></g>
+<g transform="translate(206 34)"><rect width="62" height="70" rx="8" fill="#fff" stroke="#c9c0ee"/><text x="8" y="14" font-size="8" fill="#5b4a9e">선생님 관리</text>
+<rect x="8" y="22" width="46" height="6" rx="3" fill="#ede7fb"/><rect x="8" y="22" width="40" height="6" rx="3" fill="#9b87f5" class="ax-bar"/>
+<rect x="8" y="36" width="46" height="6" rx="3" fill="#ede7fb"/><rect x="8" y="36" width="28" height="6" rx="3" fill="#9b87f5" class="ax-bar" style="animation-delay:.3s"/>
+<rect x="8" y="50" width="46" height="6" rx="3" fill="#ede7fb"/><rect x="8" y="50" width="34" height="6" rx="3" fill="#9b87f5" class="ax-bar" style="animation-delay:.6s"/></g>
+</svg></div><div class="ax-txt"><b>독서 SNS 웹앱 북스타그램</b><p>읽은 책을 친구들과 나누고, 선생님은 관리 페이지에서 학생 활동을 살핌</p><a class="lk" href="https://script.google.com/a/macros/ssem.re.kr/s/AKfycbxGV5pEuoJr4iLMi621YTWbz_Ym-u9i1ZyOY5PUN3A3c9CJzgRC8fdaW2181um2x6uT/exec" target="_blank" rel="noopener">북스타그램 바로가기</a></div></div>
 <div class="ax-card it"><div class="ax-stage" style="--h:13.5cqw"><svg viewBox="0 0 280 140" aria-hidden="true">
 <rect x="20" y="30" width="82" height="70" rx="6" fill="#fff" stroke="#c9d0e4"/>
 <rect x="30" y="42" width="56" height="5" rx="2.5" fill="#c9d0e4"/><rect x="30" y="54" width="44" height="5" rx="2.5" fill="#c9d0e4"/><rect x="30" y="66" width="52" height="5" rx="2.5" fill="#c9d0e4"/><rect x="30" y="78" width="38" height="5" rx="2.5" fill="#c9d0e4"/>
