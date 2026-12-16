@@ -452,10 +452,11 @@ h2{font-family:var(--head);font-size:3.4cqw;line-height:1.3;font-weight:400;lett
 .topics span{font-size:1.25cqw;font-weight:700;color:var(--ai)}
 .topics b{font-size:2.45cqw;letter-spacing:-.015em}
 .case .ph{min-height:12cqw;margin-top:1cqw}
-.case .lk{align-self:flex-start;display:inline-flex;align-items:center;gap:.5cqw;margin-top:.4cqw;font-size:1.3cqw;font-weight:700;color:var(--ai);text-decoration:none;border:1px solid rgba(31,59,143,.3);border-radius:2cqw;padding:.45cqw 1.1cqw;background:#fff}
-.case .lk::after{content:"↗";font-weight:400}
-.case .lk:hover{background:#eef1f8}
-.case .topics li .lk{margin-top:.6cqw}
+.case .lk{align-self:flex-start;display:inline-flex;align-items:center;gap:.7cqw;margin-top:.6cqw;font-size:1.55cqw;font-weight:700;color:#fff;text-decoration:none;border-radius:3cqw;padding:.8cqw 1.3cqw .8cqw 1.7cqw;background:linear-gradient(120deg,#3a4ea6,#8a4f9e);box-shadow:0 .4cqw 1.2cqw rgba(31,59,143,.22);transition:transform .2s var(--ease),filter .2s;position:relative;z-index:2}
+.case .lk::after{content:"";width:1.5cqw;height:1.5cqw;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E") center/contain no-repeat}
+.case .lk:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.case .lk:focus-visible{outline:.25cqw solid #e8b931;outline-offset:.3cqw}
+.case .topics li .lk{margin-top:.8cqw}
 .tl5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.6cqw;margin-top:.6cqw;position:relative}
 .tl5::before{content:"";position:absolute;left:0;right:0;top:.55cqw;height:.15cqw;background:var(--rule)}
 .tl5 li{position:relative;padding-top:2.4cqw;display:flex;flex-direction:column;gap:.45cqw}
@@ -486,7 +487,7 @@ h2{font-family:var(--head);font-size:3.4cqw;line-height:1.3;font-weight:400;lett
 <h1 class="frame">만들며 생각하는<br>AI·디지털 수업</h1>
 <p class="who">5학년<b>심상훈</b> 선생님</p>
 <ul class="topics hv">
-<li class="it"><span>사례 1</span><b>캔바로 영화 포스터 제작하기</b><a class="lk" href="https://canva.link/thsvmukjweq9bfb" target="_blank" rel="noopener">캔바 수업 자료 열기</a></li>
+<li class="it"><span>사례 1</span><b>캔바로 영화 포스터 제작하기</b><a class="lk" href="https://canva.link/thsvmukjweq9bfb" target="_blank" rel="noopener">캔바 수업 자료 바로가기</a></li>
 <li class="it"><span>사례 2</span><b>스노클·팅커캐드 활용 평면도형 단원설계</b></li>
 </ul>
 </div></div></section>
@@ -505,7 +506,7 @@ h2{font-family:var(--head);font-size:3.4cqw;line-height:1.3;font-weight:400;lett
 <li class="it"><span>06.30</span><b>마을을 담아 만들어요</b><p>마을을 담은 작품을 만들고 사진으로 나누기</p></li>
 <li class="it"><span>10.20</span><b>독도 명예주민</b><p>독도 명예주민증을 받고 학급 패들렛에 공유</p></li>
 </ol>
-<a class="lk" href="https://padlet.com/wldnd258/2-2-m9yj2s87y9sd3z2d" target="_blank" rel="noopener">2학년 2반 학급 패들렛 열기</a>
+<a class="lk" href="https://padlet.com/wldnd258/2-2-m9yj2s87y9sd3z2d" target="_blank" rel="noopener">학생 활동 패들렛 바로가기</a>
 </div></div></section>
 
 <section class="slide" data-sec="학년별 수업 사례" data-at="15:16" data-note="[강현정 · 보건]
@@ -516,7 +517,7 @@ h2{font-family:var(--head);font-size:3.4cqw;line-height:1.3;font-weight:400;lett
 <h1 class="frame">내 자리에서 풀어 보는<br>감염병 대응 모의훈련</h1>
 <p class="who">보건<b>강현정</b> 선생님</p>
 <ul class="topics hv">
-<li class="it"><span>훈련 방식</span><b>직책별 장면 5개, 바른 조치를 골라 탈출</b></li>
+<li class="it"><span>훈련 방식</span><b>직책별 장면 5개, 바른 조치를 골라 탈출</b><a class="lk" href="infection-drill.html" target="_blank" rel="noopener">감염병 모의훈련 바로가기</a></li>
 <li class="it"><span>근거</span><b>학교 감염병 관리조직표와 교육부 매뉴얼</b></li>
 </ul>
 </div></div></section>
