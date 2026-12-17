@@ -255,6 +255,20 @@ body.noqr .cv-qr,body.noqr .qrl{display:none!important}
 .why .lab.o{color:var(--on)}
 .why b{font-size:2.9cqw;line-height:1.3;letter-spacing:-.02em}
 .why p{font-size:1.75cqw;line-height:1.65;color:var(--soft)}
+.phbtn{align-self:flex-start;display:flex;align-items:center;gap:1.2cqw;margin-top:.4cqw;padding:.6cqw 1.6cqw .6cqw .6cqw;border:1px solid rgba(31,59,143,.16);border-radius:1.1cqw;background:#fff;box-shadow:0 .4cqw 1.2cqw rgba(31,59,143,.1);cursor:zoom-in;font:inherit;color:var(--ink);transition:transform .2s var(--ease),box-shadow .2s}
+.phbtn img{width:11cqw;aspect-ratio:3/2;object-fit:cover;border-radius:.6cqw;display:block}
+.phbtn span{font-size:1.45cqw;font-weight:700;display:flex;align-items:center;gap:.6cqw}
+.phbtn span::before{content:"";width:1.6cqw;height:1.6cqw;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M16.5 16.5L21 21M11 8v6M8 11h6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M16.5 16.5L21 21M11 8v6M8 11h6'/%3E%3C/svg%3E") center/contain no-repeat}
+.phbtn:hover{transform:translateY(-2px);box-shadow:0 .7cqw 1.8cqw rgba(31,59,143,.16)}
+.phbtn:focus-visible{outline:.25cqw solid #e8b931;outline-offset:.3cqw}
+.lbx{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:3vh 3vw;background:rgba(12,18,40,.88);opacity:0;pointer-events:none;transition:opacity .3s var(--ease);cursor:zoom-out}
+.lbx.on{opacity:1;pointer-events:auto}
+.lbx img{max-width:94vw;max-height:84vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.45);transform:scale(.96);transition:transform .35s var(--ease)}
+.lbx.on img{transform:none}
+.lbx p{color:#e6ebf8;font-size:clamp(14px,1.6vw,22px);font-weight:600;text-align:center}
+.lbx button{position:absolute;top:18px;right:22px;height:42px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+body.presenter .lbx{display:none}
+body.lbxon .bar,body.lbxon .nextfab,body.lbxon .edge{visibility:hidden}
 </style>
 
 
@@ -1197,7 +1211,7 @@ if(i<0)return;const d=document.getElementById('deck');d.scrollTo({left:i*d.clien
 <h2>학교가 곧 지역의 AI 배움터였습니다</h2>
 <div class="why hv">
 <div class="it"><svg class="mo" viewBox="0 0 120 60" aria-hidden="true"><circle class="rp" cx="60" cy="48" r="9"/><circle class="rp d2" cx="60" cy="48" r="9"/><path class="mo-p bob" d="M60 50c-8-9-12-15-12-21a12 12 0 0 1 24 0c0 6-4 12-12 21z"/><circle class="bob" cx="60" cy="29" r="4.2" fill="#fff"/></svg><span class="lab">지역</span><b>주변에 AI 교육 시설이 없는 읍 지역</b><p>학생과 학부모가 AI를 경험할 수 있는 곳은 학교뿐이었습니다. 학교 공간이 지역의 배움터 역할을 해야 했습니다.</p></div>
-<div class="it"><svg class="mo" viewBox="0 0 120 60" aria-hidden="true"><rect class="pc" style="--t:0.0s" x="14" y="8" width="18" height="13" rx="2"/><rect class="pcs" x="20" y="22" width="6" height="3"/><rect class="pc" style="--t:0.5s" x="38" y="8" width="18" height="13" rx="2"/><rect class="pcs" x="44" y="22" width="6" height="3"/><rect class="pc" style="--t:1.0s" x="62" y="8" width="18" height="13" rx="2"/><rect class="pcs" x="68" y="22" width="6" height="3"/><rect class="pc" style="--t:1.5s" x="86" y="8" width="18" height="13" rx="2"/><rect class="pcs" x="92" y="22" width="6" height="3"/><rect class="pc" style="--t:2.0s" x="14" y="34" width="18" height="13" rx="2"/><rect class="pcs" x="20" y="48" width="6" height="3"/><rect class="pc" style="--t:2.5s" x="38" y="34" width="18" height="13" rx="2"/><rect class="pcs" x="44" y="48" width="6" height="3"/><rect class="pc" style="--t:3.0s" x="62" y="34" width="18" height="13" rx="2"/><rect class="pcs" x="68" y="48" width="6" height="3"/><rect class="pc" style="--t:3.5s" x="86" y="34" width="18" height="13" rx="2"/><rect class="pcs" x="92" y="48" width="6" height="3"/></svg><span class="lab o">교실</span><b>1인 1PC 교실로는 함께 만들 수 없었습니다</b><p>고정형 배치라 모둠 토의와 로봇 주행 실습이 어렵고, 교구를 교실마다 옮기느라 준비 부담이 컸습니다.</p></div>
+<div class="it"><svg class="mo" viewBox="0 0 120 60" aria-hidden="true"><rect class="pc" style="--t:0.0s" x="14" y="8" width="18" height="13" rx="2"/><rect class="pcs" x="20" y="22" width="6" height="3"/><rect class="pc" style="--t:0.5s" x="38" y="8" width="18" height="13" rx="2"/><rect class="pcs" x="44" y="22" width="6" height="3"/><rect class="pc" style="--t:1.0s" x="62" y="8" width="18" height="13" rx="2"/><rect class="pcs" x="68" y="22" width="6" height="3"/><rect class="pc" style="--t:1.5s" x="86" y="8" width="18" height="13" rx="2"/><rect class="pcs" x="92" y="22" width="6" height="3"/><rect class="pc" style="--t:2.0s" x="14" y="34" width="18" height="13" rx="2"/><rect class="pcs" x="20" y="48" width="6" height="3"/><rect class="pc" style="--t:2.5s" x="38" y="34" width="18" height="13" rx="2"/><rect class="pcs" x="44" y="48" width="6" height="3"/><rect class="pc" style="--t:3.0s" x="62" y="34" width="18" height="13" rx="2"/><rect class="pcs" x="68" y="48" width="6" height="3"/><rect class="pc" style="--t:3.5s" x="86" y="34" width="18" height="13" rx="2"/><rect class="pcs" x="92" y="48" width="6" height="3"/></svg><span class="lab o">교실</span><b>1인 1PC 교실로는 함께 만들 수 없었습니다</b><p>고정형 배치라 모둠 토의와 로봇 주행 실습이 어렵고, 교구를 교실마다 옮기느라 준비 부담이 컸습니다.</p><button class="phbtn" type="button" data-photo="pj/why-pc.jpg" data-cap="기존 교실 수업 모습 · 1인 1PC 책상마다 노트북과 로봇을 따로 놓고 수업했습니다"><img src="pj/why-pc.jpg" alt="" loading="lazy"><span>교실 수업 사진 크게 보기</span></button></div>
 </div>
 </div></div></section>
 
@@ -1487,6 +1501,7 @@ body.presenter .bgmbar{display:none}
 <button id="bFs">전체화면 <kbd>F</kbd></button>
 </div>
 <button class="nextfab" id="nextFab" aria-label="다음 슬라이드">다음<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="사진 크게 보기"><button type="button" id="lbxX">닫기 (Esc)</button><img id="lbxImg" alt=""><p id="lbxCap"></p></div>
 <audio id="anthem" src="anthem.mp3" preload="auto"></audio>
 <audio id="bgm" src="bgm-photo.mp3" loop preload="auto"></audio>
 <div class="bgmbar" id="bgmBar" role="group" aria-label="사진 촬영 배경음악">
@@ -1608,6 +1623,7 @@ deck.addEventListener('scroll',()=>{if(lock||auto){if(auto)settle();return}const
 function go(i,from){
   i=Math.max(0,Math.min(N-1,i));
   const moved=i!==idx;idx=i;auto=true;settle();
+  if(moved){const lb=document.getElementById('lbx');if(lb)lb.classList.remove('on');document.body.classList.remove('lbxon')}
   deck.scrollTo({left:i*deck.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches||document.body.classList.contains('presenter')?'auto':'smooth'});
   if(moved||from==='remote')changed(from==='remote');
 }
@@ -1669,7 +1685,7 @@ function changed(remote){
   if(!remote&&ch)try{ch.postMessage({i:idx})}catch(e){}
   try{localStorage.setItem('onieum-idx',idx)}catch(e){}
 }
-if(ch)ch.onmessage=e=>{const d=e.data||{};if(d.anthem==='play')startAnthem(true);if(d.anthem==='ended'&&isFlag()){if(!anthem.paused)anthem.pause();setA('ended')}if(typeof d.qr==='boolean')setQr(d.qr,'remote');if(typeof d.i==='number')go(d.i,'remote');if(d.list&&LIST[d.list]&&Array.isArray(d.data)){ldata[d.list]=d.data;saveList(d.list,true);drawList(d.list)}};
+if(ch)ch.onmessage=e=>{const d=e.data||{};if(d.anthem==='play')startAnthem(true);if(d.anthem==='ended'&&isFlag()){if(!anthem.paused)anthem.pause();setA('ended')}if(typeof d.qr==='boolean')setQr(d.qr,'remote');if('photo' in d)showPhoto(d.photo,d.cap,'remote');if(typeof d.i==='number')go(d.i,'remote');if(d.list&&LIST[d.list]&&Array.isArray(d.data)){ldata[d.list]=d.data;saveList(d.list,true);drawList(d.list)}};
 
 // 도구 막대 자동 숨김
 let idleT;
@@ -1743,6 +1759,10 @@ const setNum=v=>{document.body.classList.toggle('nonum',!v);$('bNum').setAttribu
 $('bNum').onclick=()=>setNum(document.body.classList.contains('nonum'));
 try{if(localStorage.getItem('onieum-num')==='0')setNum(false)}catch(e){}
 const setQr=(v,from)=>{document.body.classList.toggle('noqr',!v);$('bQr').setAttribute('aria-pressed',v);$('pvQr').setAttribute('aria-pressed',v);$('pvQr').textContent=v?'QR 코드 켜짐':'QR 코드 꺼짐';try{localStorage.setItem('onieum-qr',v?'1':'0')}catch(e){}if(from!=='remote'&&ch)try{ch.postMessage({qr:v})}catch(e){}if(document.body.classList.contains('presenter'))renderPv();if(from==='key')toast(v?'QR 코드를 켰습니다':'QR 코드를 껐습니다')};
+const lbx=$('lbx');
+function showPhoto(src,cap,from){if(src){$('lbxImg').src=src;$('lbxImg').alt=cap||'';$('lbxCap').textContent=cap||'';lbx.classList.add('on');document.body.classList.add('lbxon');$('lbxX').focus({preventScroll:true})}else{lbx.classList.remove('on');document.body.classList.remove('lbxon')}if(from!=='remote'&&ch)try{ch.postMessage({photo:src||null,cap:cap||''})}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('.phbtn');if(b){e.preventDefault();showPhoto(b.dataset.photo,b.dataset.cap)}});
+lbx.addEventListener('click',()=>showPhoto(null));
 $('bQr').onclick=()=>setQr(document.body.classList.contains('noqr'));
 $('pvQr').onclick=()=>setQr(document.body.classList.contains('noqr'));
 try{if(localStorage.getItem('onieum-qr')==='0')setQr(false,'remote')}catch(e){}
@@ -1751,6 +1771,7 @@ addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.target.closest?.('input,textarea,select,[contenteditable]')){if(e.key==='Escape'){const st=e.target.closest('.st');st?.querySelector('[data-edit]')?.click()}return}
   const k=e.key,b=document.body.classList;
+  if(lbx.classList.contains('on')){e.preventDefault();showPhoto(null);return}
   if(b.contains('gridopen')){if(k==='Escape'||k==='g'||k==='G'){e.preventDefault();openGrid(false)}return}
   if(b.contains('blanked')&&k!=='b'&&k!=='B'&&k!=='.'){setBlank(false)}
   if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(k)){if(e.target.closest?.('button')&&(k===' '||k==='Enter'))return;e.preventDefault();nextStep()}
