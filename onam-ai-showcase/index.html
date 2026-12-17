@@ -1469,6 +1469,9 @@ body.barup .bar,.bar:hover,.bar:has(:focus-visible){opacity:1;transform:translat
 .bar .sep{width:1px;height:22px;background:rgba(255,255,255,.14);margin:0 4px}
 body.idle,body.idle *{cursor:none!important}
 body.laser .deck,body.laser .deck *{cursor:none!important}
+.fsfab{position:fixed;left:18px;bottom:18px;z-index:6;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 14px;border:1px solid rgba(31,59,143,.2);border-radius:22px;background:rgba(255,255,255,.92);color:#1f3b8f;font:700 15px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(31,59,143,.12);transition:opacity .25s}
+.fsfab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+body.isfs .fsfab{opacity:0}body.isfs .fsfab:hover,.fsfab:focus-visible{opacity:1}
 .nextfab{position:fixed;right:18px;bottom:18px;z-index:6;display:flex;align-items:center;gap:8px;height:48px;padding:0 14px 0 20px;border:0;border-radius:24px;background:linear-gradient(120deg,#3a4ea6,#8a4f9e);color:#fff;font:700 16px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .2s var(--ease),filter .2s}
 .nextfab:hover{filter:brightness(1.08);transform:translateX(2px)}
 .nextfab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -1509,6 +1512,7 @@ body.presenter .bgmbar{display:none}
 <button id="bQr" aria-pressed="true">QR 코드 <kbd>Q</kbd></button>
 <button id="bFs">전체화면 <kbd>F</kbd></button>
 </div>
+<button class="fsfab" id="fsFab" type="button" aria-label="전체화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>전체화면</span></button>
 <button class="nextfab" id="nextFab" aria-label="다음 슬라이드">다음<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="사진 크게 보기"><button type="button" id="lbxX">닫기 (Esc)</button><img id="lbxImg" alt=""><p id="lbxCap"></p></div>
 <audio id="anthem" src="anthem.mp3" preload="auto"></audio>
@@ -1761,7 +1765,8 @@ $('pvReset').onclick=()=>{t0=Date.now();tick();toast('타이머를 다시 시작
 
 // 전체화면
 const toggleFs=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>toast('이 화면에서는 전체화면을 쓸 수 없습니다'))}catch(e){toast('이 화면에서는 전체화면을 쓸 수 없습니다')}};
-document.addEventListener('fullscreenchange',()=>{$('bFs').firstChild.textContent=document.fullscreenElement?'창 모드 ':'전체화면 '});
+$('fsFab').onclick=e=>{toggleFs();e.currentTarget.blur()};
+document.addEventListener('fullscreenchange',()=>{const fs=!!document.fullscreenElement;document.body.classList.toggle('isfs',fs);$('fsFab').querySelector('span').textContent=fs?'창 모드':'전체화면';$('bFs').firstChild.textContent=document.fullscreenElement?'창 모드 ':'전체화면 '});
 
 $('bPrev').onclick=$('edgeL').onclick=()=>go(idx-1);
 $('bNext').onclick=$('edgeR').onclick=$('nextFab').onclick=()=>nextStep();
