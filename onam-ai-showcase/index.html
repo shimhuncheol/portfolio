@@ -1634,6 +1634,7 @@ function load3d(){
       if(['PageDown','PageUp','Home','End','Escape'].includes(e.key)){e.preventDefault();f.blur();window.focus();
         if(e.key==='PageDown')go(idx+1);else if(e.key==='PageUp')go(idx-1);else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1)}})}catch(err){}},{once:true})}
   });
+  slides.forEach((s,i)=>{if(i===idx)return;s.querySelectorAll('iframe[src]').forEach(f=>{try{f.contentDocument.querySelectorAll('audio,video').forEach(m=>{if(!m.paused)m.pause()})}catch(err){try{f.contentWindow.postMessage({deck:'pause-audio'},'*')}catch(e2){}}})});
   const cur3d=slides[idx]?.hasAttribute('data-bleed');
   document.body.classList.toggle('on3d',!!cur3d);
   if(!cur3d&&document.activeElement?.tagName==='IFRAME')document.activeElement.blur();
