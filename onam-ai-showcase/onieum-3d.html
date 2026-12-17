@@ -5247,4 +5247,6 @@ three/build/three.module.js:
    *)
 */
 </script><script>addEventListener('message',e=>{if(e.data&&e.data.deck==='pause-audio')document.querySelectorAll('audio,video').forEach(m=>{if(!m.paused)m.pause()})});</script>
+<script>/* 주소 끝이 #making 이면 공사 과정을 바로 시작합니다 */
+(function(){if(!/^#(making|build)$/.test(location.hash))return;let n=0;const t=setInterval(()=>{const L=document.getElementById('loading'),b=document.getElementById('making');n++;if(n>150){clearInterval(t);return}if(b&&L&&L.hidden&&!b.hidden&&b.offsetParent!==null){clearInterval(t);setTimeout(()=>b.click(),400)}},200)})();</script>
 </body></html>
