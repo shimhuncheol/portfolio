@@ -192,8 +192,8 @@ body.noqr .cv-qr,body.noqr .qrl{display:none!important}
 </style>
 <section class="slide flag" data-sec="국민의례" data-bleed data-anthem data-note="[국기에 대한 경례 · 약식]
 1) 이 화면이 나오면: 국기에 대한 경례.
-2) '다음'(프레젠터·키보드) 또는 화면의 「애국가 재생」을 누르면 전주 없는 애국가 1절이 시작됩니다.
-3) 노래 중에는 '다음'을 눌러도 넘어가지 않습니다.
+2) 화면의 「애국가 재생」(발표자 화면에서도 가능) 또는 A 키를 누르면 전주 없는 애국가 1절이 시작됩니다.
+3) '다음'을 누르면 노래가 멈추고 다음 쪽으로 넘어갑니다.
 4) 노래가 끝나면 태극기만 남습니다. 「바로」 → 모두 자리에 앉아 주시기 바랍니다.
 5) 한 번 더 '다음'을 누르면 내빈 소개로 넘어갑니다."><div class="st">
 <div class="flagwrap" data-x><svg class="tgk" viewBox="-36 -24 72 48" role="img" aria-label="태극기"><rect x="-36" y="-24" width="72" height="48" fill="#fff"/><g transform="rotate(33.6901)"><circle r="12.0" fill="#0047A0"/><path fill="#CD2E3A" d="M-12.0 0A12.0 12.0 0 0 1 12.0 0A6.0 6.0 0 0 0 0 0A6.0 6.0 0 0 1 -12.0 0Z"/></g><g fill="#000"><g transform="rotate(33.6901)"><rect x="-20.0000" y="-6.0" width="2.0000" height="12.0"/><rect x="-23.0000" y="-6.0" width="2.0000" height="12.0"/><rect x="-26.0000" y="-6.0" width="2.0000" height="12.0"/></g><g transform="rotate(33.6901)"><rect x="18.0000" y="-6.0" width="2.0000" height="5.5000"/><rect x="18.0000" y="0.5000" width="2.0000" height="5.5000"/><rect x="21.0000" y="-6.0" width="2.0000" height="5.5000"/><rect x="21.0000" y="0.5000" width="2.0000" height="5.5000"/><rect x="24.0000" y="-6.0" width="2.0000" height="5.5000"/><rect x="24.0000" y="0.5000" width="2.0000" height="5.5000"/></g><g transform="rotate(-33.6901)"><rect x="18.0000" y="-6.0" width="2.0000" height="5.5000"/><rect x="18.0000" y="0.5000" width="2.0000" height="5.5000"/><rect x="21.0000" y="-6.0" width="2.0000" height="12.0"/><rect x="24.0000" y="-6.0" width="2.0000" height="5.5000"/><rect x="24.0000" y="0.5000" width="2.0000" height="5.5000"/></g><g transform="rotate(-33.6901)"><rect x="-20.0000" y="-6.0" width="2.0000" height="12.0"/><rect x="-23.0000" y="-6.0" width="2.0000" height="5.5000"/><rect x="-23.0000" y="0.5000" width="2.0000" height="5.5000"/><rect x="-26.0000" y="-6.0" width="2.0000" height="12.0"/></g></g></svg></div>
@@ -1458,7 +1458,8 @@ body.awake .edbar,.editing .edbar,.edbar:focus-within{opacity:1;pointer-events:a
 .edge svg{width:30px;height:30px;stroke:#1f3b8f;stroke-width:2.2;fill:none}
 @media (hover:hover){.edge:hover{opacity:.75}}
 .bar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,8px);display:flex;align-items:center;gap:4px;padding:6px;border-radius:12px;background:rgba(24,40,100,.94);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:8;opacity:0;pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
-body.awake .bar,.bar:focus-within{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+body.barup .bar,.bar:hover,.bar:has(:focus-visible){opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.bar{transition-duration:.18s!important}
 .bar button{white-space:nowrap;height:40px;min-width:44px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#dfe5f7;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
 .bar button:hover{background:rgba(255,255,255,.1);color:#fff}
 .bar button[aria-pressed=true]{color:#9fc4ec}
@@ -1478,7 +1479,7 @@ body.laser .dot{display:block}
 body.blanked .blank{display:block}
 body.on3d .edge{display:none}
 body.on3d .bar{bottom:auto;top:14px;transform:translate(-50%,-8px)}
-body.on3d.awake .bar{transform:translate(-50%,0)}
+body.on3d.barup .bar{transform:translate(-50%,0)}
 .bgmbar{position:fixed;left:16px;top:16px;z-index:8;display:none;flex-wrap:wrap;align-items:center;gap:6px;max-width:440px;padding:8px 10px;border-radius:12px;background:rgba(24,40,100,.94);border:1px solid rgba(255,255,255,.18);color:#dfe5f7;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.2);opacity:0;transition:opacity .3s var(--ease)}
 body.onphoto .bgmbar{display:flex}
 body.onphoto.awake .bgmbar,body.onphoto.bgmoff .bgmbar,.bgmbar:focus-within,.bgmbar:hover{opacity:1}
@@ -1656,11 +1657,12 @@ function anthemFor(){
   try{anthem.currentTime=0}catch(e){}
   setA('ready');
 }
+let audSeen=0;const audAlive=()=>Date.now()-audSeen<4000;
 function startAnthem(remote){
   if(!isFlag()||aState!=='ready')return;
   setA('playing');
   if(!remote&&ch)try{ch.postMessage({anthem:'play'})}catch(e){}
-  if(document.body.classList.contains('presenter'))return;
+  if(document.body.classList.contains('presenter')&&audAlive())return;
   try{anthem.currentTime=0}catch(e){}
   const pr=anthem.play();
   if(pr&&pr.catch)pr.catch(()=>{setA('ready');toast('소리를 재생할 수 없습니다. 「애국가 재생」을 눌러 주세요.')});
@@ -1675,7 +1677,7 @@ function bgmUI(){$('bgmVol').textContent=Math.round(bgmVol*100)+'%';$('bgmPlay')
 function fadeTo(t,done){clearInterval(fadeT);fadeT=setInterval(()=>{const d=t-bgm.volume;if(Math.abs(d)<=.02){bgm.volume=Math.max(0,Math.min(1,t));clearInterval(fadeT);done&&done();return}bgm.volume=Math.max(0,Math.min(1,bgm.volume+(d>0?.02:-.02)))},45)}
 function bgmStart(){if(!bgm.paused){fadeTo(bgmVol);return}bgm.volume=0;const pr=bgm.play();if(pr&&pr.catch)pr.catch(()=>{bgmUI();toast('배경음악은 왼쪽 위 「재생」을 눌러 주세요')});fadeTo(bgmVol);bgmUI()}
 function bgmStop(){if(bgm.paused)return;fadeTo(0,()=>{bgm.pause();bgmUI()})}
-function bgmFor(){const on=isPhoto();document.body.classList.toggle('onphoto',on);if(on&&!document.body.classList.contains('presenter'))bgmStart();else bgmStop()}
+function bgmFor(){const on=isPhoto();document.body.classList.toggle('onphoto',on);if(on&&(!document.body.classList.contains('presenter')||!audAlive()))bgmStart();else bgmStop()}
 function bgmSet(v){bgmVol=Math.round(Math.max(0,Math.min(1,v))*100)/100;clearInterval(fadeT);bgm.volume=bgmVol;try{localStorage.setItem('onieum-bgm-vol2',bgmVol)}catch(e){}bgmUI()}
 bgm.addEventListener('play',bgmUI);bgm.addEventListener('pause',bgmUI);
 $('bgmPlay').onclick=()=>{if(bgm.paused)bgmStart();else{clearInterval(fadeT);bgm.pause()}};
@@ -1694,12 +1696,16 @@ function changed(remote){
   if(!remote&&ch)try{ch.postMessage({i:idx})}catch(e){}
   try{localStorage.setItem('onieum-idx',idx)}catch(e){}
 }
-if(ch)ch.onmessage=e=>{const d=e.data||{};if(d.anthem==='play')startAnthem(true);if(d.anthem==='ended'&&isFlag()){if(!anthem.paused)anthem.pause();setA('ended')}if(typeof d.qr==='boolean')setQr(d.qr,'remote');if('photo' in d)showPhoto(d.photo,d.cap,'remote');if(typeof d.i==='number')go(d.i,'remote');if(d.list&&LIST[d.list]&&Array.isArray(d.data)){ldata[d.list]=d.data;saveList(d.list,true);drawList(d.list)}};
+if(ch)ch.onmessage=e=>{const d=e.data||{};if(d.aud){audSeen=Date.now();return}if(d.anthem==='play')startAnthem(true);if(d.anthem==='ended'&&isFlag()){if(!anthem.paused)anthem.pause();setA('ended')}if(typeof d.qr==='boolean')setQr(d.qr,'remote');if('photo' in d)showPhoto(d.photo,d.cap,'remote');if(typeof d.i==='number')go(d.i,'remote');if(d.list&&LIST[d.list]&&Array.isArray(d.data)){ldata[d.list]=d.data;saveList(d.list,true);drawList(d.list)}};
 
 // 도구 막대 자동 숨김
 let idleT;
 const wake=()=>{document.body.classList.add('awake');document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>{document.body.classList.remove('awake');if(!document.body.classList.contains('presenter')&&!document.body.classList.contains('gridopen'))document.body.classList.add('idle')},2200)};
-addEventListener('mousemove',e=>{wake();if(laser){dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px'}});
+let barT;const barZone=e=>e.clientY>innerHeight-90&&Math.abs(e.clientX-innerWidth/2)<innerWidth*.42;
+const barUp=v=>{clearTimeout(barT);if(v)document.body.classList.add('barup');else barT=setTimeout(()=>document.body.classList.remove('barup'),250)};
+document.addEventListener('mouseleave',()=>barUp(false));
+document.addEventListener('click',e=>{const bt=e.target.closest('.bar button');if(bt)setTimeout(()=>bt.blur(),0)},true);
+addEventListener('mousemove',e=>{wake();barUp(barZone(e));if(laser){dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px'}});
 
 // 레이저, 화면 가리기
 const dot=$('dot');let laser=false;
@@ -1763,7 +1769,9 @@ $('bPres').onclick=()=>setPresenter(!document.body.classList.contains('presenter
 $('bLaser').onclick=()=>setLaser(!laser);
 $('bBlank').onclick=()=>setBlank(!document.body.classList.contains('blanked'));
 $('bFs').onclick=toggleFs;
-$('playAnthem').onclick=()=>startAnthem();
+document.addEventListener('click',e=>{if(e.target.closest('.playa')){e.preventDefault();startAnthem()}});
+setInterval(()=>{if(ch&&!document.body.classList.contains('presenter'))try{ch.postMessage({aud:1})}catch(e){}},1500);
+if(ch)try{ch.postMessage({aud:1})}catch(e){}
 const setNum=v=>{document.body.classList.toggle('nonum',!v);$('bNum').setAttribute('aria-pressed',v);try{localStorage.setItem('onieum-num',v?'1':'0')}catch(e){}};
 $('bNum').onclick=()=>setNum(document.body.classList.contains('nonum'));
 try{if(localStorage.getItem('onieum-num')==='0')setNum(false)}catch(e){}
@@ -1795,6 +1803,7 @@ addEventListener('keydown',e=>{
   else if(k==='t'||k==='T'){t0=Date.now();toast('타이머를 다시 시작했습니다')}
   else if(k==='n'||k==='N')setNum(document.body.classList.contains('nonum'));
   else if(k==='q'||k==='Q')setQr(b.contains('noqr'),'key');
+  else if((k==='a'||k==='A')&&isFlag())startAnthem();
   else if((k==='m'||k==='M')&&isPhoto())$('bgmPlay').click();
   else if(k==='Escape'){if(b.contains('presenter'))setPresenter(false);setLaser(false);setBlank(false)}
 });
