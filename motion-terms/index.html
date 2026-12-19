@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모션그래픽 용어 24</title>
+<meta name="claude:search" content="모션그래픽 초보자를 위한 용어 24개 시각 사전. 키프레임, 이징, 스프링, 패럴랙스, 모션 블러, 프레임 드랍 같은 용어마다 직접 움직이는 데모 애니메이션과 실제 영화 장면 원본 링크, AI에게 그대로 쓸 수 있는 프롬프트가 붙어 있다. 어두운 작품집 톤의 카드형 용어집.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0E0F12;--s1:#16181D;--s2:#1D2026;--line:#2A2E37;--ink:#F3F2EF;--mute:#A9ACB5;--acc:#9DB1FF;--acc2:#FFB892;--stage:#101216;--coral:#FFB892;--sun:#9DB1FF}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{margin:0;letter-spacing:-.03em;font-weight:900;line-height:1.15}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font:700 16px "Space Grotesk","Noto Sans KR",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 4px rgba(255,184,146,.18)}
+.toplink{text-decoration:none;font-size:15px;padding:10px 14px;border-radius:99px;border:1px solid var(--line)}
+.toplink:hover{background:var(--s2)}
+.hero{padding-block:clamp(28px,5vw,64px) 0;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.role{font-size:15px;color:var(--mute);margin:0 0 18px}
+.hero h1{font-size:clamp(60px,10.5vw,140px);line-height:.92;letter-spacing:-.055em}
+.hero h1 span{color:var(--acc)}
+.state{font-size:clamp(18px,1.8vw,22px);line-height:1.5;font-weight:500;margin:0 0 24px;text-wrap:balance}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px}
+.num{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;text-decoration:none;transition:border-color .3s}
+a.num:hover{border-color:#4a5163}
+.num b{display:block;font:700 clamp(24px,2.4vw,32px)/1 "Space Grotesk",sans-serif}
+.num b small{font-size:.55em;margin-left:2px;color:var(--mute);font-family:"Noto Sans KR",sans-serif}
+.num span{font-size:13px;color:var(--mute)}
+.src{font-size:13px;color:var(--mute);margin:16px 0 0}
+.src a{color:var(--ink)}
+.ed{margin-top:clamp(36px,5vw,64px);background:var(--s1);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.ed{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tlw{border-top:0!important;border-left:1px solid var(--line)}}
+.pv{position:relative;height:210px;background:radial-gradient(circle at 50% 45%,#1f2330,var(--stage) 72%)}
+.pvt{position:absolute;left:14%;right:14%;top:55%;height:2px;background:rgba(255,255,255,.1)}
+.hb{position:absolute;top:1px;left:0;width:44px;height:44px;border-radius:50%;background:var(--acc2);transform:translate(-50%,-50%);box-shadow:0 0 34px rgba(255,184,146,.45)}
+.tag{position:absolute;font-size:12px;color:var(--mute)}
+.tlw{position:relative;height:210px;border-top:1px solid var(--line);background:var(--stage)}
+.ru{position:absolute;left:18px;right:18px;top:12px;display:flex;justify-content:space-between;font:500 11px "Space Grotesk","Noto Sans KR",sans-serif;color:#6f7380}
+.trkh{position:absolute;left:18px;right:18px;top:44px;bottom:28px}
+.cbx{position:absolute;left:20%;width:60%;top:24px;bottom:22px}
+.cbx svg{width:100%;height:100%;overflow:visible}
+.cbx path{fill:none;stroke:var(--acc);stroke-width:3;vector-effect:non-scaling-stroke}
+.kd{position:absolute;bottom:0;width:14px;height:14px;background:var(--acc);transform:translate(-50%,50%) rotate(45deg)}
+.kd2{bottom:auto;top:0;transform:translate(-50%,-50%) rotate(45deg)}
+.hph{position:absolute;top:-6px;bottom:-6px;left:0;width:2px;background:var(--acc2)}
+.hph::before{content:"";position:absolute;top:-6px;left:-6px;border:7px solid transparent;border-top-color:var(--acc2)}
+.lb{position:absolute;font-size:12px;color:#c9cbd2;white-space:nowrap}
+</style>
+<header class="top"><div class="wrap"><a class="brand" href="https://shimhuncheol.github.io/portfolio/"><i></i>SHIM HUNCHEOL</a><a class="toplink" href="https://shimhuncheol.github.io/portfolio/">작품집 ↗</a></div></header>
+<section class="wrap">
+ <div class="hero">
+  <div>
+   <p class="role">모션그래픽 · 초보자용 용어 사전</p>
+   <h1>모션<br>용어 24<span>.</span></h1>
+  </div>
+  <div>
+   <p class="state">이름 하나만 알아도 AI에게 시킬 수 있는 움직임이 몇 배로 늘어나요. 움직이는 데모로 보고, 실제 장면으로 확인하세요.</p>
+   <div class="nums">
+    <a class="num" href="#ch1"><b>24<small>개</small></b><span>용어</span></a>
+    <a class="num" href="#ch1"><b>5<small>장</small></b><span>기초부터 질감 효과까지</span></a>
+   </div>
+  </div>
+ </div>
+ <div class="ed" aria-label="키프레임과 이징 곡선을 보여 주는 모션 에디터 그림">
+  <div class="pv"><span class="tag" style="left:16px;top:12px">미리보기</span><div class="pvt"><i class="hb" id="hb"></i></div></div>
+  <div class="tlw">
+   <div class="ru"><span>0s</span><span>1s</span><span>2s</span><span>3s</span><span>4s</span></div>
+   <div class="trkh">
+    <div class="cbx"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100C65 100 35 0 100 0"/></svg><span class="kd" style="left:0"></span><span class="kd kd2" style="left:100%"></span><span class="lb" style="left:-4px;bottom:-24px">키프레임 1</span><span class="lb" style="right:14px;top:-24px">키프레임 2</span><span class="lb" style="left:58%;top:58%">이징 곡선 (S자)</span></div>
+    <b class="hph" id="hph"></b>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.tabs{background:rgba(14,15,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);margin-top:clamp(40px,5vw,72px);z-index:5}
+@media(min-width:900px){.tabs{position:sticky;top:0}}
+.tabs .wrap{display:flex;align-items:center;gap:12px 16px;min-height:72px;flex-wrap:wrap;padding-block:12px}
+.tabs h2{font-size:24px;margin-right:auto}
+#chs{display:flex;gap:6px;overflow-x:auto;background:var(--s1);border:1px solid var(--line);border-radius:99px;padding:4px;max-width:100%;scrollbar-width:none}
+#chs a{flex:none;font:500 14px "Noto Sans KR",sans-serif;min-height:40px;padding:0 14px;border-radius:99px;color:var(--mute);text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+#chs a span{font:500 12px "Space Grotesk",sans-serif;opacity:.8}
+#chs a:hover{color:var(--ink)}
+#chs a.on{background:var(--ink);color:var(--bg)}
+#q{flex:1 1 200px;max-width:300px;min-height:44px;font-size:16px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--s1);color:var(--ink)}
+#q::placeholder{color:#6f7380}
+</style>
+<nav class="tabs" aria-label="장 이동과 검색">
+ <div class="wrap">
+  <h2>용어</h2>
+  <div id="chs"></div>
+  <input id="q" type="search" placeholder="용어 검색 (예: 이징, blur)" aria-label="용어 검색">
+ </div>
+</nav>
+
+<style>
+main{padding:8px 0 clamp(48px,6vw,96px)}
+.ch{padding-top:44px}
+.chh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:18px}
+.chh h2{font-size:clamp(26px,3.4vw,36px)}
+.chh h2 span{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--acc);margin-right:6px}
+.chh p{margin:0;color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.card:hover{border-color:#4a5163;transform:translateY(-4px)}
+.cb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.hd{display:flex;gap:12px;align-items:flex-start}
+.hd .ttl{flex:1}
+.meta{margin:0;font-size:13px;color:var(--mute)}
+.no{font:700 13px "Space Grotesk",sans-serif;color:var(--acc);margin-right:8px}
+.hd h3{font-size:21px;font-weight:700;line-height:1.3;margin-top:2px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.rp,.snd,.cp{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--s2);color:var(--ink);font-size:13px}
+.rp:hover,.snd:hover,.cp:hover{border-color:#4a5163}
+.snd[aria-pressed=true]{background:var(--acc2);border-color:var(--acc2);color:#1a120d}
+.ds{margin:0;font-size:14.5px;color:#c9cbd2}
+.tip{margin:0;font-size:13.5px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--s2);color:var(--mute);border:1px solid var(--line)}
+.pr{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start}
+.pr b{font-size:12px;color:var(--acc2);font-weight:500;grid-column:1/-1}
+.pr p{margin:0;font-size:14px;color:#dcdde2}
+.lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.lk a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;font-size:13px;text-decoration:none;font-weight:500}
+.lk .yt{background:var(--ink);color:var(--bg)}
+.lk .og{border:1px solid var(--line);color:#c9cbd2}
+.lk .og:hover{border-color:#4a5163;color:var(--ink)}
+.none{padding:40px 0;color:var(--mute);text-align:center}
+</style>
+<main class="wrap" id="main"></main>
+
+<style>
+.st{position:relative;height:184px;background:var(--stage);overflow:hidden;cursor:pointer;color:var(--ink);user-select:none}
+.st em{position:absolute;font-style:normal;font-size:12px;color:var(--mute);z-index:3;white-space:nowrap}
+.st .chip{background:rgba(14,15,18,.75);padding:3px 10px;border-radius:99px;color:var(--ink);backdrop-filter:blur(6px)}
+.trk{position:absolute;left:28px;right:28px;height:2px;background:rgba(255,255,255,.1)}
+.b{position:absolute;top:1px;left:0;width:26px;height:26px;border-radius:50%;background:var(--coral);transform:translate(-50%,-50%)}
+.ln{position:absolute;left:0;right:0;height:0}
+.ln em{left:28px;top:-34px}
+.ln .trk{top:0}
+.gnd{position:absolute;left:0;right:0;bottom:28px;height:2px;background:rgba(255,255,255,.14)}
+.tl{position:absolute;left:28px;right:28px;bottom:44px;height:2px;background:rgba(255,255,255,.25)}
+.kf{position:absolute;top:1px;width:12px;height:12px;background:var(--sun);transform:translate(-50%,-50%) rotate(45deg)}
+.ph{position:absolute;top:-14px;bottom:-14px;width:2px;background:var(--coral);left:0}
+.tl em{top:16px;transform:translateX(-50%)}
+.gr{position:absolute;left:24px;top:30px;width:118px;height:118px}
+.gr svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gr .ax{fill:none;stroke:rgba(255,255,255,.3);stroke-width:1.5}
+.gr .cv{fill:none;stroke:var(--sun);stroke-width:3}
+.gx{position:absolute;inset:0}
+.gxm{position:absolute;top:0;bottom:0;left:0;width:0}
+.gym{position:absolute;left:0;bottom:0;width:0;height:0}
+.gym i{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--coral);transform:translate(-50%,50%)}
+.gr em{bottom:-22px;left:0}
+.gr em.yl{top:-22px;bottom:auto}
+.l2{position:absolute;left:170px;right:28px;top:50%}
+.l2 .trk{left:0;right:0}
+.cd{position:absolute;width:62px;height:62px;border-radius:16px;background:var(--sun);left:22%;top:52%;transform:translate(-50%,-50%)}
+.tgt{position:absolute;top:-30px;bottom:-30px;width:0;border-left:2px dashed rgba(157,177,255,.6);left:100%}
+.chr{position:absolute;bottom:0;left:0;width:36px;height:34px;border-radius:18px 18px 10px 10px;background:var(--coral);transform:translate(-50%,0);transform-origin:50% 100%}
+.chr::before,.chr::after{content:"";position:absolute;top:11px;width:6px;height:8px;border-radius:3px;background:#0E0F12}
+.chr::before{left:10px}.chr::after{right:10px}
+.ar{position:absolute;left:36px;right:36px;bottom:30px;top:20px}
+.bu{position:absolute;bottom:46px;font-weight:900;color:var(--sun);font-size:20px;transform:translateX(-50%);opacity:0}
+.wv{position:absolute;left:28px;right:28px;top:44px;height:42px;display:flex;align-items:center;gap:4px}
+.wv i{flex:1;height:100%;background:var(--sun);border-radius:3px;transform:scaleY(.08)}
+.mt{position:absolute;left:28px;right:28px;top:126px;height:16px;background:rgba(255,255,255,.1);border-radius:8px;overflow:hidden}
+.mt i{display:block;height:100%;width:100%;background:var(--coral);transform-origin:0 50%}
+.bw{position:absolute;bottom:30px;left:15%;width:0;height:0}
+.bw .b{top:auto;bottom:0;transform:translate(-50%,0)}
+.sh{position:absolute;bottom:22px;left:0;width:30px;height:6px;border-radius:50%;background:rgba(0,0,0,.45);transform:translateX(-50%)}
+.bl{position:absolute;top:1px;left:0;width:38px;height:14px;border-radius:7px;background:var(--sun);transform:translate(-50%,-50%);box-shadow:-18px 0 14px -4px rgba(157,177,255,.35)}
+.spd{position:absolute;left:28px;right:28px;bottom:16px;height:44px}
+.spd svg{width:100%;height:100%;overflow:visible}
+.spd path{fill:none;stroke:rgba(157,177,255,.8);stroke-width:2;vector-effect:non-scaling-stroke}
+.spd b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--coral);left:0}
+.tw{position:absolute;bottom:30px;width:30px;height:30px;border-radius:50%;background:var(--coral);transform-origin:50% 100%}
+.row{position:absolute;left:28px;right:28px;height:30px;display:flex;gap:8px}
+.row i{flex:1;border-radius:6px;background:var(--sun);opacity:0}
+.row.r2 i{background:var(--coral)}
+.full{position:absolute;inset:0}
+.full svg{width:100%;height:100%;display:block}
+.lyr{position:absolute;left:0;bottom:0;width:1280px;height:100%}
+.lyr svg{width:1280px;height:100%;display:block}
+.cap{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-weight:900;font-size:20px;color:#1a120d;background:var(--acc2);padding:4px 14px;border-radius:99px;opacity:0;z-index:3}
+.fl{position:absolute;inset:0;background:#fff;opacity:0}
+.mo{position:absolute;left:50%;top:44%;width:96px;height:96px;transform:translate(-50%,-50%)}
+.mo svg{width:100%;height:100%}
+.mol{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:14px;color:var(--mute)}
+.bub{position:absolute;left:28px;right:28px;top:50%;transform:translateY(-50%);background:var(--s2);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:14px 16px;font-size:16px;min-height:56px;color:#fff}
+.bub .ai{display:block;font:700 12px "Space Grotesk",sans-serif;color:var(--acc);margin-bottom:4px}
+.car{display:inline-block;width:2px;height:1.1em;background:var(--sun);vertical-align:-2px;margin-left:2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.vg{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 38%,rgba(0,0,0,.85) 100%);opacity:0}
+.paper{background:repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 2px,transparent 2px 5px),#d8c4a2}
+.fish{position:absolute;top:50%;left:8%;width:84px;height:52px;transform:translate(-50%,-50%)}
+.fish svg{width:100%;height:100%;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.25))}
+</style>
+
+<style>
+footer{border-top:1px solid var(--line);padding:32px 0 40px;font-size:13px;color:var(--mute)}
+footer .wrap{display:grid;gap:12px}
+footer h2{font-size:18px;color:var(--ink)}
+footer a{color:var(--ink)}
+footer ul{margin:0;padding-left:18px;columns:2 280px;column-gap:28px}
+footer li{break-inside:avoid;margin-bottom:4px}
+.fb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+</style>
+<footer>
+ <div class="wrap">
+  <h2>출처</h2>
+  <p style="margin:0">용어와 순서는 달비의 작업실 영상 「모션그래픽 영상 딱 하나만 보신다면, 이걸 보세요... (용어 24개 정리)」를 따랐어요. 카드의 데모 애니메이션은 이 페이지에서 직접 그린 것이고, ‘원본 장면’ 링크는 영상 설명에 밝힌 퍼블릭 도메인·CC 작품의 원본 페이지로 연결돼요.</p>
+  <ul id="srcs"></ul>
+  <div class="fb"><span>© 심훈철</span><a href="https://shimhuncheol.github.io/portfolio/">작품집 보기 ↗</a></div>
+ </div>
+</footer>
+
+<script>
+{
+const S={
+ wing:['WING IT! (2023)','Blender Studio · CC BY 4.0','https://commons.wikimedia.org/wiki/File:WING_IT%21_-_Blender_Open_Movie-full_movie.webm'],
+ cam3:['Caminandes 3: Llamigos (2016)','Blender Studio · CC BY 3.0','https://commons.wikimedia.org/wiki/File:Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm'],
+ willie:['증기선 윌리 (1928)','미국 퍼블릭 도메인','https://commons.wikimedia.org/wiki/File:Steamboat_Willie_%281928%29_by_Walt_Disney.webm'],
+ spring:['Spring (2019)','Blender Foundation · CC BY 4.0','https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm'],
+ general:['제너럴 (1926)','미국 퍼블릭 도메인','https://commons.wikimedia.org/wiki/File:The_General_%281926%29.webm'],
+ llama:['Caminandes: Llama Drama (2013)','CC BY 3.0','https://commons.wikimedia.org/wiki/File:Caminandes-_Llama_Drama_-_Short_Movie.ogv'],
+ sprite:['Sprite Fright (2021)','Blender Studio · CC BY 4.0','https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Open_Movie_by_Blender_Studio.webm'],
+ kb:['Ken Burns Effect 시연 (2007)','Urpo Lankinen · CC BY 3.0','https://commons.wikimedia.org/wiki/File:Ken_Burns_Effect_demonstration.ogv'],
+ coffee:['Coffee Run (2020)','Blender Foundation · CC BY 4.0','https://commons.wikimedia.org/wiki/File:Coffee_Run_-_Blender_Open_Movie-full_movie.webm'],
+ bbb:['Big Buck Bunny 예고편 (2008)','Blender Foundation · CC BY 3.0','https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_Trailer_1080p.ogv'],
+ vertigo:['현기증 예고편 (1958)','미국 퍼블릭 도메인','https://commons.wikimedia.org/wiki/File:Vertigo_theatrical_trailer.webm'],
+ sherlock:['셜록 주니어 (1924)','미국 퍼블릭 도메인','https://commons.wikimedia.org/wiki/File:Sherlock_Jr._%281924%29.webm'],
+ opus:['Introducing Claude Opus 5.5 (2026)','Anthropic 공식 영상','https://www.youtube.com/watch?v=1f13Bl1sYkw'],
+ typing:['Basic Typing: Methods (1944)','U.S. Navy · 퍼블릭 도메인','https://archive.org/details/basic_typing_2'],
+ hotel:["L'Hôtel électrique (1908)",'미국 퍼블릭 도메인','https://commons.wikimedia.org/wiki/File:L%27Hotel_%C3%A9lectrique_%281908%29.webm']
+};
+const CH=[
+ [1,'모션그래픽 기초','움직임을 만드는 점과 속도, 그리고 소리'],
+ [2,'움직임의 속도 조절','같은 거리라도 속도가 바뀌면 느낌이 달라져요'],
+ [3,'애니메이션 기법','살아 있는 것처럼 보이게 하는 방법'],
+ [4,'카메라 무빙과 컷','시선을 붙잡고 집중시키는 화면 연출'],
+ [5,'질감을 만드는 영상 효과','현실감과 손맛을 더하는 마무리']
+];
+const T=[
+ {ko:'키프레임',en:'Keyframe',c:1,t:67,s:['wing'],demo:'key',d:'“이 시간엔 여기!” 하고 찍어 두는 점이에요. 1초와 3초에 점을 찍고 위치만 바꾸면 그 사이 움직임은 자동으로 채워져요.',tip:'위치뿐 아니라 회전, 크기, 불투명도에도 찍을 수 있어요.',p:'제목이 1초에 왼쪽 밖에서 출발해 3초에 화면 가운데에 오도록 위치 키프레임을 찍어 줘.'},
+ {ko:'이징',en:'Easing',c:1,t:91,s:['cam3'],demo:'ease',d:'두 키프레임 사이를 어떤 속도로 갈지 정하는 거예요. 같은 2초라도 속도 변화만 주면 ‘쫀득한’ 움직임이 돼요.',tip:'딱 하나만 기억한다면 이것. “예쁘게 이징 걸어 줘”가 시작이에요.',p:'모든 움직임에 부드러운 이징을 걸어 줘. 일정한 속도(리니어)는 쓰지 마.'},
+ {ko:'미키 마우징',en:'Mickey Mousing',c:1,t:128,s:['willie'],demo:'mickey',snd:1,d:'화면 속 동작 하나하나에 효과음을 딱딱 맞춰 붙이는 거예요. 미키 마우스 만화에서 이름이 왔어요.',tip:'같은 소리만 반복하면 지루해요. 피치(음 높낮이)를 조금씩 바꿔 주세요. ‘소리 듣기’를 눌러 보세요.',p:'캐릭터가 뛸 때마다 효과음을 맞춰 넣되, 비슷한 동작은 같은 소리에서 피치만 조금씩 바꿔 줘.'},
+ {ko:'더킹',en:'Ducking',c:1,t:183,s:['spring'],demo:'duck',snd:1,d:'말할 때는 배경음악이 저절로 작아지고, 말이 끝나면 다시 커지는 처리예요. 오리(duck)가 고개를 숙였다 드는 모습에서 왔어요.',tip:'챕터 전환처럼 말이 잠깐 멈출 때 음악이 올라오면 분위기가 살아요. ‘소리 듣기’로 들어 보세요.',p:'내레이션이 나오는 동안 배경음악이 자동으로 작아졌다가 말이 끝나면 다시 올라오게 더킹을 걸어 줘.'},
+ {ko:'리니어',en:'Linear',c:2,t:209,s:['general'],demo:'linear',d:'처음부터 끝까지 똑같은 빠르기로 가는 움직임이에요. 그래프로 그리면 곧은 직선이에요.',tip:'아주 긴 느린 줌인 말고는 거의 안 써요. AI는 실패가 없는 리니어를 좋아하니 “리니어 쓰지 마” 한마디가 효과적이에요.',p:'30초 동안 천천히 줌인하는 장면에만 리니어를 쓰고, 나머지 움직임에는 리니어를 쓰지 마.'},
+ {ko:'이즈 아웃',en:'Ease Out',c:2,t:247,s:['wing'],demo:'eout',d:'빠르게 출발해서 끝으로 갈수록 천천히 멈춰요. 요소가 화면에 등장할 때 가장 잘 어울려요.',tip:'그래프가 처음엔 가파르고 끝에서 눕는 모양이에요.',p:'글자와 이미지가 등장할 때는 이즈 아웃으로 빠르게 들어와 부드럽게 멈추게 해 줘.'},
+ {ko:'이즈 인',en:'Ease In',c:2,t:258,s:['wing'],demo:'ein',d:'천천히 출발해서 끝으로 갈수록 빨라져요. 이즈 아웃의 반대예요.',tip:'요소가 화면 밖으로 퇴장할 때 쓰면 자연스러워요.',p:'요소가 화면 밖으로 나갈 때는 이즈 인으로 천천히 출발해 빠르게 빠지게 해 줘.'},
+ {ko:'이즈 인 아웃',en:'Ease In-Out',c:2,t:268,s:['cam3'],demo:'eio',d:'시작도 느리고 끝도 느린데 가운데만 빠른 S자 곡선이에요. 지루한 중간은 빨리 넘기고 앞뒤는 부드럽게 잡아요.',tip:'A에서 B로 옮기는 움직임의 기본값으로 가장 많이 써요.',p:'A에서 B로 이동하는 모든 움직임은 이즈 인 아웃(S자 곡선)으로 해 줘.'},
+ {ko:'스프링',en:'Spring',c:2,t:296,s:['llama'],demo:'spring',d:'용수철처럼 목표 지점을 살짝 지나쳤다가 되돌아와 자리를 잡아요. 그럴듯하면서도 귀여운 느낌이 나요.',tip:'버튼, 아이콘, 스티커가 ‘뿅’ 나타날 때 잘 어울려요.',p:'아이콘이 나타날 때 스프링 효과로 목표 크기를 살짝 넘었다가 돌아오게 해 줘.'},
+ {ko:'바운스',en:'Bounce',c:2,t:310,s:['cam3'],demo:'bounce',d:'공이 바닥에 떨어져 통통 튈 때처럼, 튀는 높이가 점점 줄어들며 멈춰요. 에너지가 조금씩 빠지는 움직임이에요.',tip:'스프링은 목표를 넘어갔다 오고, 바운스는 바닥에 부딪혀 튀어요.',p:'공이 위에서 떨어져 바닥에 바운스하며 점점 낮게 튀다가 멈추게 해 줘.'},
+ {ko:'스피드 램프',en:'Speed Ramp',c:2,t:319,s:['cam3'],demo:'ramp',d:'빠르게 가다가 확 느려졌다가 다시 빨라지는 속도 조절이에요. 영화 매트릭스의 총알 피하기 장면을 떠올리면 돼요.',tip:'시청자에게 집중을 강하게 요구하는 효과라, 영상 하나에 한 번 정도만 쓰세요.',p:'가장 결정적인 순간 한 번만 스피드 램프로 확 느려졌다가 다시 원래 속도로 돌아오게 해 줘.'},
+ {ko:'애니메이션 12원칙',en:"Disney's 12 Principles",c:3,t:355,s:['willie'],demo:'twelve',chips:['스쿼시 앤 스트레치','예비 동작','연출','스트레이트 어헤드·포즈 투 포즈','팔로스루·오버래핑','슬로 인·슬로 아웃','아크','부수 동작','타이밍','과장','입체적 드로잉','어필'],d:'1981년 디즈니 애니메이터 프랭크 토머스와 올리 존스턴이 책으로 정리한 움직임 원칙 12가지예요. 모션그래픽, 블렌더, Three.js 어디에 붙여도 통해요.',tip:'왼쪽은 그냥 오르내리고, 오른쪽은 예비 동작과 찌그러짐·늘어남을 넣었어요.',p:'디즈니 애니메이션 12원칙(스쿼시 앤 스트레치, 예비 동작, 팔로스루 등)을 적용해서 살아 있는 것처럼 움직여 줘.'},
+ {ko:'스태거 · 캐스케이드',en:'Stagger · Cascade',c:3,t:401,s:['sprite'],demo:'stagger',d:'여러 요소를 한 번에 ‘탁’ 띄우지 않고, 조금씩 시차를 두고 차례로 ‘타다닥’ 등장시켜요.',tip:'블러나 불투명도가 풀리면서 나오게 하면 훨씬 고급스러워요.',p:'목록 항목들이 0.08초 간격으로 스태거되며, 블러가 풀리면서 아래에서 위로 등장하게 해 줘.'},
+ {ko:'켄 번스 효과',en:'Ken Burns Effect',c:3,t:441,s:['kb'],demo:'kb',d:'정지 사진 한 장을 천천히 확대하거나 옮겨서 움직이는 영상처럼 보이게 해요. 미국 다큐멘터리 감독 켄 번스의 이름에서 왔어요.',tip:'사진 한 장으로 5초를 버텨야 할 때 쓰는 기법이에요. 여기에도 이징을 걸 수 있어요.',p:'이 사진 한 장에 켄 번스 효과를 걸어 5초 동안 천천히 확대하면서 오른쪽으로 이동해 줘.'},
+ {ko:'패럴랙스',en:'Parallax',c:3,t:472,s:['coffee'],demo:'par',d:'앞, 중간, 뒤에 있는 요소를 서로 다른 속도로 움직여요. 가까운 건 빠르게, 먼 건 느리게 움직이면 입체감이 생겨요.',tip:'차를 타고 갈 때 길가 나무는 휙휙 지나가도 먼 산과 해는 거의 그대로인 것과 같아요.',p:'배경을 먼 산, 언덕, 가까운 나무 세 레이어로 나누고 패럴랙스로 서로 다른 속도로 움직여 줘.'},
+ {ko:'슬로 드리프트',en:'Slow Drift',c:4,t:503,s:['spring'],demo:'drift',d:'멈춘 화면이 죽어 보이지 않게 5~10% 정도만 아주 천천히 확대하거나 옮기는 거예요.',tip:'카메라 앞에서 말하는 유튜브 영상을 유심히 보면, 화면이 아주 천천히 커지고 있을 거예요.',p:'말하는 장면이 멈춰 보이지 않게 10초 동안 5% 정도 천천히 확대되는 슬로 드리프트를 걸어 줘.'},
+ {ko:'하드 컷',en:'Hard Cut',c:4,t:536,s:['bbb'],demo:'cut',d:'0.1초 만에 화면을 확 바꿔요. 천천히 커지는 슬로 드리프트와 반대로, 한순간에 확대해서 시각적 충격을 줘요.',tip:'“여기 집중하세요!”라고 말하는 순간에 걸면 말보다 화면이 먼저 집중시켜요.',p:'“여기 집중”이라고 말하는 순간 하드 컷으로 얼굴을 확 확대해 줘.'},
+ {ko:'돌리 줌',en:'Dolly Zoom',c:4,t:556,s:['vertigo'],demo:'dolly',d:'카메라는 뒤로 물러나면서 렌즈는 줌인해요. 인물 크기는 그대로인데 뒷배경만 쭉 늘어나서 묘한 긴장감이 생겨요.',tip:'히치콕의 영화 현기증으로 유명해졌어요. AI에게는 인물을 오려 낸 뒤 배경만 확대하라고 하면 쉬워요.',p:'인물을 배경에서 분리하고, 인물 크기는 그대로 둔 채 배경만 점점 확대해서 돌리 줌 효과를 만들어 줘.'},
+ {ko:'매치 컷',en:'Match Cut',c:4,t:599,s:['sherlock','opus'],demo:'match',d:'모양이 비슷한 물체(해, 동전, 달, 접시)를 같은 자리에 두고 빠르게 바꿔 이어 붙여요. 뭔가 등장할 것 같은 몰입감이 생겨요.',tip:'Claude Opus 5.5 출시 영상은 반원 모양 물체들로 이 기법을 썼어요.',p:'동그란 물체(해, 동전, 달, 시계) 이미지를 화면 같은 자리에 맞춰 놓고 1초에 10장씩 바뀌는 매치 컷을 만들어 줘.'},
+ {ko:'타입라이터',en:'Typewriter Effect',c:5,t:635,s:['typing'],demo:'type',d:'타자기로 치듯 글자가 한 글자씩 나타나는 효과예요.',tip:'요즘은 AI 채팅 답장을 보여 줄 때 자주 써요.',p:'채팅 답장 문구가 타자기 효과로 한 글자씩 나타나고 끝에 커서가 깜빡이게 해 줘.'},
+ {ko:'모션 블러',en:'Motion Blur',c:5,t:658,s:['llama'],demo:'blur',d:'빠르게 움직이는 물체에 생기는 자연스러운 잔상이에요. 세게 던진 공이 흐릿하게 보이는 것과 같아요.',tip:'없으면 칼같이 또렷해서 오히려 가짜 같아요. 현실의 물리 법칙을 따를수록 예뻐요.',p:'빠르게 움직이는 요소에 모션 블러를 걸어서 속도에 따라 잔상이 남게 해 줘.'},
+ {ko:'비네팅',en:'Vignetting',c:5,t:704,s:['sherlock'],demo:'vig',d:'화면 가장자리를 그라데이션으로 어둡게 칠해요. 시선이 자연스럽게 가운데로 모여요.',tip:'가장 싸고 확실한 집중 장치예요. 무료 스톡 영상에 켄 번스와 함께 걸면 훨씬 있어 보여요.',p:'이 스톡 영상에 은은한 비네팅을 걸어서 시선이 화면 가운데로 모이게 해 줘.'},
+ {ko:'스톱모션',en:'Stop Motion',c:5,t:742,s:['hotel'],demo:'stop',d:'원래는 물체를 조금씩 옮기며 한 장씩 찍어 이어 붙이는 기법이에요. 1초에 2~4장처럼 뚝뚝 끊기는 손맛으로 응용할 수 있어요.',tip:'종이를 오린 듯한 그림에 걸면 특히 예뻐요.',p:'종이를 오린 느낌의 그림으로 만들고, 스톱모션처럼 1초에 4장씩 뚝뚝 끊기며 움직이게 해 줘.'},
+ {ko:'프레임 드랍',en:'Frame Drop',c:5,t:772,s:['wing'],demo:'fdrop',d:'프레임을 일부러 떨어뜨리는 거예요. 1초에 30장 나오던 영상을 10장 정도로 줄이면 아날로그 느낌이 나요.',tip:'프레임은 1초에 보여 주는 그림 장수예요. 유튜브 영상은 보통 30프레임이에요.',p:'이 모션그래픽에 프레임 드랍을 걸어서 1초에 8프레임 정도로 끊기게 해 줘.'}
+];
+
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const pad=n=>String(n).padStart(2,'0');
+
+/* render */
+const SH=['기초','속도 조절','애니메이션 기법','카메라·컷','질감 효과'];
+document.getElementById('chs').innerHTML=CH.map((c,i)=>`<a href="#ch${c[0]}">${SH[i]} <span>${T.filter(x=>x.c===c[0]).length}</span></a>`).join('');
+let n=0;
+document.getElementById('main').innerHTML=CH.map(c=>`<section class="ch" id="ch${c[0]}"><div class="chh"><h2><span>${pad(c[0])}</span>${c[1]}</h2><p>${c[2]}</p></div><div class="grid">${
+ T.filter(x=>x.c===c[0]).map(x=>{const i=T.indexOf(x)+1;return `<article class="card" data-i="${i-1}">
+  <div class="st" title="눌러서 멈춤 / 재생"></div>
+  <div class="cb">
+   <div class="hd"><div class="ttl"><p class="meta"><span class="no">${pad(i)}</span>${x.en}</p><h3>${x.ko}</h3></div>
+    <div class="btns">${x.snd?'<button class="snd" aria-pressed="false">소리 듣기</button>':''}<button class="rp">다시 재생</button></div></div>
+   <p class="ds">${x.d}</p>
+   ${x.chips?`<div class="chips">${x.chips.map(c=>`<span>${c}</span>`).join('')}</div>`:''}
+   <p class="tip">${x.tip}</p>
+   <div class="pr"><b>AI에게 이렇게 말해 보세요</b><p>${x.p}</p><button class="cp">복사</button></div>
+   <div class="lk">${x.s.map(k=>`<a class="og" href="${S[k][2]}" target="_blank" rel="noopener">원본 장면: ${S[k][0]} ↗</a>`).join('')}</div>
+  </div></article>`}).join('')
+}</div></section>`).join('')+'<p class="none" id="none" hidden>찾는 용어가 없어요. 다른 말로 검색해 보세요.</p>';
+document.getElementById('srcs').innerHTML=Object.values(S).map(s=>`<li><a href="${s[2]}" target="_blank" rel="noopener">${s[0]}</a> · ${s[1]}</li>`).join('');
+
+/* animation helpers */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=[];
+const A=(el,f,dur,o={})=>{const a=el.animate(f,{duration:dur,iterations:Infinity,...o});cur.push(a);return a};
+const q=(st,s)=>st.querySelector(s);
+const qa=(st,s)=>[...st.querySelectorAll(s)];
+const mv=(b,ease,dur=2400,hold=.72)=>A(b,[{left:'0%',easing:ease},{left:'100%',offset:hold},{left:'100%'}],dur);
+const lane=(st,top,label)=>{const l=document.createElement('div');l.className='ln';l.style.top=top;l.innerHTML=`<em>${label}</em><div class="trk"><i class="b"></i></div>`;st.append(l);return l.querySelector('.b')};
+const easeIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+
+const PERSON=`<svg viewBox="0 0 320 184" preserveAspectRatio="xMidYMid slice"><rect width="320" height="184" fill="#1f2229"/><rect x="24" y="34" width="64" height="46" rx="6" fill="#2c3039"/><rect x="32" y="42" width="48" height="30" rx="3" fill="#3d4352"/><rect x="226" y="66" width="70" height="6" rx="3" fill="#9DB1FF"/><rect x="236" y="44" width="10" height="22" fill="#FFB892"/><rect x="250" y="50" width="10" height="16" fill="#9aa6ff"/><circle cx="278" cy="56" r="10" fill="#5ad19a"/><path d="M98 184C98 136 128 122 160 122S222 136 222 184Z" fill="#FFB892"/><circle cx="160" cy="90" r="27" fill="#ffd9c2"/><path d="M133 88C131 58 189 58 187 88C182 72 140 70 133 88Z" fill="#14162b"/><circle cx="150" cy="92" r="2.6" fill="#14162b"/><circle cx="170" cy="92" r="2.6" fill="#14162b"/><path d="M152 103Q160 109 168 103" stroke="#14162b" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
+const PHOTO=`<svg viewBox="0 0 320 184" preserveAspectRatio="xMidYMid slice"><rect width="320" height="184" fill="#7fb3ff"/><rect y="70" width="320" height="40" fill="#a9ccff"/><circle cx="238" cy="54" r="22" fill="#ffd23f"/><path d="M0 130L60 70L100 106L150 52L210 116L250 86L320 130Z" fill="#3c4aa8"/><path d="M150 52L166 70L156 68L146 76L138 66Z" fill="#fff"/><rect y="128" width="320" height="56" fill="#2f8f6a"/><rect y="146" width="320" height="38" fill="#2b5fc4"/><rect x="58" y="108" width="34" height="24" fill="#fff"/><path d="M54 110L75 92L96 110Z" fill="#ff5b3a"/><rect x="70" y="118" width="9" height="14" fill="#14162b"/><circle cx="270" cy="124" r="10" fill="#1f6b4d"/><rect x="268" y="124" width="4" height="12" fill="#5b3b22"/></svg>`;
+const OBJ=[
+ ['해','<circle cx="50" cy="50" r="26" fill="#ffd23f"/>'+[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return `<line x1="${50+34*Math.cos(a)}" y1="${50+34*Math.sin(a)}" x2="${50+44*Math.cos(a)}" y2="${50+44*Math.sin(a)}" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/>`}).join('')],
+ ['동전','<circle cx="50" cy="50" r="40" fill="#e0a526"/><circle cx="50" cy="50" r="31" fill="none" stroke="#b07d10" stroke-width="3"/><text x="50" y="59" text-anchor="middle" font-size="26" font-weight="700" fill="#7a5408">500</text>'],
+ ['달','<circle cx="50" cy="50" r="40" fill="#e9e6d6"/><circle cx="36" cy="40" r="8" fill="#cfcab4"/><circle cx="62" cy="62" r="11" fill="#cfcab4"/><circle cx="64" cy="32" r="5" fill="#cfcab4"/>'],
+ ['시계','<circle cx="50" cy="50" r="40" fill="#fff" stroke="#ff5b3a" stroke-width="6"/><line x1="50" y1="50" x2="50" y2="24" stroke="#14162b" stroke-width="5" stroke-linecap="round"/><line x1="50" y1="50" x2="68" y2="58" stroke="#14162b" stroke-width="4" stroke-linecap="round"/>'],
+ ['접시','<circle cx="50" cy="50" r="42" fill="#f4f4f8"/><circle cx="50" cy="50" r="30" fill="#fff" stroke="#dcdfee" stroke-width="2"/><ellipse cx="50" cy="52" rx="20" ry="16" fill="#fffdf4"/><circle cx="52" cy="50" r="8" fill="#ffb21a"/>'],
+ ['눈동자','<circle cx="50" cy="50" r="40" fill="#fff"/><circle cx="50" cy="50" r="22" fill="#2b9b8f"/><circle cx="50" cy="50" r="10" fill="#14162b"/><circle cx="56" cy="44" r="4" fill="#fff"/>'],
+ ['도넛','<circle cx="50" cy="50" r="40" fill="#d8955b"/><circle cx="50" cy="50" r="34" fill="#ff8fb3"/><circle cx="50" cy="50" r="12" fill="#101216"/><rect x="30" y="30" width="8" height="3" rx="1.5" fill="#fff" transform="rotate(30 34 31)"/><rect x="62" y="64" width="8" height="3" rx="1.5" fill="#ffd23f"/><rect x="64" y="34" width="8" height="3" rx="1.5" fill="#5ad19a"/>'],
+ ['행성','<circle cx="50" cy="50" r="28" fill="#9aa6ff"/><ellipse cx="50" cy="50" rx="46" ry="11" fill="none" stroke="#ffd23f" stroke-width="5" transform="rotate(-18 50 50)"/>']
+];
+
+function curve(st,b,label){
+ st.innerHTML=`<div class="gr"><svg viewBox="0 0 100 100"><path class="ax" d="M0 0V100H100"/><path class="cv" d="M0 100C${b[0]*100} ${100-b[1]*100} ${b[2]*100} ${100-b[3]*100} 100 0"/></svg><div class="gx"><div class="gxm"><div class="gym"><i></i></div></div></div><em class="yl">위치 ↑</em><em>시간 →</em></div><div class="l2"><em style="top:-36px;left:0">${label}</em><div class="trk"><i class="b"></i></div></div>`;
+ const e=`cubic-bezier(${b.join(',')})`;
+ mv(q(st,'.gxm'),'linear');
+ A(q(st,'.gym'),[{bottom:'0%',easing:e},{bottom:'100%',offset:.72},{bottom:'100%'}],2400);
+ mv(q(st,'.b'),e);
+}
+
+const D={
+ key(st){
+  st.innerHTML=`<em style="left:28px;top:16px">위치 키프레임 2개</em><div class="trk" style="top:44%"><i class="b"></i></div><div class="tl"><span class="kf" style="left:25%"></span><span class="kf" style="left:75%"></span><b class="ph"></b><em style="left:25%">1초</em><em style="left:75%">3초</em></div>`;
+  A(q(st,'.b'),[{left:'0%'},{left:'0%',offset:.25},{left:'100%',offset:.75},{left:'100%'}],4000);
+  A(q(st,'.ph'),[{left:'0%'},{left:'100%'}],4000);
+  const R='translate(-50%,-50%) rotate(45deg) ';
+  qa(st,'.kf').forEach((k,i)=>{const o=i?.75:.25;A(k,[{transform:R+'scale(1)'},{transform:R+'scale(1)',offset:o-.01},{transform:R+'scale(1.9)',offset:o+.01},{transform:R+'scale(1)',offset:o+.08},{transform:R+'scale(1)'}],4000)});
+ },
+ ease(st){
+  mv(lane(st,'40%','이징 없음 (리니어)'),'linear');
+  mv(lane(st,'80%','이징 있음 (이즈 아웃)'),'cubic-bezier(.16,1,.3,1)');
+ },
+ mickey(st){
+  const xs=[0,33.33,66.66,100],W=['톡','통','퐁','톡'];
+  st.innerHTML=`<div class="gnd"></div><div class="ar"><i class="chr"></i>${W.map((w,i)=>`<span class="bu" style="left:${xs[i+1]||100}%">${w}</span>`).join('')}</div><em style="left:28px;top:14px">동작마다 효과음</em>`;
+  const f=[];
+  for(let i=0;i<3;i++){const s=i*.25;
+   f.push({left:xs[i]+'%',transform:'translate(-50%,0) scale(1.15,.85)',offset:s,easing:'cubic-bezier(.2,.6,.4,1)'});
+   f.push({left:(xs[i]+xs[i+1])/2+'%',transform:'translate(-50%,-62px) scale(.92,1.1)',offset:s+.125,easing:'cubic-bezier(.6,0,.8,.4)'});}
+  f.push({left:'100%',transform:'translate(-50%,0) scale(1.2,.8)',offset:.75});
+  f.push({left:'100%',transform:'translate(-50%,0) scale(1,1)',offset:.82});
+  f.push({left:'100%',transform:'translate(-50%,0) scale(1,1)'});
+  A(q(st,'.chr'),f,2800);
+  qa(st,'.bu').forEach((b,i)=>{const L=[.25,.5,.75][i];if(L===undefined)return;
+   A(b,[{opacity:0,transform:'translateX(-50%) scale(.6)'},{opacity:0,transform:'translateX(-50%) scale(.6)',offset:L-.005},{opacity:1,transform:'translateX(-50%) scale(1.2)',offset:L},{opacity:0,transform:'translateX(-50%) translateY(-14px) scale(1)',offset:Math.min(L+.12,.99)},{opacity:0,transform:'translateX(-50%) scale(.6)'}],2800)});
+  qa(st,'.bu')[3].remove();
+  return {land:[.25,.5,.75],freq:[560,660,600]};
+ },
+ duck(st){
+  const W=[[.15,.45],[.6,.85]],inW=p=>W.some(w=>p>=w[0]&&p<=w[1]);
+  st.innerHTML=`<em style="left:28px;top:20px">목소리</em><div class="wv">${'<i></i>'.repeat(16)}</div><em style="left:28px;top:102px">배경음악 볼륨</em><div class="mt"><i></i></div>`;
+  qa(st,'.wv i').forEach(b=>{const f=[];for(let p=0;p<=1.0001;p+=.025){f.push({transform:`scaleY(${inW(p)?(.25+Math.random()*.75).toFixed(2):.08})`,offset:Math.min(p,1)})}A(b,f,6000)});
+  const env=[[0,.9],[.15,.9],[.18,.3],[.45,.3],[.5,.9],[.6,.9],[.63,.3],[.85,.3],[.9,.9],[1,.9]];
+  A(q(st,'.mt i'),env.map(e=>({transform:`scaleX(${e[1]})`,offset:e[0]})),6000);
+  return {inW};
+ },
+ linear(st){curve(st,[0,0,1,1],'리니어')},
+ eout(st){curve(st,[.16,1,.3,1],'이즈 아웃')},
+ ein(st){curve(st,[.7,0,.84,0],'이즈 인')},
+ eio(st){curve(st,[.65,0,.35,1],'이즈 인 아웃')},
+ spring(st){
+  st.innerHTML=`<em style="left:28px;top:16px">크기 스프링</em><i class="cd"></i><div class="l2" style="left:44%;right:40px"><em style="top:-46px;left:0">위치 스프링</em><div class="trk"><span class="tgt"></span><i class="b"></i></div></div>`;
+  const T0='translate(-50%,-50%) ',ei='ease-in-out';
+  A(q(st,'.cd'),[{transform:T0+'scale(0)',easing:'cubic-bezier(.3,0,.3,1)'},{transform:T0+'scale(1.22)',offset:.22,easing:ei},{transform:T0+'scale(.9)',offset:.32,easing:ei},{transform:T0+'scale(1.06)',offset:.42,easing:ei},{transform:T0+'scale(.98)',offset:.52,easing:ei},{transform:T0+'scale(1)',offset:.6},{transform:T0+'scale(1)',offset:.9},{transform:T0+'scale(0)'}],2800);
+  A(q(st,'.b'),[{left:'0%',easing:'cubic-bezier(.3,0,.3,1)'},{left:'118%',offset:.24,easing:ei},{left:'92%',offset:.36,easing:ei},{left:'105%',offset:.47,easing:ei},{left:'98%',offset:.56,easing:ei},{left:'100%',offset:.64},{left:'100%'}],2800);
+ },
+ bounce(st){
+  st.innerHTML=`<div class="gnd"></div><span class="sh"></span><div class="bw"><i class="b"></i></div><em style="left:28px;top:14px">튈 때마다 높이가 줄어요</em>`;
+  const I='cubic-bezier(.55,0,1,.45)',O='cubic-bezier(0,.55,.45,1)',Y=[[0,-120,I],[.26,0,O],[.42,-62,I],[.56,0,O],[.66,-28,I],[.75,0,O],[.81,-10,I],[.86,0,null],[1,0,null]];
+  A(q(st,'.bw .b'),Y.map(y=>{const o={transform:`translate(-50%,${y[1]}px)`,offset:y[0]};if(y[2])o.easing=y[2];return o}),2800);
+  A(q(st,'.sh'),Y.map(y=>{const s=1+y[1]/200;const o={transform:`translateX(-50%) scale(${s.toFixed(2)})`,opacity:s,offset:y[0]};if(y[2])o.easing=y[2];return o}),2800);
+  const xf=[{left:'15%',easing:'cubic-bezier(.2,.6,.4,1)'},{left:'78%',offset:.86},{left:'78%'}];
+  A(q(st,'.bw'),xf,2800);A(q(st,'.sh'),xf,2800);
+ },
+ ramp(st){
+  st.innerHTML=`<div class="trk" style="top:38%"><i class="bl"></i></div><em class="chip" id="r1" style="left:28px;top:14px">보통 속도</em><em class="chip" style="left:28px;top:14px;background:var(--acc2);color:#1a120d">슬로모션 0.2배</em><div class="spd"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 6H14C16 6 16 30 18 30H68C70 30 70 6 72 6H81C82 6 82 38 83 38H100"/></svg><b></b></div><em style="left:28px;bottom:62px">속도 그래프</em>`;
+  const D0=4000;
+  A(q(st,'.bl'),[{left:'0%'},{left:'35%',offset:.15},{left:'60%',offset:.7},{left:'100%',offset:.82},{left:'100%'}],D0);
+  A(q(st,'.spd b'),[{left:'0%'},{left:'100%'}],D0);
+  const [a,b]=qa(st,'em.chip');
+  A(a,[{opacity:1},{opacity:1,offset:.14},{opacity:0,offset:.16},{opacity:0,offset:.69},{opacity:1,offset:.71},{opacity:1}],D0);
+  A(b,[{opacity:0},{opacity:0,offset:.14},{opacity:1,offset:.16},{opacity:1,offset:.69},{opacity:0,offset:.71},{opacity:0}],D0);
+ },
+ twelve(st){
+  st.innerHTML=`<div class="gnd"></div><i class="tw" style="left:24%"></i><i class="tw" style="left:68%"></i><em style="left:28px;top:14px">원칙 없음</em><em style="right:28px;top:14px">12원칙 적용</em>`;
+  const [l,r]=qa(st,'.tw'),t=(y,sx=1,sy=1)=>`translateX(-50%) translateY(${y}px) scale(${sx},${sy})`;
+  A(l,[{transform:t(0)},{transform:t(0),offset:.18},{transform:t(-100),offset:.45},{transform:t(0),offset:.72},{transform:t(0)}],2600);
+  A(r,[{transform:t(0),easing:'ease-out'},{transform:t(0,1.3,.7),offset:.13,easing:'ease-out'},{transform:t(-14,.8,1.25),offset:.19,easing:'cubic-bezier(0,.5,.5,1)'},{transform:t(-108,1,1),offset:.45,easing:'cubic-bezier(.5,0,1,.5)'},{transform:t(-8,.82,1.22),offset:.68},{transform:t(0,1.35,.68),offset:.72,easing:'ease-out'},{transform:t(0,.94,1.06),offset:.8,easing:'ease-out'},{transform:t(0),offset:.88},{transform:t(0)}],2600);
+ },
+ stagger(st){
+  st.innerHTML=`<em style="left:28px;top:14px">한 번에</em><div class="row" style="top:38px">${'<i></i>'.repeat(5)}</div><em style="left:28px;top:94px">스태거 + 블러</em><div class="row r2" style="top:118px">${'<i></i>'.repeat(5)}</div>`;
+  const K=(o,y,bl,off,e)=>{const k={opacity:o,transform:`translateY(${y}px)`,filter:`blur(${bl}px)`,offset:off};if(e)k.easing=e;return k};
+  qa(st,'.row:not(.r2) i').forEach(b=>A(b,[K(0,0,0,0),K(0,0,0,.1),K(1,0,0,.11),K(1,0,0,.85),K(0,0,0,.92),K(0,0,0,1)],3200));
+  qa(st,'.r2 i').forEach((b,i)=>{const s=.1+i*.08;A(b,[K(0,16,6,0),K(0,16,6,s,'cubic-bezier(.16,1,.3,1)'),K(1,0,0,s+.14),K(1,0,0,.85),K(0,0,0,.92),K(0,16,6,1)],3200)});
+ },
+ kb(st){
+  st.innerHTML=`<div class="full">${PHOTO}</div><em class="chip" style="left:12px;top:12px">사진 1장</em>`;
+  A(q(st,'.full'),[{transform:'scale(1) translate(0,0)'},{transform:'scale(1.45) translate(-9%,3%)'}],6000,{direction:'alternate',easing:'ease-in-out'});
+ },
+ par(st){
+  const L=(h,c,fn)=>`<div class="lyr"><svg viewBox="0 0 1280 184">${[0,640].map(o=>`<g transform="translate(${o} 0)">${fn(c)}</g>`).join('')}</svg></div>`;
+  st.innerHTML=`<div class="full"><svg viewBox="0 0 320 184" preserveAspectRatio="none"><rect width="320" height="184" fill="#15171c"/><rect y="90" width="320" height="94" fill="#1d2026"/></svg></div><svg style="position:absolute;right:40px;top:22px" width="40" height="40"><circle cx="20" cy="20" r="18" fill="#9DB1FF"/></svg>`+
+   L(0,'#3a4598',()=>'<path d="M0 140L80 70L150 120L240 50L330 130L420 80L520 135L600 60L640 100V184H0Z" fill="#2c3140"/>')+
+   L(0,'#4a58c0',()=>'<ellipse cx="80" cy="170" rx="140" ry="50" fill="#3b4256"/><ellipse cx="330" cy="176" rx="170" ry="50" fill="#3b4256"/><ellipse cx="560" cy="172" rx="130" ry="46" fill="#3b4256"/>')+
+   L(0,'',()=>[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i*80+36}" y="96" width="8" height="88" fill="#0E0F12"/><circle cx="${i*80+40}" cy="100" r="${i%2?20:26}" fill="${i%2?'#FFB892':'#f6a37a'}"/>`).join(''))+
+   `<em class="chip" style="left:12px;top:12px">먼 산은 느리게, 가까운 나무는 빠르게</em>`;
+  const ls=qa(st,'.lyr');[24000,9000,2600].forEach((d,i)=>A(ls[i],[{transform:'translateX(0)'},{transform:'translateX(-640px)'}],d));
+ },
+ drift(st){
+  st.innerHTML=`<div class="full">${PERSON}</div><em class="chip" style="left:12px;top:12px">7초 동안 10% 천천히 확대</em>`;
+  A(q(st,'.full'),[{transform:'scale(1)'},{transform:'scale(1.1)'}],7000,{direction:'alternate',easing:'ease-in-out'});
+ },
+ cut(st){
+  st.innerHTML=`<div class="full" style="transform-origin:50% 45%">${PERSON}</div><div class="fl"></div><span class="cap">여기 집중!</span>`;
+  A(q(st,'.full'),[{transform:'scale(1)'},{transform:'scale(1)',offset:.5},{transform:'scale(1.9)',offset:.5},{transform:'scale(1.9)'}],3200);
+  A(q(st,'.fl'),[{opacity:0},{opacity:0,offset:.5},{opacity:.5,offset:.5},{opacity:0,offset:.56},{opacity:0}],3200);
+  A(q(st,'.cap'),[{opacity:0},{opacity:0,offset:.5},{opacity:1,offset:.5},{opacity:1}],3200);
+ },
+ dolly(st){
+  let r='';for(let k=0;k<8;k++){const s=1-k*.12,w=320*s,h=184*s;r+=`<rect x="${(320-w)/2}" y="${(184-h)/2}" width="${w}" height="${h}" fill="${k%2?'#17191e':'#23262e'}"/>`}
+  r+='<rect x="146" y="80" width="28" height="30" fill="#9DB1FF"/><path d="M0 0L146 80M320 0L174 80M0 184L146 110M320 184L174 110" stroke="#3d4352" stroke-width="1.5"/>';
+  st.innerHTML=`<div class="full"><svg viewBox="0 0 320 184" preserveAspectRatio="xMidYMid slice">${r}</svg></div><svg style="position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:2" width="150" height="120" viewBox="90 64 140 120"><path d="M98 184C98 136 128 122 160 122S222 136 222 184Z" fill="#FFB892"/><circle cx="160" cy="90" r="27" fill="#ffd9c2"/><path d="M133 88C131 58 189 58 187 88C182 72 140 70 133 88Z" fill="#14162b"/><circle cx="150" cy="92" r="2.6" fill="#14162b"/><circle cx="170" cy="92" r="2.6" fill="#14162b"/><path d="M152 104H168" stroke="#14162b" stroke-width="2.4" stroke-linecap="round"/></svg><em class="chip" style="left:12px;top:12px">인물은 그대로, 배경만 늘어남</em>`;
+  A(q(st,'.full'),[{transform:'scale(1)'},{transform:'scale(1.9)'}],3000,{direction:'alternate',easing:'ease-in-out'});
+ },
+ match(st){
+  st.innerHTML=`<div class="mo"></div><div class="mol"></div><em style="left:28px;top:14px">같은 자리, 비슷한 모양</em>`;
+  const mo=q(st,'.mo'),ml=q(st,'.mol');let last=-1;
+  return {tick:t=>{const i=Math.floor(t/160)%OBJ.length;if(i!==last){last=i;mo.innerHTML=`<svg viewBox="0 0 100 100">${OBJ[i][1]}</svg>`;ml.textContent=OBJ[i][0]}}};
+ },
+ type(st){
+  const s='네! 모든 움직임에 이즈 인 아웃을 걸어 둘게요.';
+  st.innerHTML=`<div class="bub"><span class="ai">AI</span><span class="tx"></span><i class="car"></i></div>`;
+  const tx=q(st,'.tx'),cyc=s.length*95+1800;let last=-1;
+  return {tick:t=>{const k=Math.min(s.length,Math.floor((t%cyc)/95));if(k!==last){last=k;tx.textContent=s.slice(0,k)}}};
+ },
+ blur(st){
+  const b1=lane(st,'40%','모션 블러 없음'),b2=lane(st,'80%','모션 블러 있음');
+  const P='translate(-50%,-50%) ';
+  A(b1,[{left:'0%',easing:'ease-in'},{left:'50%',easing:'ease-out'},{left:'100%'}],1100,{direction:'alternate'});
+  A(b2,[{left:'0%',filter:'blur(0px)',transform:P+'scaleX(1)',easing:'ease-in'},{left:'50%',filter:'blur(3px)',transform:P+'scaleX(2.6)',easing:'ease-out'},{left:'100%',filter:'blur(0px)',transform:P+'scaleX(1)'}],1100,{direction:'alternate'});
+ },
+ vig(st){
+  st.innerHTML=`<div class="full">${PHOTO}</div><div class="vg"></div><em class="chip" style="left:12px;top:12px">비네팅 끔</em><em class="chip" style="left:12px;top:12px;background:var(--acc2);color:#1a120d">비네팅 켬</em>`;
+  const f=[{opacity:0},{opacity:0,offset:.1},{opacity:1,offset:.25},{opacity:1,offset:.6},{opacity:0,offset:.75},{opacity:0}];
+  A(q(st,'.vg'),f,4400);
+  const [a,b]=qa(st,'em');
+  A(b,[{opacity:0},{opacity:0,offset:.17},{opacity:1,offset:.18},{opacity:1,offset:.67},{opacity:0,offset:.68},{opacity:0}],4400);
+  A(a,[{opacity:1},{opacity:1,offset:.17},{opacity:0,offset:.18},{opacity:0,offset:.67},{opacity:1,offset:.68},{opacity:1}],4400);
+ },
+ stop(st){
+  st.classList.add('paper');
+  st.innerHTML=`<div class="fish"><svg viewBox="0 0 84 52"><path d="M4 26L20 10L20 42Z" fill="#5a6fd8"/><ellipse cx="48" cy="26" rx="32" ry="20" fill="#f08a5d"/><circle cx="64" cy="20" r="5" fill="#fff"/><circle cx="65" cy="20" r="2.4" fill="#14162b"/><path d="M40 12L48 4L54 12Z" fill="#ffd23f"/></svg></div><em class="chip" style="left:12px;top:12px">1초에 4장</em>`;
+  A(q(st,'.fish'),[{left:'10%',easing:'steps(10,end)'},{left:'86%',offset:.9},{left:'86%'}],2500);
+  const f=[];for(let k=0;k<=10;k++)f.push({transform:`rotate(${((k*37)%9)-4}deg) translateY(${k%2?-6:0}px)`,offset:k/10,easing:'steps(1,end)'});
+  A(q(st,'.fish svg'),f,2500);
+ },
+ fdrop(st){
+  const b1=lane(st,'40%','30프레임 (보통 영상)'),b2=lane(st,'80%','8프레임 (프레임 드랍)');
+  const DU=2600,MV=1.8;
+  A(b1,[{left:'0%',easing:'cubic-bezier(.65,0,.35,1)'},{left:'100%',offset:MV*1000/DU},{left:'100%'}],DU);
+  const f=[];for(let k=0;k/8<MV;k++){const t=k/8;f.push({left:(easeIO(t/MV)*100).toFixed(2)+'%',offset:t*1000/DU,easing:'steps(1,end)'})}
+  f.push({left:'100%',offset:MV*1000/DU});f.push({left:'100%'});
+  A(b2,f,DU);
+ }
+};
+
+/* cards */
+const cards=[];
+document.querySelectorAll('.card').forEach(el=>{
+ const x=T[+el.dataset.i],st=q(el,'.st');cur=[];
+ const r=D[x.demo](st)||{};
+ const c={el,anims:cur,tick:r.tick,r,t0:performance.now(),vis:false,on:!RM,sOn:false,lp:0};
+ cards.push(c);el._c=c;
+ el.dataset.k=(x.ko+' '+x.en+' '+x.d+' '+(x.chips||[]).join(' ')).toLowerCase();
+ const restart=()=>{c.anims.forEach(a=>{a.currentTime=0});c.t0=performance.now();c.on=true;c.lp=0;set(c)};
+ q(el,'.rp').onclick=restart;
+ st.onclick=()=>{if(c.on){c.on=false;c.pt=performance.now()}else{c.on=true;if(c.pt)c.t0+=performance.now()-c.pt}set(c)};
+ const cp=q(el,'.cp');cp.onclick=async()=>{try{await navigator.clipboard.writeText(x.p);cp.textContent='복사됨'}catch(e){cp.textContent='길게 눌러 복사'}setTimeout(()=>cp.textContent='복사',1600)};
+ const sb=q(el,'.snd');if(sb)sb.onclick=()=>{c.sOn?sndOff(c):sndOn(c)};
+});
+function set(c){const run=c.vis&&c.on;c.anims.forEach(a=>run?a.play():a.pause());if(!run&&c.sOn)sndOff(c)}
+if(RM)cards.forEach(c=>c.anims.forEach(a=>{a.pause();a.currentTime=(a.effect.getTiming().duration||0)*.5}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{const c=e.target._c;c.vis=e.isIntersecting;set(c)}),{rootMargin:'80px'});
+cards.forEach(c=>io.observe(c.el));
+
+/* sound */
+let ac;
+const actx=()=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac};
+function pop(f){const a=actx(),t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(f*1.7,t);o.frequency.exponentialRampToValueAtTime(f,t+.07);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.22)}
+function sndOn(c){
+ try{const a=actx();c.sOn=true;q(c.el,'.snd').setAttribute('aria-pressed','true');q(c.el,'.snd').textContent='소리 끄기';
+  if(!c.on){c.on=true;set(c)}
+  if(c.r.inW){const out=a.createGain();out.gain.value=1;out.connect(a.destination);
+   const mg=a.createGain();mg.gain.value=.1;mg.connect(out);
+   const os=[220,277.18,329.63].map(f=>{const o=a.createOscillator();o.type='sine';o.frequency.value=f;o.connect(mg);o.start();return o});
+   const vo=a.createOscillator();vo.type='triangle';vo.frequency.value=190;
+   const sy=a.createGain();sy.gain.value=.5;const lfo=a.createOscillator();lfo.frequency.value=6.5;const la=a.createGain();la.gain.value=.5;lfo.connect(la).connect(sy.gain);
+   const vg=a.createGain();vg.gain.value=0;vo.connect(sy).connect(vg).connect(out);vo.start();lfo.start();
+   c.nodes={out,mg,vg,os:[...os,vo,lfo]};}
+ }catch(e){c.sOn=false}
+}
+function sndOff(c){c.sOn=false;const b=q(c.el,'.snd');if(b){b.setAttribute('aria-pressed','false');b.textContent='소리 듣기'}
+ if(c.nodes){try{c.nodes.os.forEach(o=>o.stop());c.nodes.out.disconnect()}catch(e){}c.nodes=null}}
+function sndTick(c){
+ const a0=c.anims[0];if(!a0||a0.currentTime==null)return;
+ const d=a0.effect.getTiming().duration,p=(a0.currentTime%d)/d;
+ if(c.r.land){if(p<c.lp)c.lp=-1;c.r.land.forEach((L,i)=>{if(c.lp<L&&p>=L)pop(c.r.freq[i])});c.lp=p}
+ if(c.r.inW&&c.nodes){const t=ac.currentTime;
+  const d2=c.anims[c.anims.length-1].effect.getTiming().duration,p2=(c.anims[c.anims.length-1].currentTime%d2)/d2,v=c.r.inW(p2);
+  c.nodes.mg.gain.setTargetAtTime(v?.02:.1,t,.06);c.nodes.vg.gain.setTargetAtTime(v?.16:0,t,.03)}
+}
+function loop(now){for(const c of cards){if(c.vis&&c.on){if(c.tick)c.tick(now-c.t0);if(c.sOn)sndTick(c)}}requestAnimationFrame(loop)}
+if(RM){cards.forEach(c=>{if(c.tick)c.tick(1200)})}
+requestAnimationFrame(loop);
+
+/* hero */
+{const h1=document.getElementById('hb'),h2=document.getElementById('hph');
+ const a1=h1.animate([{left:'0%'},{left:'0%',offset:.2,easing:'cubic-bezier(.65,0,.35,1)'},{left:'100%',offset:.8},{left:'100%'}],{duration:4000,iterations:Infinity});
+ const a2=h2.animate([{left:'0%'},{left:'100%'}],{duration:4000,iterations:Infinity});
+ if(RM){[a1,a2].forEach(a=>{a.pause();a.currentTime=2000})}}
+
+/* active chapter chip */
+{const ls=[...document.querySelectorAll('#chs a')];
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)ls.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-35% 0px -60% 0px'});
+ document.querySelectorAll('.ch').forEach(c=>so.observe(c));}
+
+/* search */
+const qi=document.getElementById('q');
+qi.addEventListener('input',()=>{const v=qi.value.trim().toLowerCase();let any=false;
+ document.querySelectorAll('.ch').forEach(s=>{let k=0;s.querySelectorAll('.card').forEach(c=>{const m=!v||c.dataset.k.includes(v);c.hidden=!m;if(m)k++});s.hidden=!k;if(k)any=true});
+ document.getElementById('none').hidden=any;});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
