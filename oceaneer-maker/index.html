@@ -6,8 +6,8 @@
 <style>html{color-scheme:dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-<title>오셔니어 메이커 시안</title>
-<meta name="claude:search" content="오셔니어 메이커의 플레이 가능한 시안입니다. 바다 옆 마을의 아이가 되어 10턴 동안 활동과 미니게임으로 능력치를 키우고 해양 직업 엔딩 19가지 중 하나를 만납니다. 선생님은 학급 방을 만들고 학생의 플레이 시간과 결과 코드를 확인하며, 학생은 방 코드와 별명으로 입장하거나 게스트로 시작합니다. 남색 바다 바탕에 황동 테두리 창, 대화창과 능력치 패널이 있는 고전 육성 시뮬레이션 화면이고, 캐릭터와 배경은 코드로 그린 그림입니다.">
+<title>오셔니어 메이커</title>
+<meta name="claude:search" content="오셔니어 메이커는 브라우저에서 바로 하는 해양 직업 육성 시뮬레이션입니다. 바다 옆 마을의 아이가 되어 10턴 동안 활동과 미니게임으로 능력치를 키우고 해양 직업 엔딩 19가지 중 하나를 만납니다. 선생님은 학급 방을 만들고 학생의 플레이 시간과 결과 코드를 확인하며, 학생은 방 코드와 별명으로 입장하거나 게스트로 시작합니다. 남색 바다 바탕에 황동 테두리 창, 대화창과 능력치 패널이 있는 고전 육성 시뮬레이션 화면이고, 캐릭터와 배경은 코드로 그린 그림입니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -149,7 +149,7 @@ h1{font-size:28px;line-height:1.2}
 
 <main>
   <header class="top">
-    <div class="brand"><span class="logo-s">오셔니어 메이커</span><span class="ver">시안</span></div>
+    <div class="brand"><span class="logo-s">오셔니어 메이커</span></div>
     <nav class="tabs" id="nav" aria-label="내 정보" style="flex-wrap:wrap;align-items:center"></nav>
   </header>
   <section id="view" aria-live="polite"></section>
@@ -204,7 +204,7 @@ function play(g,t,opts){
   stopCur();
   const view=$("#view");view.innerHTML="";
   const box=E("div","frame");
-  box.innerHTML=`<div class="gh"><button class="btn ghost" id="back" type="button">← 목록</button><div class="gt"><span class="gi">${g.icon}</span><b>${g.name}</b><span class="chip">${TIERS[t]}</span></div><div class="hud" id="hud"></div></div><div class="stage" id="stage"></div>`;
+  box.innerHTML=`<div class="gh"><button class="btn ghost" id="back" type="button">← 목록</button><div class="gt"><span class="gi">${g.icon}</span><b>${g.name}</b>${WV(t,"chip")}</div><div class="hud" id="hud"></div></div><div class="stage" id="stage"></div>`;
   if(opts.main){if(typeof mood==="function")mood("mini");box.classList.add("mg-main");if(opts.label)box.insertAdjacentHTML("afterbegin",`<div class="mg-rib">📅 이번 학기 활동 · ${opts.label} · ${"🌊".repeat(t+1)} ${TIERS[t]}</div>`)}
   view.appendChild(box);
   const stage=$("#stage",box);
@@ -262,7 +262,7 @@ function showMenu(back){
     const grid=E("div","grid");
     GAMES.filter(g=>g.dom===d.k).forEach(g=>{
       const c=E("div","card");
-      const tb=[0,1,2].map(t=>{const p=SAVE.best[slot(g,t)];const s=p?"●".repeat(stampsOf(p))+"○".repeat(3-stampsOf(p)):"　";return `<button class="tb" type="button" data-g="${g.id}" data-t="${t}" aria-label="${g.name} ${TIERS[t]}">${"🌊".repeat(t+1)}<br>${TIERS[t]}<small>${s}</small></button>`}).join("");
+      const tb=[0,1,2].map(t=>{const p=SAVE.best[slot(g,t)];const s=p?"●".repeat(stampsOf(p))+"○".repeat(3-stampsOf(p)):"　";return `<button class="tb" type="button" data-g="${g.id}" data-t="${t}" aria-label="${g.name} ${TIERS[t]}"><span class="tbw tw${t+1}" aria-hidden="true"></span><small>${s}</small></button>`}).join("");
       c.innerHTML=`<h3><span>${g.icon}</span>${g.name}</h3><p>${g.rule}</p><div class="tierrow">${tb}</div>`;
       grid.appendChild(c)});
     sec.appendChild(grid);wrap.appendChild(sec)});
@@ -275,7 +275,7 @@ function showRec(back){
   const bars=DOM.map(d=>{const gs=GAMES.filter(g=>g.dom===d.k);let sum=0,n=0;gs.forEach(g=>[0,1,2].forEach(t=>{sum+=SAVE.best[slot(g,t)]||0;n++}));const v=n?Math.round(sum/n):0;
     return `<div class="bar" style="--c:${d.c};--w:${v}%"><span>${d.i} ${d.n}</span><span class="tr"><i></i></span><b>${v}</b></div>`}).join("");
   const total=Object.keys(SAVE.cards).filter(k=>GAMES.some(g=>k.startsWith(g.id+"-"))).length,jobN=JOBS.filter(jobHave).length;
-  const cds=GAMES.map(g=>[0,1,2].map(t=>{const has=SAVE.cards[slot(g,t)];return has?`<div class="cd"><b>${g.icon} ${g.name} · ${TIERS[t]}</b>${g.facts[t]}</div>`:`<div class="cd lock"><b>${g.icon} ${g.name} · ${TIERS[t]}</b>성공 이상으로 얻어요</div>`}).join("")).join("");
+  const cds=GAMES.map(g=>[0,1,2].map(t=>{const has=SAVE.cards[slot(g,t)];return has?`<div class="cd"><b>${g.icon} ${g.name} ${WV(t,"inl")}</b>${g.facts[t]}</div>`:`<div class="cd lock"><b>${g.icon} ${g.name} ${WV(t,"inl")}</b>성공 이상으로 얻어요</div>`}).join("")).join("");
   const jcs=JOBS.map(j=>jobHave(j)?`<div class="cd"><b>${j[1]} ${j[0]}</b>${j[2]}</div>`:`<div class="cd lock"><b>${j[1]} ${j[0]}</b>성공 이상 ${Math.min(3,jobCount(j))} / 3칸 (${j[3].map(id=>GAMES.find(g=>g.id===id).name).join(", ")})</div>`).join("");
   view.innerHTML=`<div class="frame"><h2>해양 영역 점수</h2><p class="sub" style="color:var(--muted);font-size:13px;margin:4px 0 12px">각 영역 12칸(게임 4개 × 3단계)의 최고 성적 평균이에요. 참고용 점수예요.</p><div class="bars">${bars}</div></div>
   <div class="frame" style="margin-top:16px"><h2>직군 카드 ${jobN} / ${JOBS.length}</h2><p class="sub" style="color:var(--muted);font-size:13px;margin:4px 0 12px">관련 게임에서 성공 이상을 3칸 모으면 얻어요.</p><div class="cards">${jcs}</div></div>
@@ -382,7 +382,7 @@ function play(g,t,opts){
   stopCur();
   const view=$("#view");view.innerHTML="";view.onclick=null;
   const box=E("div","frame mgf");box.dataset.g=g.id;
-  box.innerHTML=`<div class="gh"><button class="btn ghost" id="back" type="button">← 목록</button><div class="gt"><span class="gi">${g.icon}</span><b>${g.name}</b><span class="chip">${TIERS[t]}</span></div><div class="hud" id="hud"></div></div><div class="stage" id="stage"></div>`;
+  box.innerHTML=`<div class="gh"><button class="btn ghost" id="back" type="button">← 목록</button><div class="gt"><span class="gi">${g.icon}</span><b>${g.name}</b>${WV(t,"chip")}</div><div class="hud" id="hud"></div></div><div class="stage" id="stage"></div>`;
   if(opts.main){if(typeof mood==="function")mood("mini");box.classList.add("mg-main");if(opts.label)box.insertAdjacentHTML("afterbegin",`<div class="mg-rib">📅 이번 학기 활동 · ${opts.label} · ${"🌊".repeat(t+1)} ${TIERS[t]}</div>`)}
   view.appendChild(box);
   const stage=$("#stage",box);
@@ -416,12 +416,14 @@ function play(g,t,opts){
     requestAnimationFrame(()=>swapIcons(stage))});
   mo.observe(stage,{subtree:true,childList:true,attributes:true,attributeFilter:["class"],attributeOldValue:true});cl.push(()=>mo.disconnect());
   const cov=MG_ART.on&&MG_ART.cover["mg-"+g.id];
-  stage.innerHTML=`<div class="mg-cover" style="${cov?`background-image:url('${cov}')`:""}"><div class="ct"><span class="pill">${"🌊".repeat(t+1)} ${TIERS[t]} · ${DOM.find(d=>d.k===g.dom).n}</span><h2>${g.icon} ${g.name}</h2><p class="rl">${g.rule}</p></div></div>
+  stage.innerHTML=`<div class="mg-cover" style="${cov?`background-image:url('${cov}')`:""}"><div class="ct"><span class="pill">${WV(t,"inl")} ${DOM.find(d=>d.k===g.dom).n}</span><h2>${g.icon} ${g.name}</h2><p class="rl">${g.rule}</p></div></div>
    <div class="mg-start"><img class="pal-face" src="art/kmf/haru3.webp" alt=""><p class="how"><b class="pal-n">해루</b>이번 단계: ${g.tn[t]}</p><button class="btn big" id="go" type="button">시작!</button></div>`;
   $("#go",stage).onclick=()=>{const b=$("#go",stage);if(b.disabled)return;b.disabled=true;countdown(stage,()=>{if(ended)return;stage.innerHTML="";hg={};hb={};ctx.hud("");g.start(ctx);swapIcons(stage)},ctx)};
   if(opts.main)CUR.opts=opts;
 }
 /* 한국해양재단 캐릭터 해루(호기심 많은 탐험가)·마루(바다를 지키는 수호자) 도우미 말 */
+/* 난이도: 글자 대신 파도 높이 그림(잔잔한 파도 → 높은 파도). 글자는 화면 읽기용 */
+function WV(t,c){return `<span class="wv ${c||""} w${t+1}" role="img" aria-label="${TIERS[t]}" title="${TIERS[t]}"></span>`}
 function PAL_MARU(gr){const L=[["괜찮아, 바다도 늘 잔잔하진 않아. 천천히 한 번 더 해 보자!","조심조심 다시 보면 길이 보일 거야. 내가 옆에 있을게."],["좋아, 조금만 더! 다음엔 더 높은 파도도 넘을 수 있어.","방금 실수한 곳을 기억해 두자. 다음엔 꼭 잡을 수 있어."],["멋져! 바다를 지키는 솜씨가 늘고 있어.","잘했어! 작은 변화도 놓치지 않았구나."],["최고야! 꼬리가 멈추질 않아!","대성공! 바다가 기뻐하는 소리가 들려."]][gr]||[""];return L[Math.floor(Math.random()*L.length)]}
 function countdown(stage,go,ctx){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){go();return}
@@ -1408,7 +1410,7 @@ function stepIntro(){
 function stepAct(){
   const G=SAVE.game;if(!G.opts)G.opts=sh(ACTS.map((_,i)=>i)).slice(0,5);persist();
   const t=tierOf(G.turn);
-  const v=setView(`<div class="frame">${head()}<p class="big-q" style="margin-top:14px">이번 학기에는 무엇을 할까?</p><div class="acts" id="ac">${G.opts.map(i=>{const a=ACTS[i],g=GAMES.find(x=>x.id===a[0]);return `<button class="act" data-i="${i}" type="button"><span class="i">${g.icon}</span><b>${a[1]}</b><span class="hint">${a[2].map(k=>STATN[k]).join(" · ")} 성장</span><span class="hint">🌊 ${TIERS[t]} · ${DOM.find(d=>d.k===g.dom).n}</span></button>`}).join("")}
+  const v=setView(`<div class="frame">${head()}<p class="big-q" style="margin-top:14px">이번 학기에는 무엇을 할까?</p><div class="acts" id="ac">${G.opts.map(i=>{const a=ACTS[i],g=GAMES.find(x=>x.id===a[0]);return `<button class="act" data-i="${i}" type="button"><span class="i">${g.icon}</span><b>${a[1]}</b><span class="hint">${a[2].map(k=>STATN[k]).join(" · ")} 성장</span><span class="hint">${WV(t,"inl")} ${DOM.find(d=>d.k===g.dom).n}</span></button>`}).join("")}
    <button class="act" data-i="rest" type="button"><span class="i">🛌</span><b>푹 쉬기</b><span class="hint">체력, 사회성이 조금 자라요</span><span class="hint">미니게임 없음</span></button></div></div>`);
   $("#ac").onclick=e=>{const b=e.target.closest(".act");if(!b)return;
     if(b.dataset.i==="rest"){G.stats.P=Math.min(100,G.stats.P+4);G.stats.S=Math.min(100,G.stats.S+3);G.last={name:"푹 쉬기",grade:2,gains:{P:4,S:3},rest:true};G.step=2;persist();renderTurn();return}
@@ -1454,11 +1456,25 @@ function makeCode(){
   const st=STATK.map(k=>Math.round(G.stats[k])),ds=domScores(),cards=cardCount();
   const nums=[Math.min(9999,Math.floor(SAVE.sec/60)),Math.min(10,G.turn),G.ending||0,...st,...ds,cards];
   const cs=nums.reduce((a,v,i)=>a+(i+1)*v,0)%97;
-  return `OM3-${SESS.room}-${p4(nums[0])}-${p2(nums[1])}-${p2(nums[2])}-${st.map(p3).join("-")}-${ds.map(p3).join("-")}-${p2(cards)}-${p2(cs)}|${SESS.nick}`}
+  const lg=logStr(G);
+  return `OM3-${SESS.room}-${p4(nums[0])}-${p2(nums[1])}-${p2(nums[2])}-${st.map(p3).join("-")}-${ds.map(p3).join("-")}-${p2(cards)}-${p2(cs)}|${SESS.nick}`+(lg?`|L${lg}~${logCk(lg)}`:"")}
+/* 플레이 기록 문자열: 턴 번호 + 기호(M 멘토, Q 다시 만난 멘토, E 이벤트, A 활동·미니게임 단계·등급, R 쉬기, H 희망 직군) */
+function logStr(G){if(!G||!G.log)return"";const p=[];for(let t=0;t<10;t++)if(G.log[t])p.push(t+G.log[t]);return p.join(".")}
+function logCk(s){let a=0;for(let i=0;i<s.length;i++)a=(a*31+s.charCodeAt(i))%36;return a.toString(36)}
+function logRead(s){const out=[];if(!s)return out;s.split(".").forEach(seg=>{const t=+seg[0];if(isNaN(t))return;const items=[];let i=1;
+  while(i<seg.length){const c=seg[i];
+   if(c==="M"){const mi=+seg[i+1],k=+seg[i+2],m=MENT[mi];items.push(`멘토 ${m?m.n:"?"}: ${m&&m.o[k]?m.o[k][0]:"?"}`);i+=3}
+   else if(c==="Q"){const k=+seg[i+1];items.push(`다시 만난 멘토: ${k+1}번 선택`);i+=2}
+   else if(c==="E"){const ei=parseInt(seg[i+1],36),k=+seg[i+2],e=EVT[ei];items.push(`이벤트 ${e?e.ic:""} ${e&&e.o[k]?e.o[k][0]:"?"}`);i+=3}
+   else if(c==="A"){const ai=parseInt(seg[i+1],36),tr=+seg[i+2],gr=+seg[i+3],a=ACTS[ai],g=a?GAMES.find(x=>x.id===a[0]):null;items.push(`활동 ${a?a[1]:"?"} → ${g?g.name:"?"} ${TIERS[tr]||""} ${GRADES[gr]?GRADES[gr].n:""}`);i+=4}
+   else if(c==="R"){items.push("푹 쉬기");i+=1}
+   else if(c==="H"){const h=+seg[i+1];items.push(`희망 직군: ${JOBS[h]?JOBS[h][0]:"?"}`);i+=2}
+   else i++}
+  out.push({t,items})});return out}
 function endScreen(){
   const G=SAVE.game,e=ENDS.find(x=>x.id===G.ending),ds=domScores();renderNav();
   const v=setView(`<div class="frame"><div class="endbig">${e.ic}</div><h2 style="text-align:center;font-size:26px;margin:6px 0">${esc(e.n)}</h2><p class="hint" style="text-align:center;margin:0 0 10px">${CATS[e.cat]} · 엔딩 ${e.id}/19</p>
-   <div class="diary">${esc(e.txt)}<br><br><span class="hint">이 장면의 그림은 나중에 디자인 시안으로 바뀌어요.</span></div>
+   <div class="diary">${esc(e.txt)}</div>
    <h3 style="margin:14px 0 6px">나의 능력치</h3>${statBars(G.stats)}
    <h3 style="margin:14px 0 6px">해양 영역 점수 (참고용)</h3><div class="sbars">${["해양과학","해양영토","해양산업","해양문화","해양진로"].map((n,i)=>`<div class="sb"><span>${n}</span><span class="tr" style="--w:${ds[i]}%"><i></i></span><b>${ds[i]}</b></div>`).join("")}</div>
    <p class="hint">플레이 시간 ${Math.floor(SAVE.sec/60)}분 · 도감 카드 ${cardCount()}/52장</p>
@@ -1472,10 +1488,18 @@ function gallery(){
 function copyText(text,msgEl,ta){
   const fb=()=>{ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}msgEl.textContent=ok?"복사했어요.":"복사하지 못했어요. 글자를 직접 선택해 복사해 주세요."};
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>{msgEl.textContent="복사했어요."},fb);return}}catch(e){}fb()}
+/* 코드 크게 보기: 선생님이 학생 화면을 보고 받아 적을 수 있게 */
+function bigCode(code){
+  const [core,nick]=code.split("|"),parts=core.split("-"),hasLog=code.includes("|L");
+  const ov=E("div","bigcode");ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","결과 코드 크게 보기");
+  ov.innerHTML=`<div class="bc-in"><p class="bc-h">선생님께 낼 코드</p><div class="bc-g">${parts.map(x=>`<span>${esc(x)}</span>`).join("")}</div><p class="bc-n">별명 <b>${esc(nick||"")}</b></p>${hasLog?'<p class="bc-s">플레이 기록은 <b>코드 복사</b>로만 함께 전달돼요.</p>':""}<button class="btn big" type="button" id="bcx">닫기</button></div>`;
+  document.body.appendChild(ov);const x=$("#bcx",ov);const close=()=>{ov.remove();document.removeEventListener("keydown",k);const z=$("#zm");if(z)z.focus()};const k=e=>{if(e.key==="Escape")close()};
+  x.onclick=close;ov.onclick=e=>{if(e.target===ov)close()};document.addEventListener("keydown",k);x.focus();
+}
 function codeScreen(){
   persist();const code=makeCode();
-  const v=setView(`<div class="frame"><h2>${SESS.room==="GUEST"?"결과 코드":"선생님께 낼 코드"}</h2><p class="hint" style="margin:4px 0 10px">${SESS.room==="GUEST"?"게스트 코드는 내 기록을 확인하는 용도예요.":"복사해서 선생님께 보내요. 지금까지의 플레이 시간과 결과가 들어 있어요. 별명 말고 개인정보는 들어 있지 않아요."} 게임을 더 하고 나서 새로 복사하면 최신 기록이 돼요.</p><textarea class="code" id="cd" readonly>${esc(code)}</textarea><div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn big" id="cp" type="button">코드 복사</button><button class="btn ghost" id="bk" type="button">← 로비</button><span class="hint" id="cm"></span></div></div>`);
-  $("#bk").onclick=lobby;$("#cp").onclick=()=>copyText(code,$("#cm"),$("#cd"));
+  const v=setView(`<div class="frame"><h2>${SESS.room==="GUEST"?"결과 코드":"선생님께 낼 코드"}</h2><p class="hint" style="margin:4px 0 10px">${SESS.room==="GUEST"?"게스트 코드는 내 기록을 확인하는 용도예요.":"복사해서 선생님께 보내요. 지금까지의 플레이 시간과 결과가 들어 있어요. 별명 말고 개인정보는 들어 있지 않아요."} 게임을 더 하고 나서 새로 복사하면 최신 기록이 돼요.</p><textarea class="code" id="cd" readonly>${esc(code)}</textarea><div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn big" id="cp" type="button">코드 복사</button><button class="btn" id="zm" type="button">🔍 크게 보기</button><button class="btn ghost" id="bk" type="button">← 로비</button><span class="hint" id="cm"></span></div></div>`);
+  $("#bk").onclick=lobby;$("#cp").onclick=()=>copyText(code,$("#cm"),$("#cd"));$("#zm").onclick=()=>bigCode(code);
 }
 
 /* ---------- 선생님: 방 만들기와 결과 확인 ---------- */
@@ -1485,7 +1509,7 @@ try{const r=localStorage.getItem(TKEY);if(r){const o=JSON.parse(r);if(o&&Array.i
 const tsave=()=>{try{localStorage.setItem(TKEY,JSON.stringify(TD))}catch(e){}};
 function teacherHome(){
   SESS={mode:"teacher"};KEY=null;renderNav();
-  const v=setView(`<div class="frame"><h2>선생님 방 목록</h2><p class="hint" style="margin:4px 0 12px">방을 만들고 방 코드를 학생에게 알려 주세요. 학생이 낸 결과 코드를 붙여 넣으면 플레이 시간과 결과를 확인할 수 있어요. 방 정보는 이 브라우저에 저장돼요.</p>
+  const v=setView(`<div class="frame"><h2>선생님 방 목록</h2><p class="hint" style="margin:4px 0 12px">방을 만들고 방 코드를 학생에게 알려 주세요. 학생이 낸 결과 코드를 붙여 넣으면 플레이 시간과 결과, 턴별 플레이 기록을 확인할 수 있어요. 방 정보는 이 브라우저에 저장돼요.</p>
    <div class="grid" id="rl">${TD.rooms.map(r=>`<button class="card" data-c="${r.code}" type="button" style="text-align:left"><h3>🏫 ${esc(r.name)}</h3><p>방 코드 <b>${r.code}</b> · 학생 ${Object.keys(r.entries).length}명</p></button>`).join("")||'<p class="hint">아직 방이 없어요. 아래에서 만들어 보세요.</p>'}</div>
    <div class="field" style="margin-top:14px"><label for="rn">새 방 이름</label><input type="text" id="rn" maxlength="20" placeholder="예) 4학년 1반 바다탐험대"></div><div class="err" id="er"></div>
    <div class="row" style="justify-content:flex-start"><button class="btn big" id="mk" type="button">방 만들기</button><button class="btn ghost" id="bk" type="button">← 처음으로</button></div></div>`);
@@ -1499,7 +1523,8 @@ function parseCode(line){
   if(!m)return{ok:false,err:"코드 형식이 맞지 않아요. OM3-로 시작하는 한 줄을 그대로 붙여 넣어 주세요.",raw:line.slice(0,30)};
   const n=m.slice(2,17).map(Number),cs=+m[17],nick=m[18];
   const cks=n.reduce((a,v,i)=>a+(i+1)*v,0)%97;
-  const o={room:m[1],min:n[0],turn:n[1],ending:n[2],st:n.slice(3,9),dom:n.slice(9,14),cards:n[14],nick};
+  const o={room:m[1],min:n[0],turn:n[1],ending:n[2],st:n.slice(3,9),dom:n.slice(9,14),cards:n[14],nick,log:""};
+  const lm=line.match(/\|L([0-9A-Za-z.]{1,600})~([0-9a-z])/);if(lm&&logCk(lm[1])===lm[2])o.log=lm[1];
   if(cks!==cs)return{ok:false,err:"검사값이 맞지 않아요. 복사 중 글자가 빠졌거나 바뀐 것 같아요.",raw:nick,...o};
   if(o.st.some(v=>v>100)||o.dom.some(v=>v>100)||o.cards>52||o.turn>10||(o.ending>22))return{ok:false,err:"값이 범위를 벗어났어요.",raw:nick,...o};
   return{ok:true,...o}}
@@ -1510,14 +1535,14 @@ function teacherRoom(code,msg){
   const DN=["해양과학","해양영토","해양산업","해양문화","해양진로"],dAvg=DN.map((_,i)=>avg(e=>e.dom[i]));
   let weak=null;if(n>1){let k=0;dAvg.forEach((v,i)=>{if(v<dAvg[k])k=i});weak=[DN[k],dAvg[k]]}
   const fmt=m=>m>=60?Math.floor(m/60)+"시간 "+(m%60)+"분":m+"분";
-  const rows=ents.map(e=>{const en=e.ending?ENDS.find(x=>x.id===e.ending):null;return `<tr><td><b>${esc(e.nick)}</b></td><td>${fmt(e.min)}</td><td>${e.ending?"완료":e.turn+"/10턴"}</td><td>${en?esc(en.n):"-"}</td>${e.dom.map(v=>`<td>${v}</td>`).join("")}<td>${e.cards}/52</td><td>${new Date(e.at).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})}</td><td><button class="btn ghost" data-del="${esc(e.nick)}" type="button" style="padding:2px 8px">삭제</button></td></tr>`}).join("");
+  const rows=ents.map(e=>{const en=e.ending?ENDS.find(x=>x.id===e.ending):null;return `<tr><td><b>${esc(e.nick)}</b></td><td>${fmt(e.min)}</td><td>${e.ending?"완료":e.turn+"/10턴"}</td><td>${en?esc(en.n):"-"}</td>${e.dom.map(v=>`<td>${v}</td>`).join("")}<td>${e.cards}/52</td><td>${new Date(e.at).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})}</td><td>${e.log?`<button class="btn ghost" data-log="${esc(e.nick)}" type="button" style="padding:2px 8px" aria-expanded="false">기록</button> `:""}<button class="btn ghost" data-del="${esc(e.nick)}" type="button" style="padding:2px 8px">삭제</button></td></tr>${e.log?`<tr class="logrow" data-for="${esc(e.nick)}" hidden><td colspan="12"><ol class="plog">${logRead(e.log).map(x=>`<li><b>${x.t+1}턴</b> ${x.items.map(esc).join(" · ")||"-"}</li>`).join("")}</ol></td></tr>`:""}`}).join("");
   const v=setView(`<div class="frame"><div class="chap"><h2>🏫 ${esc(R.name)}</h2><button class="btn ghost" id="bk" type="button">← 방 목록</button></div>
    <p class="hint" style="margin:0 0 6px">학생에게 알려 줄 방 코드</p><div class="big-code" id="bc">${R.code}</div>
    <div class="notice" style="margin-top:10px">학생은 <b>처음 화면 → 학생으로 시작</b>에서 방 코드와 별명을 입력해요. 학생이 로비의 <b>선생님께 낼 코드</b>를 복사해 보내 주면, 아래에 붙여 넣어 플레이 시간과 결과를 확인해요. 실시간 화면이 아니라 학생이 낸 시점의 기록이에요.</div></div>
    <div class="frame" style="margin-top:14px"><h3>학생 코드 붙여넣기</h3><textarea class="code" id="pt" placeholder="학생이 보낸 코드를 한 줄에 하나씩 붙여 넣어요"></textarea><div class="err" id="er">${msg?esc(msg):""}</div><div class="row" style="justify-content:flex-start"><button class="btn big" id="ad" type="button">확인해서 추가</button><button class="btn ghost" id="sm" type="button">예시 코드 넣기</button></div></div>
    ${n?`<div class="frame" style="margin-top:14px"><h3 style="margin-bottom:10px">학급 요약</h3><div class="sum"><div><b>${n}명</b><span>제출한 학생</span></div><div><b>${Math.round(avg(e=>e.min))}분</b><span>평균 플레이 시간</span></div><div><b>${Math.max(...ents.map(e=>e.min))}분</b><span>가장 긴 시간</span></div><div><b>${ents.filter(e=>e.ending).length}명</b><span>엔딩까지 간 학생</span></div>${weak?`<div style="background:#D8EEEA"><b style="font-size:17px">${weak[0]}</b><span>평균이 가장 낮은 영역 (${Math.round(weak[1])}점)</span></div>`:""}</div>
    <h3 style="margin:14px 0 6px">영역 학급 평균 (참고용)</h3><div class="sbars">${DN.map((d,i)=>`<div class="sb"><span>${d}</span><span class="tr" style="--w:${dAvg[i]}%"><i></i></span><b>${Math.round(dAvg[i])}</b></div>`).join("")}</div>
-   <h3 style="margin:14px 0 6px">학생별 결과</h3><div class="tw"><table><thead><tr><th>별명</th><th>플레이 시간</th><th>진행</th><th>엔딩</th>${DN.map(d=>`<th>${d}</th>`).join("")}<th>도감</th><th>낸 시각</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+   <h3 style="margin:14px 0 6px">학생별 결과</h3><div class="tw"><table><thead><tr><th>별명</th><th>플레이 시간</th><th>진행</th><th>엔딩</th>${DN.map(d=>`<th>${d}</th>`).join("")}<th>도감</th><th>낸 시각</th><th>플레이 기록</th></tr></thead><tbody>${rows}</tbody></table></div>
    <div class="row" style="justify-content:flex-start;margin-top:10px"><button class="btn" id="csv" type="button">표를 CSV로 복사</button><span class="hint" id="cm"></span></div>
    <p class="hint">게임 점수는 수업 중 참고 지표이며 평가의 근거로는 부족해요.</p></div>`:""}
    <div class="row" style="margin-top:14px"><button class="btn ghost" id="dl" type="button">이 방 지우기</button></div>`);
@@ -1526,13 +1551,14 @@ function teacherRoom(code,msg){
     let ok=0,bad=[];
     lines.forEach(l=>{const o=parseCode(l);if(!o.ok){bad.push(o.err+(o.raw?" ("+o.raw+")":""));return}
       if(o.room!==R.code){bad.push("다른 방의 코드예요 ("+o.nick+")");return}
-      const old=R.entries[o.nick];if(!old||o.min>=old.min||o.turn>=old.turn){R.entries[o.nick]={nick:o.nick,min:o.min,turn:o.turn,ending:o.ending,st:o.st,dom:o.dom,cards:o.cards,at:Date.now()}}ok++});
+      const old=R.entries[o.nick];if(!old||o.min>=old.min||o.turn>=old.turn){R.entries[o.nick]={nick:o.nick,min:o.min,turn:o.turn,ending:o.ending,st:o.st,dom:o.dom,cards:o.cards,log:o.log||(old&&old.log)||"",at:Date.now()}}ok++});
     tsave();teacherRoom(code,(ok?ok+"줄을 추가했어요. ":"")+(bad.length?"확인 필요: "+bad.join(" / "):""))};
   $("#sm").onclick=()=>{const mk=(nick,min,turn,ending,st,dom,cards)=>{const nums=[min,turn,ending,...st,...dom,cards];const cs=nums.reduce((a,x,i)=>a+(i+1)*x,0)%97;return `OM3-${R.code}-${p4(min)}-${p2(turn)}-${p2(ending)}-${st.map(p3).join("-")}-${dom.map(p3).join("-")}-${p2(cards)}-${p2(cs)}|${nick}`};
     $("#pt").value=[mk("예시가",34,10,12,[22,48,45,36,24,30],[52,30,41,28,66],14),mk("예시나",21,6,0,[40,20,25,30,45,28],[60,35,20,44,35],9),mk("예시다",48,10,4,[62,28,30,35,50,34],[70,40,32,51,72],22)].join("\n")};
   const cv=$("#csv");if(cv)cv.onclick=()=>{const q=x=>'"'+String(x).replace(/"/g,'""')+'"';const t=[["별명","플레이 분","진행","엔딩",...DN,"도감"].map(q).join(",")].concat(ents.map(e=>[e.nick,e.min,e.ending?"완료":e.turn+"/10턴",e.ending?ENDS.find(x=>x.id===e.ending).n:"",...e.dom,e.cards].map(q).join(","))).join("\n");
     const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);copyText(t,$("#cm"),ta);setTimeout(()=>ta.remove(),500)};
-  v.onclick=e=>{const b=e.target.closest("[data-del]");if(b){delete R.entries[b.dataset.del];tsave();teacherRoom(code)}};
+  v.onclick=e=>{const lb=e.target.closest("[data-log]");if(lb){const r=[...v.querySelectorAll(".logrow")].find(x=>x.dataset.for===lb.dataset.log);if(r){r.hidden=!r.hidden;lb.setAttribute("aria-expanded",String(!r.hidden));lb.textContent=r.hidden?"기록":"접기"}return}
+    const b=e.target.closest("[data-del]");if(b){delete R.entries[b.dataset.del];tsave();teacherRoom(code)}};
   $("#dl").onclick=function(){if(this.dataset.s!=="1"){this.dataset.s="1";this.textContent="정말 지울까요? 한 번 더 누르면 지워져요";return}TD.rooms=TD.rooms.filter(r=>r.code!==code);tsave();teacherHome()};
 }
 </script>
@@ -1809,6 +1835,8 @@ function shell(o){
 const kidStage=G=>chapOf(Math.min(9,G.turn))>=2?2:chapOf(Math.min(9,G.turn));
 function setExp(exp,cls){const k=$("#kid");if(!k)return;const G=SAVE.game;k.innerHTML=kidSVG({stage:G?kidStage(G):0,look:look(),exp});k.classList.remove("jump","sad");if(cls){void k.offsetWidth;k.classList.add(cls)}}
 function showMentor(i){const g=$("#gst");if(!g)return;let m=$("#mtr");if(!m){m=E("div","mentor");m.id="mtr";g.appendChild(m)}m.innerHTML=mentorSVG(i)}
+/* 플레이 기록(선생님 확인용): 턴마다 짧은 기호로 남겨요 */
+function PLOG(G,s){G.log=G.log||{};const t=Math.min(9,G.turn);G.log[t]=((G.log[t]||"")+s).slice(0,40)}
 function hideMentor(){const m=$("#mtr");if(m)m.remove()}
 /* 도우미 해루·마루 (한국해양재단 캐릭터): 장면 오른쪽에 등장 */
 function showPal(who,pose){const g=$("#gst");if(!g)return;hideMentor();let p=$("#pal");if(!p){p=E("div","pal");p.id="pal";g.appendChild(p)}p.className="pal "+who;p.innerHTML=`<img src="art/kmf/${who}${pose||1}.webp" alt="${who==="haru"?"해루":"마루"}">`}
@@ -1860,7 +1888,7 @@ function renderNav(){
 }
 
 /* ============ 타이틀 ============ */
-function titleShell(inner){return `<div class="title-screen">${sceneSVG("title")}<div class="logo"><small>OCEANEER MAKER</small><h1>오셔니어 메이커</h1><p>바다를 꿈꾸는 아이의 10년</p></div><div class="title-panel" id="tp">${inner}</div><button class="snd snd-t" id="snd" type="button" aria-label="소리 켜고 끄기">${sndIcon()}</button><button class="snd bgm-t" id="bgmb" type="button" aria-label="배경음악 켜고 끄기" aria-pressed="${BGM}" style="right:60px">${BGM?"🎵":"🎵̸"}</button><button class="snd" data-fontbtn type="button" aria-label="글꼴 바꾸기: 픽셀 또는 페이퍼로지" title="글꼴 바꾸기" style="right:108px">가</button></div><div class="sponsor"><img src="art/kmf/kmf-logo.png" alt="한국해양재단"><span>이 게임은 한국해양재단의 지원을 받아 제작되었습니다.</span></div><p class="t-note">시안 버전 · 배경과 인물 그림은 ChatGPT로 만든 시안이에요 · 게임 점수는 수업 참고용이에요</p>`}
+function titleShell(inner){return `<div class="title-screen">${sceneSVG("title")}<div class="logo"><small>OCEANEER MAKER</small><h1>오셔니어 메이커</h1><p>바다를 꿈꾸는 아이의 10년</p></div><div class="title-panel" id="tp">${inner}</div><button class="snd snd-t" id="snd" type="button" aria-label="소리 켜고 끄기">${sndIcon()}</button><button class="snd bgm-t" id="bgmb" type="button" aria-label="배경음악 켜고 끄기" aria-pressed="${BGM}" style="right:60px">${BGM?"🎵":"🎵̸"}</button><button class="snd" data-fontbtn type="button" aria-label="글꼴 바꾸기: 픽셀 또는 페이퍼로지" title="글꼴 바꾸기" style="right:108px">가</button></div><div class="sponsor"><img src="art/kmf/kmf-logo.png" alt="한국해양재단"><span>이 게임은 한국해양재단의 지원을 받아 제작되었습니다.</span></div><p class="t-note">게임 점수는 수업 참고용이에요</p>`}
 function home(){
   SESS=null;renderNav();mood("title");
   const v=setView(titleShell(`<div class="tmenu"><button class="tbtn main" data-r="student" type="button"><i>🎒</i><span>학생으로 시작<small>선생님이 알려 준 방 코드와 별명으로 들어가요</small></span></button>
@@ -1977,7 +2005,7 @@ async function runEvent(G){
   await talk(e.ic+" 그날의 일",e.t);
   if(e.w){showPal("maru",3);await talk("마루",e.w);hidePal()}
   else if(e.h){showPal("haru",2);await talk("해루",e.h);hidePal()}
-  const c=await choose(e.ic+" 그날의 일",e.q,e.o.map(o=>o[0])),o=e.o[c];
+  const c=await choose(e.ic+" 그날의 일",e.q,e.o.map(o=>o[0])),o=e.o[c];PLOG(G,"E"+i.toString(36)+c);
   const gains={};Object.entries(o[2]).forEach(([k,d])=>{const nv=Math.max(0,Math.min(100,G.stats[k]+d));gains[k]=nv-G.stats[k];G.stats[k]=nv});
   G.used.push(i);G.evd=true;persist();setExp("h","jump");animStats(G,gains);bubble(gainText(gains));
   await talk("📖 바다 일기",o[1]);
@@ -2014,7 +2042,7 @@ async function runRemeet(G){
   if(G.turn!==8||G.hope<0||G.rmd)return;const r=REMEET[G.hope],m=MENT[MENT.findIndex((_,i)=>i===r.m)]||MENT[0],mi=r.m;
   showMentor(mi);setExp("o");await sleep(300);setExp("h");
   await talks(`${MENT[mi].n} · 다시 만난 멘토`,r.lines);
-  const c=await choose(MENT[mi].n,r.q,r.o.map(o=>o[0])),o=r.o[c];
+  const c=await choose(MENT[mi].n,r.q,r.o.map(o=>o[0])),o=r.o[c];PLOG(G,"Q"+c);
   const gains={};Object.entries(o[2]).forEach(([k,d])=>{const nv=Math.min(100,G.stats[k]+d);gains[k]=nv-G.stats[k];G.stats[k]=nv});
   G.rmd=true;persist();setExp("h","jump");animStats(G,gains);bubble(gainText(gains));
   await talk(MENT[mi].n,o[1]);hideMentor();
@@ -2037,7 +2065,7 @@ async function stepIntro(){
     showMentor(mi);setExp("o");await sleep(300);setExp("n");
     await talks(`${m.n} · ${m.role}`,m.lines);
     const i=await choose(m.n,m.q,m.o.map(o=>o[0])),o=m.o[i];
-    if(!G.met.includes(m.n))G.met.push(m.n);
+    if(!G.met.includes(m.n))G.met.push(m.n);PLOG(G,"M"+mi+i);
     const gains={};Object.entries(o[2]).forEach(([k,d])=>{const nv=Math.min(100,G.stats[k]+d);gains[k]=nv-G.stats[k];G.stats[k]=nv});
     G.md=true;persist();setExp("h","jump");animStats(G,gains);bubble(gainText(gains));
     await talk(m.n,o[1]);
@@ -2051,16 +2079,16 @@ function stepAct(){
   const t=tierOf(G.turn);
   setView(gameShell(G),"game-v");
   const box=$("#msg");
-  box.innerHTML=`<div class="nm">이번 학기 계획</div><p class="tx">무엇을 해 볼까? 고르면 미니게임이 시작돼요. 지금은 ${"🌊".repeat(t+1)} ${TIERS[t]} 단계예요.</p><div class="plan">${G.opts.map(i=>{const a=ACTS[i],g=GAMES.find(x=>x.id===a[0]);return `<button class="pl" data-i="${i}" type="button"><span class="ic" style="--dc:${DCOL[g.dom]}">${g.icon}</span><b>${a[1]}</b><small><span class="up">${STATN[a[2][0]]}▲▲</span> ${STATN[a[2][1]]}▲</small><small>${DOM.find(d=>d.k===g.dom).n} · ${g.name}</small></button>`}).join("")}
+  box.innerHTML=`<div class="nm">이번 학기 계획</div><p class="tx">무엇을 해 볼까? 고르면 미니게임이 시작돼요. 지금 바다 물결 ${WV(t,"inl")}</p><div class="plan">${G.opts.map(i=>{const a=ACTS[i],g=GAMES.find(x=>x.id===a[0]);return `<button class="pl" data-i="${i}" type="button"><span class="ic" style="--dc:${DCOL[g.dom]}">${g.icon}</span><b>${a[1]}</b><small><span class="up">${STATN[a[2][0]]}▲▲</span> ${STATN[a[2][1]]}▲</small><small>${DOM.find(d=>d.k===g.dom).n} · ${g.name}</small></button>`}).join("")}
    <button class="pl" data-i="rest" type="button"><span class="ic" style="--dc:#B9C6D6">🛌</span><b>푹 쉬기</b><small><span class="up">체력▲ 사회성▲</span></small><small>미니게임 없이 쉬어요</small></button></div>${(()=>{const k=STATK.slice().sort((x,y)=>G.stats[x]-G.stats[y])[0];return `<div class="pal-say maru mini"><img src="art/kmf/maru3.webp" alt="마루"><p class="pal-line"><b class="pal-n">마루</b>요즘 ${STATN[k]}이 가장 낮아. ${STATN[k]}을 키우는 활동도 살펴볼까?</p></div>`})()}`;
   box.onclick=async e=>{const b=e.target.closest(".pl");if(!b)return;box.onclick=null;
-    if(b.dataset.i==="rest"){G.rests=(G.rests||0)+1;G.stats.P=Math.min(100,G.stats.P+4);G.stats.S=Math.min(100,G.stats.S+3);G.last={name:"푹 쉬기",grade:2,gains:{P:4,S:3},rest:true};G.step=2;persist();renderTurn();return}
+    if(b.dataset.i==="rest"){PLOG(G,"R");G.rests=(G.rests||0)+1;G.stats.P=Math.min(100,G.stats.P+4);G.stats.S=Math.min(100,G.stats.S+3);G.last={name:"푹 쉬기",grade:2,gains:{P:4,S:3},rest:true};G.step=2;persist();renderTurn();return}
     const a=ACTS[+b.dataset.i],g=GAMES.find(x=>x.id===a[0]);
     setExp("h","jump");bubble(a[1]+", 가 보자!");await sleep(RM?50:900);
     play(g,t,{main:true,label:a[1],onEnd:r=>{
       const mult=[.2,.6,1,1.5][r.grade],gains={};
       [[a[2][0],10],[a[2][1],5]].forEach(([k,base])=>{const cur=G.stats[k],d=Math.max(0,Math.round(base*mult*(1-cur/120)));G.stats[k]=Math.min(100,cur+d);gains[k]=d});
-      G.last={name:a[1],grade:r.grade,gains};G.step=2;persist();renderTurn()}})};
+      PLOG(G,"A"+(+b.dataset.i).toString(36)+t+r.grade);G.last={name:a[1],grade:r.grade,gains};G.step=2;persist();renderTurn()}})};
 }
 async function stepGain(){
   const G=SAVE.game,L=G.last,before={...G.stats};Object.entries(L.gains).forEach(([k,d])=>before[k]-=d);
@@ -2082,7 +2110,7 @@ async function stepCareer(){
     box.onclick=async e=>{const b=e.target.closest("button");if(!b)return;
       if(b.dataset.r!=null){const i=+b.dataset.r;if(!G.read.includes(i))G.read.push(i);$("#d"+i).textContent=JOBS[i][2];persist()}
       else if(b.dataset.h!=null){G.hope=+b.dataset.h;if(!G.read.includes(G.hope))G.read.push(G.hope);persist();$("#stp").innerHTML=statPanel(G.stats,G);draw()}
-      else if(b.id==="nx"&&G.hope>=0){box.onclick=null;setExp("h","jump");await talk("진로 선생님",`${JOBS[G.hope][0]}이라. 좋은 선택이야. 그 길에 필요한 힘을 차근차근 길러 보자.`);G.turn++;G.step=0;G.opts=null;G.last=null;G.cs=0;persist();renderTurn()}}};
+      else if(b.id==="nx"&&G.hope>=0){box.onclick=null;PLOG(G,"H"+G.hope);setExp("h","jump");await talk("진로 선생님",`${JOBS[G.hope][0]}이라. 좋은 선택이야. 그 길에 필요한 힘을 차근차근 길러 보자.`);G.turn++;G.step=0;G.opts=null;G.last=null;G.cs=0;persist();renderTurn()}}};
   draw();
 }
 async function finish(){
@@ -2265,6 +2293,16 @@ h1,h2,h3{font-family:var(--f-title)}
 .pal{position:absolute;right:5%;bottom:1%;height:64%;aspect-ratio:3/4;z-index:2;animation:slidein .6s cubic-bezier(.2,.8,.2,1) both;pointer-events:none}
 .pal.maru{height:46%}
 .pal img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.lamps{gap:5px!important}.lamps i.gp{margin-left:0!important}
+.bigcode{position:fixed;inset:0;z-index:9999;background:rgba(8,6,24,.92);display:grid;place-items:center;padding:20px max(16px,env(safe-area-inset-left,0px))}
+.bigcode .bc-in{border:18px solid transparent;border-image:var(--GOLD) 18 round;background:linear-gradient(var(--wa),var(--wb)) padding-box;padding:18px 22px;max-width:min(96vw,1100px);text-align:center;color:#fff;text-shadow:1px 1px 0 #000}
+.bc-h{margin:0 0 12px;font-family:var(--f-title);color:var(--sel);font-size:clamp(18px,3vw,26px)}
+.bc-g{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center}
+.bc-g span{font:700 clamp(26px,5.4vw,56px)/1.1 ui-monospace,"Consolas","Courier New",monospace;letter-spacing:.06em;background:#0b0920;border:2px solid #e0b04a;padding:6px 12px;color:#fff4c8}
+.bc-n{margin:14px 0 6px;font-size:clamp(18px,3vw,28px)}.bc-n b{color:var(--sel)}
+.bc-s{margin:0 0 12px;color:var(--wdim);font-size:14px}
+.plog{margin:4px 0;padding-left:0;list-style:none;text-align:left;font-size:13px;line-height:1.6}
+.plog b{color:#8a5a14;margin-right:4px}
 @media (prefers-reduced-motion:reduce){.ch::before,.msg-box .pl::before,.tbtn::before,.msg-box.ready .nxt{animation:none!important}}
 </style>
 <script>
@@ -2402,6 +2440,23 @@ svg[viewBox^="0 0 1024"] .maplb.big{font-size:40px}
 .mgf[data-g="current"] .cell:not(.tr):not(.fix){background:rgba(16,13,46,.72)!important}
 .mgf[data-g="safe"] .sea-scene{background-image:linear-gradient(rgba(20,16,60,.72),rgba(20,16,60,.9)),url("art/mg/mg-safe.webp")!important}
 .mgf[data-g="voyage"] .sea-scene{background-image:linear-gradient(rgba(20,16,60,.72),rgba(20,16,60,.9)),url("art/mg/mg-voyage.webp")!important}
+
+/* 난이도: 파도 높이 그림 */
+.wv{display:inline-block;vertical-align:middle;width:66px;height:22px;background:linear-gradient(rgba(12,10,40,.2),rgba(12,10,40,.2)),url("art/mg2/wave1.webp") 30% 78%/cover no-repeat;border:1px solid #e0b04a;box-shadow:0 0 0 1px #3a2307}
+.wv.w2{background-image:linear-gradient(rgba(12,10,40,.2),rgba(12,10,40,.2)),url("art/mg2/wave2.webp")}
+.wv.w3{background-image:linear-gradient(rgba(12,10,40,.2),rgba(12,10,40,.2)),url("art/mg2/wave3.webp");background-position:18% 70%}
+.wv.chip{width:86px;height:26px;padding:0!important;background-color:transparent!important}
+.wv.inl{margin:0 2px}
+.pill .wv{width:72px;height:22px}
+.tb{position:relative;overflow:hidden;min-height:58px;display:flex!important;flex-direction:column;justify-content:flex-end;align-items:center}
+.tb .tbw{position:absolute;inset:0;background:url("art/mg2/wave1.webp") 30% 78%/cover no-repeat;opacity:.95}
+.tb .tbw::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,10,40,.05),rgba(12,10,40,.55))}
+.tb .tbw.tw2{background-image:url("art/mg2/wave2.webp")}
+.tb .tbw.tw3{background-image:url("art/mg2/wave3.webp");background-position:18% 70%}
+.tb small{position:relative;z-index:1}
+.mgf .wv.chip.w1{background:linear-gradient(rgba(12,10,40,.2),rgba(12,10,40,.2)),url("art/mg2/wave1.webp") 30% 78%/cover no-repeat!important}
+.mgf .wv.chip.w2{background:linear-gradient(rgba(12,10,40,.2),rgba(12,10,40,.2)),url("art/mg2/wave2.webp") 30% 78%/cover no-repeat!important}
+.mgf .wv.chip.w3{background:linear-gradient(rgba(12,10,40,.2),rgba(12,10,40,.2)),url("art/mg2/wave3.webp") 18% 70%/cover no-repeat!important}
 @media (prefers-reduced-motion:reduce){:is(.mgf,.mpage .frame) .opt .btn::before{animation:none!important}}
 </style>
 

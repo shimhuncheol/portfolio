@@ -357,7 +357,7 @@ body.on-title .top,body.on-title .foot{display:none}
     <div>
       <p class="eyebrow">오셔니어 메이커</p>
       <h1>바다 미니게임</h1>
-      <p class="lead">한 판은 30~60초예요. 파도가 높을수록 어려워요. 도장을 모으고 파도 3m까지 모두 넘어 보세요.</p>
+      <p class="lead">한 판은 30~60초예요. 파도가 높을수록 어려워요. 도장을 모으고 가장 높은 파도까지 모두 넘어 보세요.</p>
     </div>
     <nav class="tabs" aria-label="화면 전환">
       <button class="btn on" id="tab-menu" type="button">게임</button>
@@ -416,7 +416,7 @@ function play(g,t){
   stopCur();
   const view=$("#view");view.innerHTML="";
   const box=E("div","frame");
-  box.innerHTML=`<div class="gh"><button class="btn ghost" id="back" type="button">← 목록</button><div class="gt"><span class="gi">${g.icon}</span><b>${g.name}</b><span class="chip">${TIERS[t]}</span></div><div class="hud" id="hud"></div></div><div class="stage" id="stage"></div>`;
+  box.innerHTML=`<div class="gh"><button class="btn ghost" id="back" type="button">← 목록</button><div class="gt"><span class="gi">${g.icon}</span><b>${g.name}</b>${WV(t,"chip")}</div><div class="hud" id="hud"></div></div><div class="stage" id="stage"></div>`;
   view.appendChild(box);
   const stage=$("#stage",box);
   const cl=[];let ended=false;
@@ -467,7 +467,7 @@ function showMenu(){
     const grid=E("div","grid");
     GAMES.filter(g=>g.dom===d.k).forEach(g=>{
       const c=E("div","card");
-      const tb=[0,1,2].map(t=>{const p=SAVE.best[slot(g,t)];const s=p?"●".repeat(stampsOf(p))+"○".repeat(3-stampsOf(p)):"　";return `<button class="tb" type="button" data-g="${g.id}" data-t="${t}" aria-label="${g.name} ${TIERS[t]}">${"🌊".repeat(t+1)}<br>${TIERS[t]}<small>${s}</small></button>`}).join("");
+      const tb=[0,1,2].map(t=>{const p=SAVE.best[slot(g,t)];const s=p?"●".repeat(stampsOf(p))+"○".repeat(3-stampsOf(p)):"　";return `<button class="tb" type="button" data-g="${g.id}" data-t="${t}" aria-label="${g.name} ${TIERS[t]}"><span class="tbw tw${t+1}" aria-hidden="true"></span><small>${s}</small></button>`}).join("");
       c.innerHTML=`<h3><span>${g.icon}</span>${g.name}</h3><p>${g.rule}</p><div class="tierrow">${tb}</div>`;
       grid.appendChild(c)});
     sec.appendChild(grid);wrap.appendChild(sec)});
@@ -479,7 +479,7 @@ function showRec(){
   const bars=DOM.map(d=>{const gs=GAMES.filter(g=>g.dom===d.k);let sum=0,n=0;gs.forEach(g=>[0,1,2].forEach(t=>{sum+=SAVE.best[slot(g,t)]||0;n++}));const v=n?Math.round(sum/n):0;
     return `<div class="bar" style="--c:${d.c};--w:${v}%"><span>${d.i} ${d.n}</span><span class="tr"><i></i></span><b>${v}</b></div>`}).join("");
   const total=Object.keys(SAVE.cards).filter(k=>GAMES.some(g=>k.startsWith(g.id+"-"))).length,jobN=JOBS.filter(jobHave).length;
-  const cds=GAMES.map(g=>[0,1,2].map(t=>{const has=SAVE.cards[slot(g,t)];return has?`<div class="cd"><b>${g.icon} ${g.name} · ${TIERS[t]}</b>${g.facts[t]}</div>`:`<div class="cd lock"><b>${g.icon} ${g.name} · ${TIERS[t]}</b>성공 이상으로 얻어요</div>`}).join("")).join("");
+  const cds=GAMES.map(g=>[0,1,2].map(t=>{const has=SAVE.cards[slot(g,t)];return has?`<div class="cd"><b>${g.icon} ${g.name} ${WV(t,"inl")}</b>${g.facts[t]}</div>`:`<div class="cd lock"><b>${g.icon} ${g.name} ${WV(t,"inl")}</b>성공 이상으로 얻어요</div>`}).join("")).join("");
   const jcs=JOBS.map(j=>jobHave(j)?`<div class="cd"><b>${j[1]} ${j[0]}</b>${j[2]}</div>`:`<div class="cd lock"><b>${j[1]} ${j[0]}</b>성공 이상 ${Math.min(3,jobCount(j))} / 3칸 (${j[3].map(id=>GAMES.find(g=>g.id===id).name).join(", ")})</div>`).join("");
   view.innerHTML=`<div class="frame"><h2>해양 영역 점수</h2><p class="sub" style="color:var(--muted);font-size:13px;margin:4px 0 12px">각 영역 12칸(게임 4개 × 3단계)의 최고 성적 평균이에요. 참고용 점수예요.</p><div class="bars">${bars}</div></div>
   <div class="frame" style="margin-top:16px"><h2>직군 카드 ${jobN} / ${JOBS.length}</h2><p class="sub" style="color:var(--muted);font-size:13px;margin:4px 0 12px">관련 게임에서 성공 이상을 3칸 모으면 얻어요.</p><div class="cards">${jcs}</div></div>
@@ -585,7 +585,7 @@ function play(g,t,opts){
   stopCur();
   const view=$("#view");view.innerHTML="";view.onclick=null;
   const box=E("div","frame mgf");box.dataset.g=g.id;
-  box.innerHTML=`<div class="gh"><button class="btn ghost" id="back" type="button">← 목록</button><div class="gt"><span class="gi">${g.icon}</span><b>${g.name}</b><span class="chip">${TIERS[t]}</span></div><div class="hud" id="hud"></div></div><div class="stage" id="stage"></div>`;
+  box.innerHTML=`<div class="gh"><button class="btn ghost" id="back" type="button">← 목록</button><div class="gt"><span class="gi">${g.icon}</span><b>${g.name}</b>${WV(t,"chip")}</div><div class="hud" id="hud"></div></div><div class="stage" id="stage"></div>`;
   if(opts.main){if(typeof mood==="function")mood("mini");box.classList.add("mg-main");if(opts.label)box.insertAdjacentHTML("afterbegin",`<div class="mg-rib">📅 이번 학기 활동 · ${opts.label} · ${"🌊".repeat(t+1)} ${TIERS[t]}</div>`)}
   view.appendChild(box);
   const stage=$("#stage",box);
@@ -619,12 +619,14 @@ function play(g,t,opts){
     requestAnimationFrame(()=>swapIcons(stage))});
   mo.observe(stage,{subtree:true,childList:true,attributes:true,attributeFilter:["class"],attributeOldValue:true});cl.push(()=>mo.disconnect());
   const cov=MG_ART.on&&MG_ART.cover["mg-"+g.id];
-  stage.innerHTML=`<div class="mg-cover" style="${cov?`background-image:url('${cov}')`:""}"><div class="ct"><span class="pill">${"🌊".repeat(t+1)} ${TIERS[t]} · ${DOM.find(d=>d.k===g.dom).n}</span><h2>${g.icon} ${g.name}</h2><p class="rl">${g.rule}</p></div></div>
+  stage.innerHTML=`<div class="mg-cover" style="${cov?`background-image:url('${cov}')`:""}"><div class="ct"><span class="pill">${WV(t,"inl")} ${DOM.find(d=>d.k===g.dom).n}</span><h2>${g.icon} ${g.name}</h2><p class="rl">${g.rule}</p></div></div>
    <div class="mg-start"><img class="pal-face" src="art/kmf/haru3.webp" alt=""><p class="how"><b class="pal-n">해루</b>이번 단계: ${g.tn[t]}</p><button class="btn big" id="go" type="button">시작!</button></div>`;
   $("#go",stage).onclick=()=>{const b=$("#go",stage);if(b.disabled)return;b.disabled=true;countdown(stage,()=>{if(ended)return;stage.innerHTML="";hg={};hb={};ctx.hud("");g.start(ctx);swapIcons(stage)},ctx)};
   if(opts.main)CUR.opts=opts;
 }
 /* 한국해양재단 캐릭터 해루(호기심 많은 탐험가)·마루(바다를 지키는 수호자) 도우미 말 */
+/* 난이도: 글자 대신 파도 높이 그림(잔잔한 파도 → 높은 파도). 글자는 화면 읽기용 */
+function WV(t,c){return `<span class="wv ${c||""} w${t+1}" role="img" aria-label="${TIERS[t]}" title="${TIERS[t]}"></span>`}
 function PAL_MARU(gr){const L=[["괜찮아, 바다도 늘 잔잔하진 않아. 천천히 한 번 더 해 보자!","조심조심 다시 보면 길이 보일 거야. 내가 옆에 있을게."],["좋아, 조금만 더! 다음엔 더 높은 파도도 넘을 수 있어.","방금 실수한 곳을 기억해 두자. 다음엔 꼭 잡을 수 있어."],["멋져! 바다를 지키는 솜씨가 늘고 있어.","잘했어! 작은 변화도 놓치지 않았구나."],["최고야! 꼬리가 멈추질 않아!","대성공! 바다가 기뻐하는 소리가 들려."]][gr]||[""];return L[Math.floor(Math.random()*L.length)]}
 function countdown(stage,go,ctx){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){go();return}
@@ -1326,6 +1328,16 @@ h1,h2,h3{font-family:var(--f-title)}
 .pal{position:absolute;right:5%;bottom:1%;height:64%;aspect-ratio:3/4;z-index:2;animation:slidein .6s cubic-bezier(.2,.8,.2,1) both;pointer-events:none}
 .pal.maru{height:46%}
 .pal img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.lamps{gap:5px!important}.lamps i.gp{margin-left:0!important}
+.bigcode{position:fixed;inset:0;z-index:9999;background:rgba(8,6,24,.92);display:grid;place-items:center;padding:20px max(16px,env(safe-area-inset-left,0px))}
+.bigcode .bc-in{border:18px solid transparent;border-image:var(--GOLD) 18 round;background:linear-gradient(var(--wa),var(--wb)) padding-box;padding:18px 22px;max-width:min(96vw,1100px);text-align:center;color:#fff;text-shadow:1px 1px 0 #000}
+.bc-h{margin:0 0 12px;font-family:var(--f-title);color:var(--sel);font-size:clamp(18px,3vw,26px)}
+.bc-g{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center}
+.bc-g span{font:700 clamp(26px,5.4vw,56px)/1.1 ui-monospace,"Consolas","Courier New",monospace;letter-spacing:.06em;background:#0b0920;border:2px solid #e0b04a;padding:6px 12px;color:#fff4c8}
+.bc-n{margin:14px 0 6px;font-size:clamp(18px,3vw,28px)}.bc-n b{color:var(--sel)}
+.bc-s{margin:0 0 12px;color:var(--wdim);font-size:14px}
+.plog{margin:4px 0;padding-left:0;list-style:none;text-align:left;font-size:13px;line-height:1.6}
+.plog b{color:#8a5a14;margin-right:4px}
 @media (prefers-reduced-motion:reduce){.ch::before,.msg-box .pl::before,.tbtn::before,.msg-box.ready .nxt{animation:none!important}}
 </style>
 <script>
@@ -1463,6 +1475,23 @@ svg[viewBox^="0 0 1024"] .maplb.big{font-size:40px}
 .mgf[data-g="current"] .cell:not(.tr):not(.fix){background:rgba(16,13,46,.72)!important}
 .mgf[data-g="safe"] .sea-scene{background-image:linear-gradient(rgba(20,16,60,.72),rgba(20,16,60,.9)),url("art/mg/mg-safe.webp")!important}
 .mgf[data-g="voyage"] .sea-scene{background-image:linear-gradient(rgba(20,16,60,.72),rgba(20,16,60,.9)),url("art/mg/mg-voyage.webp")!important}
+
+/* 난이도: 파도 높이 그림 */
+.wv{display:inline-block;vertical-align:middle;width:66px;height:22px;background:linear-gradient(rgba(12,10,40,.2),rgba(12,10,40,.2)),url("art/mg2/wave1.webp") 30% 78%/cover no-repeat;border:1px solid #e0b04a;box-shadow:0 0 0 1px #3a2307}
+.wv.w2{background-image:linear-gradient(rgba(12,10,40,.2),rgba(12,10,40,.2)),url("art/mg2/wave2.webp")}
+.wv.w3{background-image:linear-gradient(rgba(12,10,40,.2),rgba(12,10,40,.2)),url("art/mg2/wave3.webp");background-position:18% 70%}
+.wv.chip{width:86px;height:26px;padding:0!important;background-color:transparent!important}
+.wv.inl{margin:0 2px}
+.pill .wv{width:72px;height:22px}
+.tb{position:relative;overflow:hidden;min-height:58px;display:flex!important;flex-direction:column;justify-content:flex-end;align-items:center}
+.tb .tbw{position:absolute;inset:0;background:url("art/mg2/wave1.webp") 30% 78%/cover no-repeat;opacity:.95}
+.tb .tbw::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,10,40,.05),rgba(12,10,40,.55))}
+.tb .tbw.tw2{background-image:url("art/mg2/wave2.webp")}
+.tb .tbw.tw3{background-image:url("art/mg2/wave3.webp");background-position:18% 70%}
+.tb small{position:relative;z-index:1}
+.mgf .wv.chip.w1{background:linear-gradient(rgba(12,10,40,.2),rgba(12,10,40,.2)),url("art/mg2/wave1.webp") 30% 78%/cover no-repeat!important}
+.mgf .wv.chip.w2{background:linear-gradient(rgba(12,10,40,.2),rgba(12,10,40,.2)),url("art/mg2/wave2.webp") 30% 78%/cover no-repeat!important}
+.mgf .wv.chip.w3{background:linear-gradient(rgba(12,10,40,.2),rgba(12,10,40,.2)),url("art/mg2/wave3.webp") 18% 70%/cover no-repeat!important}
 @media (prefers-reduced-motion:reduce){:is(.mgf,.mpage .frame) .opt .btn::before{animation:none!important}}
 </style>
 <script>document.body.classList.add("mpage")</script>
