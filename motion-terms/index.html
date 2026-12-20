@@ -27,7 +27,10 @@ button{font:inherit;cursor:pointer}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .brand{font:700 16px "Space Grotesk","Noto Sans KR",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
 .brand i{width:10px;height:10px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 4px rgba(255,184,146,.18)}
-.toplink{text-decoration:none;font-size:15px;padding:10px 14px;border-radius:99px;border:1px solid var(--line)}
+.tnav{display:flex;gap:6px}
+.toplink{text-decoration:none;font-size:14px;padding:9px 13px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.top .wrap{gap:10px}
+.brand{white-space:nowrap}
 .toplink:hover{background:var(--s2)}
 .hero{padding-block:clamp(28px,5vw,64px) 0;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
 @media(min-width:900px){.hero{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
@@ -61,11 +64,11 @@ a.num:hover{border-color:#4a5163}
 .hph::before{content:"";position:absolute;top:-6px;left:-6px;border:7px solid transparent;border-top-color:var(--acc2)}
 .lb{position:absolute;font-size:12px;color:#c9cbd2;white-space:nowrap}
 </style>
-<header class="top"><div class="wrap"><a class="brand" href="https://shimhuncheol.github.io/portfolio/"><i></i>SHIM HUNCHEOL</a><a class="toplink" href="https://shimhuncheol.github.io/portfolio/">작품집 ↗</a></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="https://shimhuncheol.github.io/portfolio/"><i></i>SHIM HUNCHEOL</a><nav class="tnav"><a class="toplink" href="https://shimhuncheol.github.io/portfolio/video-school/">영상 문법 교실</a><a class="toplink" href="https://shimhuncheol.github.io/portfolio/">작품집 ↗</a></nav></div></header>
 <section class="wrap">
  <div class="hero">
   <div>
-   <p class="role">모션그래픽 · 초보자용 용어 사전</p>
+   <p class="role">영상 문법 교실 · 첫 번째 방</p>
    <h1>모션<br>용어 24<span>.</span></h1>
   </div>
   <div>
@@ -141,6 +144,7 @@ main{padding:8px 0 clamp(48px,6vw,96px)}
 .lk .yt{background:var(--ink);color:var(--bg)}
 .lk .og{border:1px solid var(--line);color:#c9cbd2}
 .lk .og:hover{border-color:#4a5163;color:var(--ink)}
+.lk .xc{color:var(--acc);border-color:rgba(157,177,255,.35)}
 .none{padding:40px 0;color:var(--mute);text-align:center}
 </style>
 <main class="wrap" id="main"></main>
@@ -227,7 +231,7 @@ footer li{break-inside:avoid;margin-bottom:4px}
   <h2>출처</h2>
   <p style="margin:0">용어와 순서는 달비의 작업실 영상 「모션그래픽 영상 딱 하나만 보신다면, 이걸 보세요... (용어 24개 정리)」를 따랐어요. 카드의 데모 애니메이션은 이 페이지에서 직접 그린 것이고, ‘원본 장면’ 링크는 영상 설명에 밝힌 퍼블릭 도메인·CC 작품의 원본 페이지로 연결돼요.</p>
   <ul id="srcs"></ul>
-  <div class="fb"><span>© 심훈철</span><a href="https://shimhuncheol.github.io/portfolio/">작품집 보기 ↗</a></div>
+  <div class="fb"><span>© 심훈철</span><a href="https://shimhuncheol.github.io/portfolio/video-school/">영상 문법 교실로 ↗</a></div>
  </div>
 </footer>
 
@@ -284,6 +288,7 @@ const T=[
  {ko:'프레임 드랍',en:'Frame Drop',c:5,t:772,s:['wing'],demo:'fdrop',d:'프레임을 일부러 떨어뜨리는 거예요. 1초에 30장 나오던 영상을 10장 정도로 줄이면 아날로그 느낌이 나요.',tip:'프레임은 1초에 보여 주는 그림 장수예요. 유튜브 영상은 보통 30프레임이에요.',p:'이 모션그래픽에 프레임 드랍을 걸어서 1초에 8프레임 정도로 끊기게 해 줘.'}
 ];
 
+const XC={11:[62,'스피드 램프'],14:[39,'슬로 줌 인'],15:[27,'사이드 트래킹'],16:[39,'슬로 줌 인'],17:[40,'크래시 줌'],18:[42,'돌리 줌'],21:[32,'휩 팬'],22:[58,'빈티지 시네 글래스']};
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const pad=n=>String(n).padStart(2,'0');
 
@@ -292,7 +297,7 @@ const SH=['기초','속도 조절','애니메이션 기법','카메라·컷','�
 document.getElementById('chs').innerHTML=CH.map((c,i)=>`<a href="#ch${c[0]}">${SH[i]} <span>${T.filter(x=>x.c===c[0]).length}</span></a>`).join('');
 let n=0;
 document.getElementById('main').innerHTML=CH.map(c=>`<section class="ch" id="ch${c[0]}"><div class="chh"><h2><span>${pad(c[0])}</span>${c[1]}</h2><p>${c[2]}</p></div><div class="grid">${
- T.filter(x=>x.c===c[0]).map(x=>{const i=T.indexOf(x)+1;return `<article class="card" data-i="${i-1}">
+ T.filter(x=>x.c===c[0]).map(x=>{const i=T.indexOf(x)+1;return `<article class="card" id="m-${pad(i)}" data-i="${i-1}">
   <div class="st" title="눌러서 멈춤 / 재생"></div>
   <div class="cb">
    <div class="hd"><div class="ttl"><p class="meta"><span class="no">${pad(i)}</span>${x.en}</p><h3>${x.ko}</h3></div>
@@ -301,7 +306,7 @@ document.getElementById('main').innerHTML=CH.map(c=>`<section class="ch" id="ch$
    ${x.chips?`<div class="chips">${x.chips.map(c=>`<span>${c}</span>`).join('')}</div>`:''}
    <p class="tip">${x.tip}</p>
    <div class="pr"><b>AI에게 이렇게 말해 보세요</b><p>${x.p}</p><button class="cp">복사</button></div>
-   <div class="lk">${x.s.map(k=>`<a class="og" href="${S[k][2]}" target="_blank" rel="noopener">원본 장면: ${S[k][0]} ↗</a>`).join('')}</div>
+   <div class="lk">${x.s.map(k=>`<a class="og" href="${S[k][2]}" target="_blank" rel="noopener">원본 장면: ${S[k][0]} ↗</a>`).join('')}${XC[i]?`<a class="og xc" href="https://shimhuncheol.github.io/portfolio/video-school/camera/#c-${pad(XC[i][0])}">카메라 ‘${XC[i][1]}’과 함께 보기 ↗</a>`:''}</div>
   </div></article>`}).join('')
 }</div></section>`).join('')+'<p class="none" id="none" hidden>찾는 용어가 없어요. 다른 말로 검색해 보세요.</p>';
 document.getElementById('srcs').innerHTML=Object.values(S).map(s=>`<li><a href="${s[2]}" target="_blank" rel="noopener">${s[0]}</a> · ${s[1]}</li>`).join('');
@@ -543,6 +548,7 @@ requestAnimationFrame(loop);
  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)ls.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-35% 0px -60% 0px'});
  document.querySelectorAll('.ch').forEach(c=>so.observe(c));}
 
+if(location.hash){const el=document.querySelector(location.hash);if(el)setTimeout(()=>el.scrollIntoView(),60)}
 /* search */
 const qi=document.getElementById('q');
 qi.addEventListener('input',()=>{const v=qi.value.trim().toLowerCase();let any=false;

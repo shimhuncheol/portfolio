@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영상 문법 교실</title>
+<meta name="claude:search" content="AI 영상을 만들기 전에 익히는 단어를 모은 학습 허브. 모션그래픽 용어 24개 방과 카메라 기법 81개 방으로 들어가고, 학습 순서와 두 방을 한 번에 찾는 통합 검색, 같은 아이디어를 다른 방에서 부르는 이름을 짝지어 보여 준다. 어두운 작품집 톤의 교육 자료 모음.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0E0F12;--s1:#16181D;--s2:#1D2026;--line:#2A2E37;--ink:#F3F2EF;--mute:#A9ACB5;--acc:#9DB1FF;--acc2:#FFB892;--stage:#101216}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{margin:0;letter-spacing:-.03em;font-weight:900;line-height:1.15}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+.sec{padding-block:clamp(40px,6vw,88px);border-top:1px solid var(--line)}
+.sec>.wrap>h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1}
+.sec>.wrap>h2 span{color:var(--acc2)}
+.sub{color:var(--mute);margin:10px 0 26px;max-width:42em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font:700 16px "Space Grotesk","Noto Sans KR",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 4px rgba(255,184,146,.18)}
+.toplink{text-decoration:none;font-size:14px;padding:9px 13px;border-radius:99px;border:1px solid var(--line)}
+.toplink:hover{background:var(--s2)}
+.hero{padding-block:clamp(28px,5vw,64px) clamp(36px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.role{font-size:15px;color:var(--mute);margin:0 0 18px}
+.hero h1{font-size:clamp(60px,10.5vw,140px);line-height:.92;letter-spacing:-.055em}
+.hero h1 span{color:var(--acc)}
+.state{font-size:clamp(18px,1.8vw,22px);line-height:1.5;font-weight:500;margin:0 0 24px;text-wrap:balance}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px}
+.num{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;text-decoration:none;transition:border-color .3s}
+.num:hover{border-color:#4a5163}
+.num b{display:block;font:700 clamp(24px,2.4vw,32px)/1 "Space Grotesk",sans-serif}
+.num b small{font-size:.55em;margin-left:2px;color:var(--mute);font-family:"Noto Sans KR",sans-serif}
+.num span{font-size:13px;color:var(--mute)}
+</style>
+<header class="top"><div class="wrap"><a class="brand" href="https://shimhuncheol.github.io/portfolio/"><i></i>SHIM HUNCHEOL</a><a class="toplink" href="https://shimhuncheol.github.io/portfolio/">작품집 ↗</a></div></header>
+<section class="wrap hero">
+ <div>
+  <p class="role">AI 영상 만들기 전에 익히는 단어들</p>
+  <h1>영상<br>문법 교실<span>.</span></h1>
+ </div>
+ <div>
+  <p class="state">“예쁘게 해 줘” 대신 이름으로 말하면 AI가 알아들어요. 움직임은 모션그래픽 용어로, 화면은 카메라 기법으로 익혀 보세요.</p>
+  <div class="nums">
+   <a class="num" href="https://shimhuncheol.github.io/portfolio/motion-terms/"><b>24<small>개</small></b><span>모션그래픽 용어</span></a>
+   <a class="num" href="https://shimhuncheol.github.io/portfolio/video-school/camera/"><b>81<small>개</small></b><span>카메라 기법</span></a>
+  </div>
+ </div>
+</section>
+
+<style>
+.rooms{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-bottom:clamp(40px,6vw,80px)}
+@media(min-width:860px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.room{background:var(--s1);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:border-color .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.room:hover{border-color:#4a5163;transform:translateY(-4px)}
+.cv{aspect-ratio:16/8;background:radial-gradient(circle at 50% 50%,#1f2330,var(--stage) 72%);position:relative;overflow:hidden}
+.cv svg{position:absolute;inset:0;width:100%;height:100%}
+.rb{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
+.rb .meta{margin:0;font-size:13px;color:var(--mute)}
+.rb .meta b{font:700 13px "Space Grotesk",sans-serif;color:var(--acc);margin-right:8px}
+.rb h3{font-size:clamp(24px,2.6vw,32px)}
+.rb p{margin:0;color:#c9cbd2;font-size:15px}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tl span{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--s2);color:var(--mute);border:1px solid var(--line)}
+.go{align-self:flex-start;margin-top:10px;display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px}
+.ball{offset-path:path('M60 150 C 190 150 210 50 340 50');animation:mv 3.2s cubic-bezier(.65,0,.35,1) infinite alternate}
+@keyframes mv{from{offset-distance:0%}to{offset-distance:100%}}
+.ph{animation:ph 3.2s linear infinite alternate}
+@keyframes ph{from{transform:translateX(0)}to{transform:translateX(280px)}}
+.orb{transform-origin:200px 100px;animation:orb 7s linear infinite}
+@keyframes orb{to{transform:rotate(360deg)}}
+</style>
+<section class="wrap rooms">
+ <a class="room" href="https://shimhuncheol.github.io/portfolio/motion-terms/">
+  <div class="cv"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+   <path d="M60 150 C 190 150 210 50 340 50" fill="none" stroke="#9DB1FF" stroke-width="4" stroke-linecap="round"/>
+   <rect x="52" y="142" width="16" height="16" fill="#9DB1FF" transform="rotate(45 60 150)"/><rect x="332" y="42" width="16" height="16" fill="#9DB1FF" transform="rotate(45 340 50)"/>
+   <line x1="60" y1="182" x2="340" y2="182" stroke="rgba(255,255,255,.15)" stroke-width="3" stroke-linecap="round"/>
+   <rect class="ph" x="59" y="172" width="3" height="20" rx="1.5" fill="#FFB892"/>
+   <circle class="ball" r="13" fill="#FFB892"/>
+  </svg></div>
+  <div class="rb"><p class="meta"><b>01</b>첫 번째 방</p><h3>모션그래픽 용어 24</h3><p>키프레임, 이징, 스태거, 패럴랙스, 모션 블러… 화면 속 요소가 어떻게 움직일지 정하는 단어예요. 용어마다 움직이는 데모와 실제 영화 장면이 있어요.</p>
+   <div class="tl"><span>기초</span><span>속도 조절</span><span>애니메이션 기법</span><span>카메라·컷</span><span>질감 효과</span></div><span class="go">들어가기 →</span></div>
+ </a>
+ <a class="room" href="https://shimhuncheol.github.io/portfolio/video-school/camera/">
+  <div class="cv"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+   <circle cx="200" cy="100" r="70" fill="none" stroke="rgba(157,177,255,.45)" stroke-width="2" stroke-dasharray="5 7"/>
+   <circle cx="200" cy="100" r="13" fill="#FFB892"/><line x1="200" y1="100" x2="200" y2="122" stroke="#FFB892" stroke-width="4" stroke-linecap="round"/>
+   <g class="orb"><path d="M200 170 L170 120 L230 120 Z" fill="rgba(157,177,255,.22)"/><rect x="191" y="164" width="18" height="12" rx="3" fill="#9DB1FF"/><path d="M194 164 h12 l2 -6 h-16z" fill="#9DB1FF"/></g>
+  </svg></div>
+  <div class="rb"><p class="meta"><b>02</b>두 번째 방</p><h3>카메라 기법 81</h3><p>샷 사이즈, 앵글, 달리와 크레인, 줌과 포커스, 렌즈, 액션 워킹까지. 화면과 위에서 본 카메라 경로를 함께 보고, 조립기로 카메라 프롬프트를 만들어요.</p>
+   <div class="tl"><span>샷 사이즈</span><span>앵글</span><span>이동</span><span>회전·높이</span><span>줌·포커스</span><span>렌즈</span><span>렌즈 효과</span><span>액션</span></div><span class="go">들어가기 →</span></div>
+ </a>
+</section>
+
+<style>
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:6px 16px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);font:700 22px "Space Grotesk",sans-serif;color:var(--acc)}
+.steps h3{font-size:18px;font-weight:700}
+.steps p{margin:2px 0 0;font-size:14.5px;color:#c9cbd2}
+.steps .lks{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.steps a{font-size:13px;text-decoration:none;padding:6px 12px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.steps a:hover{border-color:#4a5163}
+@media(max-width:700px){.steps li{grid-template-columns:2.6em minmax(0,1fr)}.steps .lks{grid-column:2;justify-content:flex-start}}
+</style>
+<section class="sec" id="path">
+ <div class="wrap">
+  <h2>이 순서로 <span>배워요</span></h2>
+  <p class="sub">처음이라면 위에서부터 차례로. 한 단계마다 데모를 보고 프롬프트를 하나씩 따라 써 보면 충분해요.</p>
+  <ol class="steps" id="steps"></ol>
+ </div>
+</section>
+
+<style>
+.sbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#q{flex:1 1 280px;max-width:520px;min-height:48px;font-size:16px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:var(--s1);color:var(--ink)}
+#q::placeholder{color:#6f7380}
+.sugg{display:flex;flex-wrap:wrap;gap:6px}
+.sugg button{font:500 13px "Noto Sans KR",sans-serif;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--s2);color:var(--ink);cursor:pointer}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px;margin-top:18px}
+.res a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;text-decoration:none;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:border-color .3s}
+.res a:hover{border-color:#4a5163}
+.res i{grid-row:span 2;font:700 12px "Space Grotesk",sans-serif;font-style:normal;padding:3px 8px;border-radius:99px;align-self:start}
+.res i.m{background:rgba(255,184,146,.15);color:var(--acc2)}
+.res i.c{background:rgba(157,177,255,.15);color:var(--acc)}
+.res b{font-size:15.5px}
+.res span{font-size:12.5px;color:var(--mute)}
+.cnt{margin:14px 0 0;font-size:13px;color:var(--mute)}
+</style>
+<section class="sec" id="search">
+ <div class="wrap">
+  <h2>두 방을 <span>한 번에 찾기</span></h2>
+  <p class="sub">한글이나 영어로 찾아보세요. 누르면 그 단어가 있는 자리로 바로 가요.</p>
+  <div class="sbox"><input id="q" type="search" placeholder="예: 줌, ease, 클로즈업, blur" aria-label="두 방 통합 검색"><div class="sugg" id="sugg"></div></div>
+  <p class="cnt" id="cnt"></p>
+  <div class="res" id="res"></div>
+ </div>
+</section>
+
+<style>
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
+.pair{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.pr2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.pr2 a{text-decoration:none;border-radius:12px;padding:10px 12px;border:1px solid var(--line);background:var(--s2);display:block}
+.pr2 a:hover{border-color:#4a5163}
+.pr2 small{display:block;font-size:11.5px}
+.pr2 .m small{color:var(--acc2)}.pr2 .c small{color:var(--acc)}
+.pr2 strong{font-size:15px}
+.pr2 em{font:700 16px "Space Grotesk",sans-serif;color:var(--mute);font-style:normal}
+.pair p{margin:0;font-size:14px;color:#c9cbd2}
+</style>
+<section class="sec" id="pairs">
+ <div class="wrap">
+  <h2>같은 생각, <span>다른 이름</span></h2>
+  <p class="sub">모션그래픽과 카메라는 같은 효과를 다른 이름으로 부르기도 해요. 짝을 알면 AI에게 더 정확하게 말할 수 있어요.</p>
+  <div class="pairs" id="pairsList"></div>
+ </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:32px 0 40px;font-size:13px;color:var(--mute)}
+footer .wrap{display:grid;gap:10px}
+footer h2{font-size:18px;color:var(--ink)}
+footer a{color:var(--ink)}
+.fb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+</style>
+<footer>
+ <div class="wrap">
+  <h2>출처</h2>
+  <p style="margin:0">모션그래픽 용어는 달비의 작업실 영상 「모션그래픽 용어 24개 정리」를, 카메라 기법은 AI 아스트라 영상 「카메라 프롬프트 81개」와 공유 자료의 이름과 순서를 따랐어요. 설명, 데모, 예시 프롬프트는 이 사이트에서 새로 만든 것이에요.</p>
+  <div class="fb"><span>© 심훈철</span><a href="https://shimhuncheol.github.io/portfolio/">작품집 보기 ↗</a></div>
+ </div>
+</footer>
+
+<script>
+{
+const MU='https://shimhuncheol.github.io/portfolio/motion-terms/',CU='https://shimhuncheol.github.io/portfolio/video-school/camera/';
+const pad=n=>String(n).padStart(2,'0');
+const M=[['키프레임','Keyframe'],['이징','Easing'],['미키 마우징','Mickey Mousing'],['더킹','Ducking'],['리니어','Linear'],['이즈 아웃','Ease Out'],['이즈 인','Ease In'],['이즈 인 아웃','Ease In-Out'],['스프링','Spring'],['바운스','Bounce'],['스피드 램프','Speed Ramp'],['애니메이션 12원칙',"Disney's 12 Principles"],['스태거 · 캐스케이드','Stagger · Cascade'],['켄 번스 효과','Ken Burns Effect'],['패럴랙스','Parallax'],['슬로 드리프트','Slow Drift'],['하드 컷','Hard Cut'],['돌리 줌','Dolly Zoom'],['매치 컷','Match Cut'],['타입라이터','Typewriter Effect'],['모션 블러','Motion Blur'],['비네팅','Vignetting'],['스톱모션','Stop Motion'],['프레임 드랍','Frame Drop']];
+const MC=['기초','기초','기초','기초','속도 조절','속도 조절','속도 조절','속도 조절','속도 조절','속도 조절','속도 조절','애니메이션 기법','애니메이션 기법','애니메이션 기법','애니메이션 기법','카메라·컷','카메라·컷','카메라·컷','카메라·컷','질감 효과','질감 효과','질감 효과','질감 효과','질감 효과'];
+const C=`익스트림 롱샷|Extreme Long Shot;롱샷|Long Shot;풀샷|Full Shot;미디엄 롱샷|Medium Long Shot;미디엄 샷|Medium Shot;미디엄 클로즈업|Medium Close-Up;클로즈업|Close-Up;빅 클로즈업|Big Close-Up;익스트림 클로즈업|Extreme Close-Up;리어 앵글|Rear Angle;로우 앵글|Low Angle;하이 앵글|High Angle;오버헤드|Overhead;더치 앵글|Dutch Angle;1인칭 시점|First-person POV;주관샷|Subjective Shot;고정샷|Locked-off Static Shot;달리 인|Dolly In;달리|Dolly;달리 아웃|Dolly Out;풀백 리빌|Pull-back Reveal;핸드헬드 푸시인|Handheld Push-in;핸드헬드|Handheld;핸드헬드 컴뱃 캠|Handheld Combat Cam;리버스 트래킹|Tracking Back;팔로우 샷|Follow Shot;사이드 트래킹|Side Tracking (Truck);스노리캠|SnorriCam;푸시 패스트|Push Past;러시안 암 트래킹|Russian Arm Tracking;팬|Pan;휩 팬|Whip Pan;틸트 업|Tilt Up;아크 샷|Arc Shot;헬릭스 오빗|Helix Orbit;크레인 업|Crane Up;크레인 업 아웃로|Crane-up Outro;드론 풀백|Drone Pull-back;슬로 줌 인|Slow Zoom In;크래시 줌|Crash Zoom;크래시 줌 · 액션|Crash Zoom (Action);돌리 줌|Dolly Zoom (Vertigo);랙 포커스|Rack Focus;14mm 초광각|14mm Ultra-wide;24mm 광각|24mm Wide;35mm 준광각|35mm;50mm 표준|50mm Standard;85mm 인물|85mm Portrait;135mm 망원|135mm Telephoto;200mm 초망원|200mm Super-telephoto;아나모픽|Anamorphic;구면 렌즈|Spherical;어안|Fisheye;틸트 시프트|Tilt-shift;매크로|Macro;프로브 렌즈|Probe Lens;스플릿 디옵터|Split Diopter;빈티지 시네 글래스|Vintage Cine Glass;망원 압축|Telephoto Compression;확대|Magnification;히어로 랜딩|Hero Landing;스피드 램프|Speed Ramp;임팩트 셰이크|Impact Shake;블래스트 푸시백|Blast Push-back;웨폰 캠|Weapon Cam;관통샷|Pass-through Shot;FPV 다이브|FPV Drone Dive;릴레이 원테이크|Relay One-take;360 히어로 서클|360° Hero Circle;워크어웨이 홀드|Walk-away Hold;인투 렌즈|Into the Lens;슬라이드 언더|Slide-under;카 롤 사이드 트랙|Car Roll Side Track;그래플 라이드|Grapple Ride;숄더 스왑|Shoulder Swap;블레이드 드로|Blade Draw;복도 사이드 스크롤|Corridor Side-scroll;월 슬램 푸시인|Wall Slam Push-in;리코셰 스로우|Ricochet Throw;글라스 버스트|Glass Burst;크랙 레이스|Crack Race`.split(';').map(s=>s.split('|'));
+const CC=n=>n<=9?'샷 사이즈':n<=16?'앵글·시점':n<=30?'무빙·이동':n<=38?'회전·높이':n<=43?'줌·포커스':n<=50?'렌즈':n<=60?'렌즈 효과':'액션 워킹';
+const IDX=[...M.map((m,i)=>({k:'m',n:i+1,ko:m[0],en:m[1],ch:MC[i],u:MU+'#m-'+pad(i+1)})),...C.map((c,i)=>({k:'c',n:i+1,ko:c[0],en:c[1],ch:CC(i+1),u:CU+'#c-'+pad(i+1)}))];
+
+/* steps */
+const ST=[
+ ['움직임의 기본 · 키프레임과 이징','점 두 개와 그 사이의 속도. 모든 움직임의 출발점이에요.',[['m',1],['m',2],['m',8]]],
+ ['화면 크기와 시선 · 샷 사이즈와 앵글','얼마나 가까이, 어디서 볼지 정하면 장면의 감정이 정해져요.',[['c',7],['c',11],['c',12]]],
+ ['카메라가 움직이기 · 달리, 팬, 크레인','다가가고, 돌고, 솟아오르는 기본 무빙을 익혀요.',[['c',18],['c',31],['c',36]]],
+ ['직접 써 보기 · 카메라 프롬프트 조립기','무빙·속도·프레이밍·엔드 네 칸을 채워 첫 프롬프트를 완성해요.',[['b',0]]],
+ ['맛 더하기 · 렌즈, 액션, 질감 효과','렌즈와 액션 워킹, 모션 블러와 비네팅으로 영화 같은 질감을 얹어요.',[['c',48],['c',61],['m',21]]]
+];
+const lk=(k,n)=>k==='b'?`<a href="${CU}#builder">조립기 열기 →</a>`:`<a href="${(k==='m'?MU+'#m-':CU+'#c-')+pad(n)}">${k==='m'?M[n-1][0]:C[n-1][0]}</a>`;
+document.getElementById('steps').innerHTML=ST.map(s=>`<li><div><h3>${s[0]}</h3><p>${s[1]}</p></div><div class="lks">${s[2].map(x=>lk(...x)).join('')}</div></li>`).join('');
+
+/* pairs */
+const PR=[
+ [18,42,'이름까지 같아요. 촬영에서는 카메라를 빼면서 줌인하고, 모션그래픽에서는 인물을 오려 배경만 키워 만들어요.'],
+ [11,62,'둘 다 결정적인 한 순간만 느려졌다가 다시 빨라져요. 영상 하나에 한 번이면 충분해요.'],
+ [17,40,'한순간에 확 커지며 시선을 붙잡아요. 하드 컷은 편집으로, 크래시 줌은 렌즈로 해요.'],
+ [16,39,'아주 천천히 다가가 정지 화면이 죽어 보이지 않게 해요. 켄 번스 효과도 같은 원리예요.'],
+ [15,27,'가까운 것은 빠르게, 먼 것은 느리게 흘러가면 입체감이 생겨요.'],
+ [21,32,'빠르게 움직이는 화면에 생기는 번짐이 속도감을 만들어요.'],
+ [22,58,'가장자리를 어둡고 부드럽게 눌러 시선을 가운데로 모으고 옛 필름 느낌을 줘요.']
+];
+document.getElementById('pairsList').innerHTML=PR.map(p=>`<div class="pair"><div class="pr2"><a class="m" href="${MU}#m-${pad(p[0])}"><small>모션그래픽 ${pad(p[0])}</small><strong>${M[p[0]-1][0]}</strong></a><em>=</em><a class="c" href="${CU}#c-${pad(p[1])}"><small>카메라 ${pad(p[1])}</small><strong>${C[p[1]-1][0]}</strong></a></div><p>${p[2]}</p></div>`).join('');
+
+/* search */
+const q=document.getElementById('q'),res=document.getElementById('res'),cnt=document.getElementById('cnt');
+document.getElementById('sugg').innerHTML=['이징','줌','클로즈업','앵글','blur','렌즈'].map(s=>`<button type="button">${s}</button>`).join('');
+document.querySelectorAll('#sugg button').forEach(b=>b.onclick=()=>{q.value=b.textContent;run()});
+function run(){const v=q.value.trim().toLowerCase();
+ if(!v){res.innerHTML='';cnt.textContent='두 방에 모두 105개의 단어가 있어요.';return}
+ const hit=IDX.filter(x=>(x.ko+' '+x.en+' '+x.ch).toLowerCase().includes(v));
+ cnt.textContent=hit.length?`${hit.length}개를 찾았어요.`:'찾는 단어가 없어요. 다른 말로 찾아보세요.';
+ res.innerHTML=hit.slice(0,30).map(x=>`<a href="${x.u}"><i class="${x.k}">${x.k==='m'?'모션':'카메라'} ${pad(x.n)}</i><b>${x.ko}</b><span>${x.en} · ${x.ch}</span></a>`).join('');
+}
+q.addEventListener('input',run);run();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

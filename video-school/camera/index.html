@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카메라 기법 81</title>
+<meta name="claude:search" content="AI 영상 초보자를 위한 카메라 기법 81개 시각 사전. 샷 사이즈, 앵글, 달리·팬·크레인 같은 카메라 무빙, 줌과 포커스, 렌즈와 렌즈 효과, 액션 카메라 워킹을 카드로 정리하고, 핵심 기법은 화면과 위에서 본 카메라 경로를 함께 움직여 보여 준다. 무빙·속도·프레이밍·멈출 곳을 골라 카메라 프롬프트를 만드는 조립기가 있다. 어두운 작품집 톤.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0E0F12;--s1:#16181D;--s2:#1D2026;--line:#2A2E37;--ink:#F3F2EF;--mute:#A9ACB5;--acc:#9DB1FF;--acc2:#FFB892;--stage:#101216}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{margin:0;letter-spacing:-.03em;font-weight:900;line-height:1.15}
+a{color:inherit}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;height:68px}
+.brand{font:700 16px "Space Grotesk","Noto Sans KR",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 4px rgba(255,184,146,.18)}
+.tnav{display:flex;gap:6px}
+.toplink{text-decoration:none;font-size:14px;padding:9px 13px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.toplink:hover{background:var(--s2)}
+.hero{padding-block:clamp(28px,5vw,64px) 0;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.role{font-size:15px;color:var(--mute);margin:0 0 18px}
+.hero h1{font-size:clamp(60px,10.5vw,140px);line-height:.92;letter-spacing:-.055em}
+.hero h1 span{color:var(--acc)}
+.state{font-size:clamp(18px,1.8vw,22px);line-height:1.5;font-weight:500;margin:0 0 24px;text-wrap:balance}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px}
+.num{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;text-decoration:none;transition:border-color .3s}
+a.num:hover{border-color:#4a5163}
+.num b{display:block;font:700 clamp(24px,2.4vw,32px)/1 "Space Grotesk",sans-serif}
+.num b small{font-size:.55em;margin-left:2px;color:var(--mute);font-family:"Noto Sans KR",sans-serif}
+.num span{font-size:13px;color:var(--mute)}
+.hv{margin-top:clamp(36px,5vw,64px);border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--stage);position:relative;aspect-ratio:21/9;min-height:220px}
+.hv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hv .chip{position:absolute;right:14px;top:12px;font-size:13px;background:rgba(14,15,18,.75);padding:4px 12px;border-radius:99px;color:var(--ink)}
+</style>
+<header class="top"><div class="wrap"><a class="brand" href="https://shimhuncheol.github.io/portfolio/"><i></i>SHIM HUNCHEOL</a><nav class="tnav"><a class="toplink" href="https://shimhuncheol.github.io/portfolio/video-school/">영상 문법 교실</a><a class="toplink" href="https://shimhuncheol.github.io/portfolio/">작품집 ↗</a></nav></div></header>
+<section class="wrap">
+ <div class="hero">
+  <div>
+   <p class="role">영상 문법 교실 · 두 번째 방</p>
+   <h1>카메라<br>기법 81<span>.</span></h1>
+  </div>
+  <div>
+   <p class="state">카메라가 어디서, 어떻게 움직이느냐가 감정을 만들어요. 화면과 위에서 본 카메라 경로를 함께 보고, 이름으로 AI에게 지시하세요.</p>
+   <div class="nums">
+    <a class="num" href="#ch1"><b>81<small>개</small></b><span>기법 · 8개 장</span></a>
+    <a class="num" href="#builder"><b>4<small>칸</small></b><span>프롬프트 조립기</span></a>
+   </div>
+  </div>
+ </div>
+ <div class="hv"><canvas id="hero" aria-label="카메라가 인물 주위를 도는 장면과 위에서 본 카메라 경로"></canvas><span class="chip" id="heroLb">아크 샷</span></div>
+</section>
+
+<style>
+.tabs{background:rgba(14,15,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);margin-top:clamp(40px,5vw,72px);z-index:5}
+@media(min-width:900px){.tabs{position:sticky;top:0}}
+.tabs .wrap{display:flex;align-items:center;gap:12px 16px;min-height:72px;flex-wrap:wrap;padding-block:12px}
+.tabs h2{font-size:24px;margin-right:auto}
+#chs{display:flex;gap:6px;overflow-x:auto;background:var(--s1);border:1px solid var(--line);border-radius:99px;padding:4px;max-width:100%;scrollbar-width:none}
+#chs a{flex:none;font:500 14px "Noto Sans KR",sans-serif;min-height:40px;padding:0 13px;border-radius:99px;color:var(--mute);text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+#chs a span{font:500 12px "Space Grotesk",sans-serif;opacity:.8}
+#chs a:hover{color:var(--ink)}
+#chs a.on{background:var(--ink);color:var(--bg)}
+#q{flex:1 1 200px;max-width:300px;min-height:44px;font-size:16px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--s1);color:var(--ink)}
+#q::placeholder{color:#6f7380}
+</style>
+<nav class="tabs" aria-label="장 이동과 검색">
+ <div class="wrap">
+  <h2>기법</h2>
+  <div id="chs"></div>
+  <input id="q" type="search" placeholder="기법 검색 (예: 달리, zoom)" aria-label="기법 검색">
+ </div>
+</nav>
+
+<style>
+main{padding:8px 0 20px}
+.ch{padding-top:44px}
+.chh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:18px}
+.chh h2{font-size:clamp(26px,3.4vw,36px)}
+.chh h2 span{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--acc);margin-right:6px}
+.chh p{margin:0;color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.card:hover{border-color:#4a5163;transform:translateY(-4px)}
+.st{position:relative;aspect-ratio:16/9;background:var(--stage);cursor:pointer}
+.st canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.st .chip{position:absolute;right:10px;top:10px;font-size:12px;background:rgba(14,15,18,.75);padding:3px 10px;border-radius:99px;color:var(--ink);pointer-events:none}
+.cb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.hd{display:flex;gap:12px;align-items:flex-start}
+.hd .ttl{flex:1}
+.meta{margin:0;font-size:13px;color:var(--mute)}
+.no{font:700 13px "Space Grotesk",sans-serif;color:var(--acc);margin-right:8px}
+.hd h3{font-size:21px;font-weight:700;line-height:1.3;margin-top:2px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.rp,.cp,.tb{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--s2);color:var(--ink);font-size:13px}
+.rp:hover,.cp:hover,.tb:hover{border-color:#4a5163}
+.ds{margin:0;font-size:14.5px;color:#c9cbd2}
+.use{margin:0;font-size:13.5px;color:var(--mute)}
+.use b{color:var(--acc2);font-weight:500;margin-right:6px}
+.pr{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start}
+.pr b{font-size:12px;color:var(--acc2);font-weight:500;grid-column:1/-1}
+.pr p{margin:0;font:14px/1.5 "Space Grotesk","Noto Sans KR",sans-serif;color:#dcdde2}
+.lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.lk a,.lk button{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;font-size:13px;text-decoration:none;font-weight:500;border:1px solid var(--line);background:none;color:#c9cbd2}
+.lk a:hover,.lk button:hover{border-color:#4a5163;color:var(--ink)}
+.more{margin-top:16px;background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:6px 18px}
+.more h4{margin:12px 0 4px;font-size:14px;color:var(--mute);font-weight:500}
+.mi{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.mi:first-of-type{border-top:0}
+.mi .n{font:700 13px "Space Grotesk",sans-serif;color:var(--acc)}
+.mi strong{font-size:16px;font-weight:700}
+.mi em{font-style:normal;font-size:13px;color:var(--mute);margin-left:6px}
+.mi p{margin:2px 0 0;font-size:14px;color:#c9cbd2}
+.mi .x{display:block;margin-top:4px;font-size:12.5px;color:var(--acc)}
+.mi .tb{min-height:34px;font-size:12.5px}
+@media(max-width:600px){.mi{grid-template-columns:2.6em minmax(0,1fr)}.mi .tb{grid-column:2;justify-self:start}}
+.none{padding:40px 0;color:var(--mute);text-align:center}
+.xl{font-size:12.5px;color:var(--acc);text-decoration:none}
+.xl:hover{text-decoration:underline}
+</style>
+<main class="wrap" id="main"></main>
+
+<style>
+.bld{border-top:1px solid var(--line);padding-block:clamp(40px,6vw,80px)}
+.bld .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:960px){.bld .wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.bld h2{font-size:clamp(30px,4vw,46px);line-height:1.08}
+.bld h2 span{color:var(--acc2)}
+.lead{color:#c9cbd2;margin:14px 0 22px;max-width:40em}
+.fs{display:grid;gap:12px}
+.fl{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.fl i{font:700 18px "Space Grotesk",sans-serif;color:var(--acc);font-style:normal;text-align:center}
+.fl label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.fl select,.fl input,.fl textarea{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink)}
+.fl textarea{min-height:78px;resize:vertical}
+.out{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px;align-self:start}
+@media(min-width:960px){.out{position:sticky;top:96px}}
+.out h3{font-size:18px;font-weight:700}
+.out pre{margin:0;white-space:pre-wrap;font:14.5px/1.6 "Space Grotesk","Noto Sans KR",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;color:#e6e7ea}
+.out pre b{color:var(--acc);font-weight:700}
+.out pre u{color:var(--acc2);text-decoration:none;font-weight:700}
+.ko{margin:0;font-size:14px;color:var(--mute)}
+.chk{display:flex;flex-wrap:wrap;gap:6px}
+.chk span{font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.chk span.ok{border-color:rgba(157,177,255,.5);color:var(--acc)}
+.chk span.no{border-color:rgba(255,184,146,.6);color:var(--acc2)}
+.big{min-height:46px;border-radius:99px;border:0;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px}
+.rules{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.rules li{font-size:14px;color:#c9cbd2;padding:10px 12px;border-radius:12px;background:var(--s2);border:1px solid var(--line)}
+.rules b{color:var(--ink)}
+</style>
+<section class="bld" id="builder">
+ <div class="wrap">
+  <div>
+   <h2>카메라 프롬프트<br><span>조립기</span></h2>
+   <p class="lead">카메라 지시는 네 칸을 채우면 끝까지 통제돼요. 무엇을 하는지(무빙), 얼마나 빠른지(속도), 움직이는 동안 무엇을 지키는지(프레이밍), 어디서 멈추는지(엔드). 장면 묘사는 따로 써 두면 카메라 문장만 다른 장면에 재사용할 수 있어요.</p>
+   <div class="fs">
+    <div class="fl"><i>1</i><div><label for="bm">무빙 · 카메라가 무엇을 하나요?</label><select id="bm"></select></div></div>
+    <div class="fl"><i>2</i><div><label for="bs">속도 · 얼마나 빠르게?</label><select id="bs"></select></div></div>
+    <div class="fl"><i>3</i><div><label for="bf">프레이밍 · 움직이는 동안 무엇을 지키나요?</label><select id="bf"></select></div></div>
+    <div class="fl"><i>4</i><div><label for="be">엔드 · 어디서 멈추나요?</label><select id="be"></select><input id="bec" type="text" placeholder="예: end on her hand opening the door" aria-label="멈출 곳 직접 쓰기" hidden></div></div>
+    <div class="fl"><i>+</i><div><label for="bsc">장면 묘사 (카메라와 따로)</label><textarea id="bsc" placeholder="예: A girl in a yellow raincoat walks down a rainy night alley lit by neon signs."></textarea></div></div>
+   </div>
+  </div>
+  <div class="out" aria-live="polite">
+   <h3>완성된 프롬프트</h3>
+   <pre id="out"></pre>
+   <p class="ko" id="outKo"></p>
+   <div class="chk" id="chk"></div>
+   <button class="big" id="copy">프롬프트 복사</button>
+   <ul class="rules">
+    <li><b>엔드를 빼먹지 마세요.</b> 멈출 곳이 없으면 마지막 1초가 어정쩡하게 끝나요.</li>
+    <li><b>카메라와 장면은 따로.</b> 첫 프레임만 바꿔 끼우면 같은 카메라를 계속 쓸 수 있어요.</li>
+    <li><b>한 컷에 무빙 하나.</b> 돌면서 줌인하고 올라가기까지 시키면 카메라가 갈 곳을 잃고 떨기만 해요.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:32px 0 40px;font-size:13px;color:var(--mute)}
+footer .wrap{display:grid;gap:12px}
+footer h2{font-size:18px;color:var(--ink)}
+footer a{color:var(--ink)}
+.fb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+</style>
+<footer>
+ <div class="wrap">
+  <h2>출처</h2>
+  <p style="margin:0">기법 81개의 이름과 순서는 AI 아스트라 영상 「AI 영상 퀄리티 3배 올려줌 · 카메라 프롬프트 81개 무료 공유」와 함께 공유된 정리 자료를 따랐어요. 설명, 예시 프롬프트, 데모 장면은 이 페이지에서 새로 쓰고 그린 것이에요.</p>
+  <div class="fb"><span>© 심훈철</span><a href="https://shimhuncheol.github.io/portfolio/video-school/">영상 문법 교실로 ↗</a></div>
+ </div>
+</footer>
+
+<script>
+{
+/* ---------- data ---------- */
+const MT='https://shimhuncheol.github.io/portfolio/motion-terms/';
+const CH=[
+ [1,'샷 사이즈','기법',`인물을 어디서 자르느냐가 거리감과 감정을 정해요.`,'샷 사이즈'],
+ [2,'앵글 · 시점','',`카메라가 어디서 보느냐가 인물의 힘과 관객의 자리를 정해요.`,'앵글'],
+ [3,'카메라 무빙 — 이동','',`다가가면 긴장, 멀어지면 고립, 옆으로 흐르면 리듬이 생겨요.`,'이동'],
+ [4,'카메라 무빙 — 회전 · 높이','',`제자리에서 돌거나 높이를 바꾸면 보이는 세상의 크기가 달라져요.`,'회전·높이'],
+ [5,'카메라 무빙 — 줌 · 포커스','',`몸은 그대로, 렌즈만 움직여도 압박감과 시선이 바뀌어요.`,'줌·포커스'],
+ [6,'렌즈','',`같은 크기로 찍어도 렌즈가 바뀌면 배경의 거리감과 얼굴 비율이 바뀌어요.`,'렌즈'],
+ [7,'렌즈 효과','',`렌즈의 성격이 곧 화면의 질감이에요.`,'렌즈 효과'],
+ [8,'액션 카메라 워킹','',`이름 하나가 카메라 지시 네 줄을 대신해요.`,'액션']
+];
+/* n, chapter, ko, en, demo?, desc, use, prompt, cross(motion no) */
+const T=[
+ [1,1,'익스트림 롱샷','Extreme Long Shot',1,'사람이 점처럼 보일 만큼 멀리서 찍어, 장소 자체가 주인공이 되는 화면이에요.','첫 장면이나 마지막 장면에서 ‘어디인지, 얼마나 큰지’를 먼저 보여 줄 때','Extreme long shot, static camera, keep the tiny figure centered in the vast landscape, hold the frame until the end.'],
+ [2,1,'롱샷','Long Shot',1,'전신이 작게 보이고 주변 공간이 넉넉해요. 흔히 ‘설정샷’이라 부르는 화면이에요.','인물이 어떤 장소에 있는지 설명할 때','Long shot, slow drift forward, keep her full figure small with plenty of space around her, end as she starts to walk.'],
+ [3,1,'풀샷','Full Shot',1,'머리부터 발끝까지 화면 높이에 딱 맞게 담아요. 옷차림과 몸짓 전체가 보여요.','춤이나 액션 동작을 시작할 때','Full shot, smooth and steady, keep her whole body from head to toe in frame, end as she strikes her pose.'],
+ [4,1,'미디엄 롱샷','Medium Long Shot',0,'무릎 위로 잘라요. ‘카우보이 샷’이라고도 하며 자세와 바로 옆 공간까지 보여요.','두 사람이 서서 대화할 때'],
+ [5,1,'미디엄 샷','Medium Shot',1,'허리 위로 잘라요. 표정과 손짓이 함께 보이는 대화 장면의 기본값이에요.','무엇을 고를지 모르겠을 때 일단 여기서 시작','Medium shot from the waist up, gentle handheld, keep her at eye level, end as she finishes her sentence.'],
+ [6,1,'미디엄 클로즈업','Medium Close-Up',0,'가슴 위로 잘라요. 뉴스와 인터뷰의 표준 화면이에요.','표정과 손짓을 동시에 읽히고 싶을 때'],
+ [7,1,'클로즈업','Close-Up',1,'얼굴이 화면 대부분을 채워요. 감정을 전하는 주력 화면이에요.','인물의 감정을 또렷하게 보여 줄 때','Close-up on her face, very slow push in, keep her eyes on the upper third, end when a tear forms.'],
+ [8,1,'빅 클로즈업','Big Close-Up',0,'이마부터 턱까지, 얼굴이 화면 밖으로 넘쳐요.','감정이 최고조에 이를 때'],
+ [9,1,'익스트림 클로즈업','Extreme Close-Up',1,'눈이나 입술 하나만 화면을 꽉 채워요. 디테일과 긴장의 정점이에요.','결정적인 감정이나 단서를 보여 줄 때','Extreme close-up of one eye, static, keep the iris centered, end on the pupil widening.'],
+ [10,2,'리어 앵글','Rear Angle',0,'인물 바로 뒤에서 뒷모습과 인물이 바라보는 것을 함께 담아요. 표정을 숨겨 관객이 감정을 상상하게 해요.','울음을 참는 장면처럼 감정을 조용히 보여 줄 때'],
+ [11,2,'로우 앵글','Low Angle',1,'아래에서 올려다봐요. 인물이 크고 강해 보여요.','영웅의 등장, 위압감을 줄 때','Low angle from knee height looking up, slow push in, keep her towering against the sky, end on her face against the clouds.'],
+ [12,2,'하이 앵글','High Angle',1,'위에서 내려다봐요. 인물이 작고 약해 보여요.','무력감, 외로움, 감시당하는 느낌을 줄 때','High angle looking down from above, slow and steady, keep him small in the lower part of the frame, end as he looks up.'],
+ [13,2,'오버헤드','Overhead (Top-down)',1,'바로 위에서 수직으로 내려다봐요. 장면이 평면 도형처럼 보여요.','상황을 한 컷으로 요약하거나 운명적인 시선을 줄 때','Overhead top-down shot, slow rotation, keep her at the exact center of the frame, end after a quarter turn.'],
+ [14,2,'더치 앵글','Dutch Angle',1,'수평선을 15~25° 기울여요. 인물은 멀쩡한데 세상이 삐뚤어져 보여요.','불안, 뒤틀린 심리를 보여 줄 때. 길게 쓰면 관객이 피곤해져요','Dutch angle tilted about 20 degrees, static, keep the horizon diagonal, end on her uneasy glance.'],
+ [15,2,'1인칭 시점','First-person POV',1,'카메라가 인물의 눈이 돼요. 손이 화면 아래에 보이고 걸음마다 흔들려요.','관객을 인물 안에 넣고 싶을 때','First-person POV walking forward, natural pace with head bob, keep both hands visible at the bottom of the frame, end at the person waiting ahead.'],
+ [16,2,'주관샷','Subjective Shot (POV)',0,'인물의 시선이 움직이는 대로 카메라도 따라 움직여요.','인물이 무엇을 보고 있는지 그대로 느끼게 할 때'],
+ [17,3,'고정샷','Locked-off Static Shot',1,'카메라는 전혀 움직이지 않고 인물만 움직여요. 움직이지 않는 것도 하나의 선택이에요.','대사가 중요할 때. 카메라가 움직이면 관객의 주의가 카메라로 가요','Locked-off static shot, no camera movement, keep the frame steady as she walks across, end when she exits frame right.'],
+ [18,3,'달리 인','Dolly In',1,'카메라 자체가 레일을 타고 인물에게 다가가요. 줌과 달리 원근이 함께 변해요.','인물이 무언가를 깨닫는 순간','Dolly in, slow and steady, keep her centered at eye level, end on a close-up of her face.'],
+ [19,3,'달리','Dolly',0,'레일 위에서 흔들림 없이 일정한 속도로 앞뒤로 미끄러져요.','천천히 조여 오는 긴장을 만들 때'],
+ [20,3,'달리 아웃','Dolly Out',1,'인물에게서 뒤로 멀어지며 주변을 점점 드러내요.','혼자 남겨진 인물, 이별 직후','Dolly out, slow, keep her small and centered, end on a wide shot with empty space around her.'],
+ [21,3,'풀백 리빌','Pull-back Reveal',1,'가까운 디테일에서 시작해 뒤로 빠지며 숨어 있던 상황을 공개해요.','반전을 보여 줄 때 가장 효과적','Pull-back reveal starting tight on her face, steady pace, keep her centered, end on a wide shot revealing the crowd around her.'],
+ [22,3,'핸드헬드 푸시인','Handheld Push-in',0,'손에 든 카메라가 흔들리며 다가가요.','다툼, 추궁처럼 숨 가쁜 장면'],
+ [23,3,'핸드헬드','Handheld',1,'사람이 손으로 든 듯 미세하게 흔들려요. 현장감과 다큐 느낌이 살아요.','리얼리티를 살리고 ‘AI 티’를 줄이고 싶을 때','Handheld camera with subtle breathing shake, keep her face on the left third, end as she turns toward the camera.'],
+ [24,3,'핸드헬드 컴뱃 캠','Handheld Combat Cam',0,'싸움 한복판에 붙어 타격 한 번마다 흔들리고 다시 프레임을 잡아요.','좁은 공간의 난투, 주인공이 밀리는 구간'],
+ [25,3,'리버스 트래킹','Tracking Back',0,'걸어오는 인물 앞에서 같은 속도로 뒷걸음질치며 얼굴을 계속 담아요.','걸으면서 대화하는 장면'],
+ [26,3,'팔로우 샷','Follow Shot',1,'인물 뒤를 같은 거리로 따라가요. 관객이 인물 바로 뒤에 서게 돼요.','이동, 추격처럼 몰입이 필요한 장면','Follow shot from behind at shoulder height, walking pace, keep the same distance to her back, end as she stops at the gate.'],
+ [27,3,'사이드 트래킹','Side Tracking (Truck)',1,'인물과 나란히 옆으로 이동해요. 옆모습은 그대로, 앞뒤 배경이 다른 속도로 흘러가요.','이동의 리듬을 보여 줄 때','Side tracking shot moving parallel to her, steady walking speed, keep her in profile at the center, end when she stops and turns.',15],
+ [28,3,'스노리캠','SnorriCam',0,'카메라를 인물 몸에 고정해요. 얼굴은 화면에 붙어 있고 배경만 출렁여요.','정신이 무너지는 장면'],
+ [29,3,'푸시 패스트','Push Past',0,'문이나 벽 모서리 같은 전경을 스치고 지나 안쪽 공간으로 들어가요.','편집 없이 카메라로 장면을 넘길 때'],
+ [30,3,'러시안 암 트래킹','Russian Arm Tracking',0,'차에 단 크레인 암이 달리는 차 주위를 돌며 하늘에서 바퀴, 운전석까지 한 번에 이어 가요.','카체이스 오프닝, 주인공 차의 첫 등장'],
+ [31,4,'팬','Pan',1,'카메라 위치는 그대로 두고 고개만 좌우로 돌려요.','공간을 설명하거나 시선을 옮길 때','Pan from left to right, slow and smooth, keep the horizon level, end framing her standing in the square.'],
+ [32,4,'휩 팬','Whip Pan',1,'휙 빠르게 돌려 화면이 번지다가 다음 대상에 착지해요.','컷 없이 장면을 잇거나, 인물이 무언가 눈치채는 순간','Whip pan, a sudden snap to the right with heavy motion blur, keep the horizon level, end landing on the second character.',21],
+ [33,4,'틸트 업','Tilt Up',1,'제자리에서 아래에서 위로 고개를 들어요. 발끝부터 드러내 위압감을 줘요.','인물이나 건물의 크기, 상황을 드러낼 때','Tilt up from her boots to her face, slow, keep her centered horizontally, end on the sky above her head.'],
+ [34,4,'아크 샷','Arc Shot',1,'인물을 중심에 두고 반원을 그리며 돌아요. 배경이 회전하며 인물이 입체적으로 보여요.','인물의 첫 등장, 공간을 한 번에 보여 줄 때','Arc shot, a smooth half orbit around her, keep her centered as the background rotates, end on her profile.'],
+ [35,4,'헬릭스 오빗','Helix Orbit',0,'인물 주위를 나선으로 돌면서 동시에 올라가요.','가장 입체적인 장면이 필요할 때'],
+ [36,4,'크레인 업','Crane Up',1,'카메라 자체가 수직으로 솟아오르며 넓은 장면을 드러내요.','엔딩 컷, 장면 전환','Crane up from eye level, slow rise, keep her at the center of the frame, end high above the square.'],
+ [37,4,'크레인 업 아웃로','Crane-up Outro',0,'주인공 클로즈업에서 시작해 하늘 높이 솟으며 전체 상황을 보여 주고 끝맺어요.','한 화를 끝내는 마지막 컷'],
+ [38,4,'드론 풀백','Drone Pull-back',1,'뒤로, 위로 동시에 빠져요. 크레인 업이 높이를 보여 준다면 드론 풀백은 규모를 보여 줘요.','엔딩 컷의 정석','Drone pull-back flying backward and upward, smooth and steady, keep her at the center as she shrinks, end on the whole city.'],
+ [39,5,'슬로 줌 인','Slow Zoom In',1,'카메라는 그대로, 렌즈만 천천히 당겨요. 공간이 눌리며 조용한 압박감이 생겨요.','조용히 긴장을 쌓을 때','Slow zoom in, the camera stays put, very gradual, keep her centered, end on a medium close-up.',16],
+ [40,5,'크래시 줌','Crash Zoom',1,'순식간에 확 당기는 줌이에요.','반전, 코믹한 리액션, 긴박한 순간','Crash zoom, a sudden snap zoom in half a second, keep her eyes centered, end on an extreme close-up of her shocked face.',17],
+ [41,5,'크래시 줌 · 액션','Crash Zoom (Action)',0,'달리던 인물에서 골목 깊숙한 대상까지 0.5초 만에 꽂히는 액션용 줌이에요.','짧은 시간에 강한 정보를 줄 때'],
+ [42,5,'돌리 줌','Dolly Zoom (Vertigo)',1,'카메라는 뒤로 빠지는데 렌즈는 동시에 줌인해요. 인물 크기는 그대로, 배경만 쭉 늘어나며 뒤틀려요.','충격을 받아 발밑이 꺼지는 듯한 순간. 히치콕의 현기증으로 유명해요','Dolly zoom, the camera pulls back while zooming in, steady, keep her face the same size, end when the background has stretched behind her.',18],
+ [43,5,'랙 포커스','Rack Focus',1,'카메라는 그대로, 초점만 앞에서 뒤로 넘어가요. 관객의 시선을 강제로 옮겨요.','숨어 있던 정보를 공개할 때','Rack focus from the flower in the foreground to her face behind, slow, keep the frame locked, end with her sharp and the flower soft.'],
+ [44,6,'14mm 초광각','14mm Ultra-wide',1,'화각이 100°를 넘어 좁은 공간도 넓게 담아요. 가장자리가 늘어나고 원근이 과장돼요.','거대한 공간, 불안한 심리. 너무 가까우면 얼굴이 과장돼요','14mm ultra-wide lens, slow push in, keep her close to the lens in the center, end with the space stretching around her.'],
+ [45,6,'24mm 광각','24mm Wide',0,'인물과 공간을 함께 담고 앞뒤 원근이 깊어요.','장면을 여는 설정샷. 첫 컷이 밋밋할 때'],
+ [46,6,'35mm 준광각','35mm',1,'사람 눈과 비슷한 시야라 인물과 배경이 균형 있게 담겨요.','어떤 렌즈를 쓸지 모르겠을 때 기본값','35mm lens, slow dolly in, keep her and the street balanced in frame, end on a medium shot.'],
+ [47,6,'50mm 표준','50mm Standard',0,'왜곡이 가장 적은 정직한 화각이에요.','두 사람 이상의 투샷, 그룹샷'],
+ [48,6,'85mm 인물','85mm Portrait',1,'얼굴 비율이 자연스럽고 배경이 부드럽게 흐려져요.','감정을 담는 클로즈업','85mm portrait lens, shallow depth of field, slow push in, keep her eyes sharp and the lights behind soft, end on a close-up.'],
+ [49,6,'135mm 망원','135mm Telephoto',0,'배경이 압축되고 거의 다 흐려져 인물이 떨어져 보여요.','멀리서 몰래 지켜보는 시선'],
+ [50,6,'200mm 초망원','200mm Super-telephoto',1,'공간이 납작하게 눌려 먼 건물이 인물 바로 뒤에 붙어 보여요.','군중 속 고립, 엿보는 거리감','200mm super-telephoto from far away, static, keep her isolated with the buildings compressed right behind her, end as she looks back.'],
+ [51,7,'아나모픽','Anamorphic',1,'가로로 길게 뻗는 렌즈 플레어, 세로로 긴 타원 보케, 넓은 와이드스크린이 특징이에요.','블록버스터, SF처럼 와이드한 영화 느낌','Anamorphic lens, slow push in, keep her centered in the widescreen frame with oval bokeh behind, end on a horizontal blue flare.'],
+ [52,7,'구면 렌즈','Spherical',0,'우리가 흔히 쓰는 원형 렌즈예요. 왜곡이 적고 보케가 동그래서 깔끔해요.','드라마, 광고처럼 현대적인 화면'],
+ [53,7,'어안','Fisheye',1,'180°에 가까운 시야로 직선이 둥글게 휘어요.','뮤직비디오, 꿈이나 환각 장면. 감정 장면에는 피하세요','Fisheye lens, close and low, slow orbit, keep her face in the bulging center, end as the skyline curves around her.'],
+ [54,7,'틸트 시프트','Tilt-shift',1,'초점면을 기울여 화면 일부만 선명하게 남겨요. 실제 도시가 미니어처처럼 보여요.','도시 풍경 인서트, 동화 같은 오프닝','Tilt-shift miniature look from high above, slow pan, keep the middle band sharp and the top and bottom blurred, end on the tiny town square.'],
+ [55,7,'매크로','Macro',0,'아주 가까이 붙어 피부결, 눈물, 물방울 같은 질감까지 담아요.','대사 없이 감정의 디테일을 보여 줄 때'],
+ [56,7,'프로브 렌즈','Probe Lens',0,'가늘고 긴 렌즈로 사물 사이를 파고들며 벌레 같은 낯선 시선을 만들어요.','음식, 제품 광고'],
+ [57,7,'스플릿 디옵터','Split Diopter',1,'화면 반은 가까운 인물, 반은 먼 인물. 원래는 함께 선명할 수 없는 둘을 동시에 선명하게 잡아요.','두 사람의 긴장 관계. 1970~80년대 스릴러에 많이 쓰였어요','Split diopter, static, keep the near face on the left and the distant figure on the right both in sharp focus, end as they lock eyes.'],
+ [58,7,'빈티지 시네 글래스','Vintage Cine Glass',0,'대비가 낮고 하이라이트가 부드럽게 번지는 오래된 렌즈 질감이에요.','시대극, 회상 장면',null,22],
+ [59,7,'망원 압축','Telephoto Compression',0,'먼 해나 달, 도시를 인물 뒤로 거대하게 끌어당겨요.','석양 앞 실루엣처럼 배경이 주인공일 때'],
+ [60,7,'확대','Magnification',0,'반지, 문고리 잡은 손처럼 단서 하나를 화면 가득 채워요.','추리물이나 복수극의 복선'],
+ [61,8,'히어로 랜딩','Hero Landing',1,'지면 높이의 로우 앵글에 카메라를 고정하고, 인물이 위에서 떨어져 화면 안으로 착지해요. 카메라는 따라가지 않아요.','주인공의 등장. 착지하는 순간 카메라가 한 번 튀면 무게가 실려요','Hero landing, ground-level low angle locked off, she drops into frame and lands in a three-point stance, end as the ground cracks and the camera jolts once.'],
+ [62,8,'스피드 램프','Speed Ramp',1,'정상 속도로 가다가 결정적인 한 순간만 슬로모션, 다시 정상 속도로 돌아와요.','타격하는 그 한 번. 느려지는 지점은 딱 한 곳이어야 해요','Speed ramp, normal speed then slow motion at the moment of the kick, then snap back to normal, keep him in a wide shot, end as he lands past the fountain.',11],
+ [63,8,'임팩트 셰이크','Impact Shake',1,'쿵 하는 순간 화면이 튀었다가 가라앉아요. 계속 흔들리면 실패예요.','거대한 존재의 발걸음, 강한 타격','Impact shake, static camera that jolts on each giant footstep and settles, keep the golem centered, end on the last heavy step.'],
+ [64,8,'블래스트 푸시백','Blast Push-back',0,'폭발 충격파에 카메라도 함께 뒤로 밀려나요. 관객이 충격을 직접 맞게 돼요.','충격파, 마법 공격'],
+ [65,8,'웨폰 캠','Weapon Cam',0,'카메라를 화살 같은 무기에 붙여 함께 날아가요. 무기는 고정, 세상이 휘돌아요.','화살이 날아가 꽂히는 순간'],
+ [66,8,'관통샷','Pass-through Shot',0,'빨랫줄 시트, 창문, 난간 사이를 뚫고 지나가는 원테이크예요.','파쿠르, 추격 원테이크'],
+ [67,8,'FPV 다이브','FPV Drone Dive',0,'레이싱 드론이 낮게 날다 수직으로 급강하해요. 각도를 꺾는 순간을 따로 적어 줘야 해요.','폭포, 절벽을 넘는 장면'],
+ [68,8,'릴레이 원테이크','Relay One-take',0,'컷 없이 카메라가 인물에서 인물로 바통을 넘기듯 이어 가요. 숙이거나 메치는 동작이 넘기는 계기예요.','여러 명이 얽힌 격투'],
+ [69,8,'360 히어로 서클','360° Hero Circle',1,'주인공 주위를 한 바퀴 완전히 돌아요. 도는 동안 무언가가 바뀌어야 지루하지 않아요.','결전 직전, 등을 맞댄 두 주인공','360-degree hero circle, one full orbit at steady speed, keep both fighters centered back to back, end facing the charging enemies.'],
+ [70,8,'워크어웨이 홀드','Walk-away Hold',0,'폭발을 등지고 걸어오는 인물을 같은 거리로 뒷걸음질치며 버텨요. 인물은 돌아보지 않아요.','엔딩 직전 카타르시스'],
+ [71,8,'인투 렌즈','Into the Lens',1,'창끝 같은 공격이 렌즈를 향해 곧장 찔러 들어와 화면을 채워요. 관객이 직접 공격받는 느낌이에요.','일대일 대결의 첫 공격','Into the lens, static camera at eye level, the spear tip thrusts straight at the lens and fills the frame, end as she sidesteps.'],
+ [72,8,'슬라이드 언더','Slide-under',0,'닫히는 셔터 밑으로 미끄러지는 인물을 바닥 높이에서 함께 통과해요.','아슬아슬한 탈출'],
+ [73,8,'카 롤 사이드 트랙','Car Roll Side Track',0,'나란히 달리는 차를 옆에서 따라가다 상대 차가 구르는 순간까지 같은 속도로 따라가요.','카체이스의 클라이맥스'],
+ [74,8,'그래플 라이드','Grapple Ride',0,'그래플링 훅 줄을 따라 카메라가 인물과 함께 벽 위로 끌려 올라가요.','건물 탈출, 추격'],
+ [75,8,'숄더 스왑','Shoulder Swap (OTS Flip)',0,'한 사람 어깨 너머에서 상대 어깨 너머로 돌아 넘어가며 시점이 뒤바뀌어요.','일대일 대결에서 주도권이 넘어가는 순간'],
+ [76,8,'블레이드 드로','Blade Draw',0,'칼을 뽑는 손 익스트림 클로즈업에서 뒤로 빠지며 칼을 겨눈 전신을 보여 줘요.','무협, 사극의 대결 직전'],
+ [77,8,'복도 사이드 스크롤','Corridor Side-scroll',0,'좁은 복도 격투를 횡스크롤 게임처럼 정측면에서 쭉 따라가요. 영화 올드보이의 장면으로 유명해요.','혼자서 여러 적을 하나씩 쓰러뜨리며 전진할 때'],
+ [78,8,'월 슬램 푸시인','Wall Slam Push-in',0,'상대를 벽에 내리꽂는 순간 카메라가 확 밀고 들어가요.','결정타의 타격감'],
+ [79,8,'리코셰 스로우','Ricochet Throw',0,'던진 물건이 맞고 튕겨 떨어지는 궤적을 카메라가 그대로 따라가요.','주변 소품을 무기로 쓰는 창고 액션'],
+ [80,8,'글라스 버스트','Glass Burst',0,'유리벽을 뚫고 카메라 쪽으로 튀어나와 렌즈 바로 앞에서 웅크려요.','사무실 액션'],
+ [81,8,'크랙 레이스','Crack Race',0,'바닥을 내리찍자 갈라지는 금보다 한발 앞서 카메라가 뒤로 달려요.','초능력 장면']
+];
+const MNAME={11:'스피드 램프',15:'패럴랙스',16:'슬로 드리프트',17:'하드 컷',18:'돌리 줌',21:'모션 블러',22:'비네팅'};
+const pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- render cards ---------- */
+document.getElementById('chs').innerHTML=CH.map(c=>`<a href="#ch${c[0]}">${c[4]} <span>${T.filter(x=>x[1]===c[0]).length}</span></a>`).join('');
+const xlink=x=>x[8]?`<a class="xl" href="${MT}#m-${pad(x[8])}">모션그래픽 ‘${MNAME[x[8]]}’과 함께 보기 ↗</a>`:'';
+document.getElementById('main').innerHTML=CH.map(c=>{
+ const all=T.filter(x=>x[1]===c[0]),core=all.filter(x=>x[4]),rest=all.filter(x=>!x[4]);
+ return `<section class="ch" id="ch${c[0]}"><div class="chh"><h2><span>${pad(c[0])}</span>${c[1]}</h2><p>${c[3]}</p></div>
+ <div class="grid">${core.map(x=>`<article class="card" id="c-${pad(x[0])}" data-n="${x[0]}">
+  <div class="st" title="눌러서 멈춤 / 재생"><canvas></canvas><span class="chip"></span></div>
+  <div class="cb">
+   <div class="hd"><div class="ttl"><p class="meta"><span class="no">${pad(x[0])}</span>${esc(x[3])}</p><h3>${x[2]}</h3></div><div class="btns"><button class="rp">다시 재생</button></div></div>
+   <p class="ds">${x[5]}</p>
+   <p class="use"><b>이럴 때</b>${x[6]}</p>
+   <div class="pr"><b>AI에게 이렇게 · 무빙 → 속도 → 프레이밍 → 엔드</b><p>${esc(x[7])}</p><button class="cp">복사</button></div>
+   <div class="lk"><button class="tb" data-n="${x[0]}">조립기에 담기</button>${xlink(x)}</div>
+  </div></article>`).join('')}</div>
+ ${rest.length?`<div class="more"><h4>이 장의 나머지 기법</h4>${rest.map(x=>`<div class="mi" id="c-${pad(x[0])}" data-n="${x[0]}"><span class="n">${pad(x[0])}</span><div><strong>${x[2]}</strong><em>${esc(x[3])}</em><p>${x[5]} <span style="color:var(--mute)">· ${x[6]}</span></p>${xlink(x)?`<span class="x">${xlink(x)}</span>`:''}</div><button class="tb" data-n="${x[0]}">조립기에 담기</button></div>`).join('')}</div>`:''}
+ </section>`}).join('')+'<p class="none" id="none" hidden>찾는 기법이 없어요. 다른 말로 검색해 보세요.</p>';
+
+/* ---------- 3D mini engine ---------- */
+const TAU=Math.PI*2,D=Math.PI/180;
+const E={lin:t=>t,io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,in:t=>t*t*t,out:t=>1-Math.pow(1-t,3),sio:t=>.5-.5*Math.cos(Math.PI*t)};
+const K=(k,t)=>{if(!Array.isArray(k))return k;if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++){const a=k[i-1],b=k[i];if(t<=b[0]){const u=(t-a[0])/((b[0]-a[0])||1);return a[1]+(b[1]-a[1])*E[b[2]||'sio'](u)}}return k[k.length-1][1]};
+const nz=s=>Math.sin(s*13.1)*.5+Math.sin(s*7.3+1)*.3+Math.sin(s*23.7+2)*.2;
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const TREES=[],BLD=[],MTN=[],LAMPS=[[-3,5.5],[3,5.5],[-7.5,10],[7.5,10]];
+for(let i=0;i<34;i++){const a=i/34*TAU;if(Math.abs(Math.sin(a))<.2)continue;const r=8.5+rnd()*1.4;TREES.push([Math.sin(a)*r,Math.cos(a)*r,2.4+rnd()*1.6,rnd()])}
+for(let i=0;i<46;i++){const a=(i+.5)/46*TAU;const r=15+rnd()*3;if(Math.abs(Math.sin(a))<.12&&Math.cos(a)<0){rnd();rnd();continue}TREES.push([Math.sin(a)*r,Math.cos(a)*r,3+rnd()*2,rnd()])}
+for(let i=0;i<44;i++){const a=i/44*TAU+rnd()*.03,w=6+rnd()*5,h=7+rnd()*20,win=[];for(let k=0;k<9;k++)win.push([(rnd()-.5)*.8*w,(.12+rnd()*.8)*h,rnd()<.6]);BLD.push({a,w,h,r:48+rnd()*4,win,c:rnd()<.5?'#232733':'#1c1f28'})}
+for(let i=0;i<22;i++){const a=i/22*TAU+rnd()*.1;MTN.push({a,w:110+rnd()*60,h:35+rnd()*55})}
+const PERSON={x:0,y:0,z:0,face:Math.PI,col:'#FFB892'};
+
+function camSpace(c){const cy=Math.cos(c.yaw),sy=Math.sin(c.yaw),cp=Math.cos(c.pitch),sp=Math.sin(c.pitch);
+ return (x,y,z)=>{const dx=x-c.x,dy=y-c.y,dz=z-c.z,x1=dx*cy-dz*sy,z1=dx*sy+dz*cy;return [x1,dy*cp-z1*sp,dy*sp+z1*cp]}}
+function look(c,p){const dx=p[0]-c.x,dy=p[1]-c.y,dz=p[2]-c.z;c.yaw=Math.atan2(dx,dz);c.pitch=Math.atan2(dy,Math.hypot(dx,dz));return c}
+
+function person(g,sx,sy,h,a,view,nose,tm){
+ if(h<1.2){g.fillStyle=a.col;g.fillRect(sx-.6,sy-h,1.2,h);return}
+ const k=h/100;g.save();g.translate(sx,sy);g.scale(k,k);
+ const cr=a.crouch||0;if(cr)g.scale(1+.12*cr,1-.38*cr);
+ const big=a.kind==='golem',zom=a.kind==='zombie'||a.kind==='enemy';
+ const skin=zom?'#9aa596':big?'#7d828e':'#f1c7a8',hair=big?'#5d626d':zom?'#3b3f37':'#2a1d18',body=a.col,dark='#2c3140';
+ const sw=a.walk?Math.sin(tm*.012*(a.ws||1)):0;
+ g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(0,0,24,4.5,0,0,TAU);g.fill();
+ const rr=(x,y,w,hh,r,col)=>{g.fillStyle=col;g.beginPath();g.roundRect(x,y,w,hh,r);g.fill()};
+ if(view==='side'){
+  g.scale(nose,1);
+  rr(-6+sw*7,-46,9,46,3,dark);rr(-4-sw*7,-46,9,46,3,'#353b4c');
+  rr(-11,-80,22,40,8,body);
+  g.save();g.translate(0,-76);g.rotate(-sw*.5+(zom?-1.2:0));rr(-4,0,8,30,4,body);g.fillStyle=skin;g.beginPath();g.arc(0,32,4,0,TAU);g.fill();g.restore();
+  rr(-3,-85,7,8,2,skin);
+  g.fillStyle=skin;g.beginPath();g.arc(1,-91,10,0,TAU);g.fill();g.beginPath();g.moveTo(10,-93);g.lineTo(14,-89);g.lineTo(10,-87);g.fill();
+  g.fillStyle=hair;g.beginPath();g.arc(-1,-93,10.5,Math.PI*.45,Math.PI*1.75);g.fill();
+  if(!big){g.fillStyle='#1a1410';g.beginPath();g.arc(6,-92,1.2,0,TAU);g.fill()}
+  g.restore();return}
+ rr(-11,-46+(sw>0?sw*3:0),8,46-(sw>0?sw*3:0),3,dark);rr(3,-46+(sw<0?-sw*3:0),8,46-(sw<0?-sw*3:0),3,dark);
+ if(big){rr(-24,-84,48,44,10,body)}else rr(-17,-80,34,40,8,body);
+ const aw=big?26:21;
+ g.save();g.translate(-aw+2,-76);g.rotate(sw*.15+(zom&&view==='front'?-.2:0)+(a.arms||0));rr(-3,0,7,30,3,body);g.fillStyle=skin;g.beginPath();g.arc(.5,32,4,0,TAU);g.fill();g.restore();
+ g.save();g.translate(aw-2,-76);g.rotate(-sw*.15-(a.arms||0));rr(-4,0,7,30,3,body);g.fillStyle=skin;g.beginPath();g.arc(-.5,32,4,0,TAU);g.fill();g.restore();
+ rr(-4,-85,8,8,2,skin);
+ g.fillStyle=skin;g.beginPath();g.arc(0,-91,10,0,TAU);g.fill();
+ g.fillStyle=hair;
+ if(view==='back'){g.beginPath();g.arc(0,-91,10.6,0,TAU);g.fill();g.restore();return}
+ g.beginPath();g.arc(0,-92,10.6,Math.PI*1.02,Math.PI*1.98);g.fill();g.beginPath();g.ellipse(-4,-97.5,7,3.2,-.3,0,TAU);g.fill();
+ if(big){g.fillStyle='#FFB892';g.fillRect(-5,-92,3,2);g.fillRect(2,-92,3,2);g.restore();return}
+ if(h>900){ /* detailed eye */
+  for(const ex of [-3.6,3.6]){g.fillStyle='#fbf5ef';g.beginPath();g.ellipse(ex,-91,2.3,1.25,0,0,TAU);g.fill();
+   const pu=1+(a.dil||0)*.6;g.fillStyle='#5f78c9';g.beginPath();g.arc(ex,-91,1.12,0,TAU);g.fill();g.fillStyle='#0b0c10';g.beginPath();g.arc(ex,-91,.42*pu,0,TAU);g.fill();
+   g.fillStyle='#fff';g.beginPath();g.arc(ex+.35,-91.4,.22,0,TAU);g.fill();
+   g.strokeStyle='#2a1d18';g.lineWidth=.35;g.beginPath();g.ellipse(ex,-91,2.35,1.3,0,Math.PI*1.05,Math.PI*1.95);g.stroke();
+   g.lineWidth=.5;g.beginPath();g.moveTo(ex-2.4,-93.4);g.quadraticCurveTo(ex,-94.6,ex+2.4,-93.6);g.stroke()}
+ }else{g.fillStyle='#1a1410';g.beginPath();g.arc(-3.6,-91,1.25,0,TAU);g.arc(3.6,-91,1.25,0,TAU);g.fill();
+  if(h>220){g.strokeStyle='#2a1d18';g.lineWidth=.6;g.beginPath();g.moveTo(-5.6,-94);g.lineTo(-1.8,-94.4);g.moveTo(1.8,-94.4);g.lineTo(5.6,-94);g.stroke()}}
+ g.strokeStyle='#9a5a46';g.lineWidth=.7;g.beginPath();if(a.shock){g.ellipse(0,-85.8,1.3,1.6,0,0,TAU)}else{g.moveTo(-2,-86);g.quadraticCurveTo(0,-85,2,-86)}g.stroke();
+ if(h>220){g.fillStyle='rgba(255,140,120,.25)';g.beginPath();g.arc(-6,-88,1.8,0,TAU);g.arc(6,-88,1.8,0,TAU);g.fill()}
+ if(a.tear>0){g.fillStyle='rgba(190,215,255,.9)';g.beginPath();g.ellipse(-4.6,-89+a.tear*3,.55,.8,0,0,TAU);g.fill()}
+ g.restore();
+}
+
+const hasF=(()=>{try{return 'filter' in document.createElement('canvas').getContext('2d')}catch(e){return false}})();
+/* render one view */
+function scene(g,W,H,c,acts,o,tm){
+ const F=(W/2)/Math.tan(c.fov*D/2),P=camSpace(c),S=q=>[W/2+F*q[0]/q[2],H/2-F*q[1]/q[2]];
+ const blur=d=>{if(!c.ap||!hasF)return 'none';const r=c.ap*Math.abs(1/d-1/c.focus)*W/120;return r>.6?`blur(${Math.min(r,16).toFixed(1)}px)`:'none'};
+ g.save();g.translate(W/2,H/2);g.rotate(c.roll||0);g.translate(-W/2,-H/2);
+ if(c.pitch<-1.4){topv(g,W,H,c,acts,tm);g.restore();return []}
+ const hz=H/2+F*Math.tan(c.pitch);
+ let gr=g.createLinearGradient(0,hz-H*1.1,0,hz);gr.addColorStop(0,'#12141a');gr.addColorStop(1,'#353a4c');g.fillStyle=gr;g.fillRect(-W,Math.min(hz,0)-H*4,W*3,Math.max(hz,0)+H*4);
+ gr=g.createLinearGradient(0,hz,0,hz+H*.9);gr.addColorStop(0,'#2a2e38');gr.addColorStop(1,'#14161b');g.fillStyle=gr;g.fillRect(-W,hz,W*3,H*6);
+ const lights=[];
+ /* sun */
+ {const q=P(c.x+.0,c.y+60,c.z+900);if(q[2]>1){const s=S(q),r=Math.max(6,F*.035);const gg=g.createRadialGradient(s[0],s[1],0,s[0],s[1],r*4);gg.addColorStop(0,'rgba(255,184,146,.45)');gg.addColorStop(1,'rgba(255,184,146,0)');g.fillStyle=gg;g.fillRect(s[0]-r*4,s[1]-r*4,r*8,r*8);g.fillStyle='#ffc9a8';g.beginPath();g.arc(s[0],s[1],r,0,TAU);g.fill();lights.push([s[0],s[1],1.4])}}
+ /* mountains */
+ g.fillStyle='#1d212b';for(const m of MTN){const cx=Math.sin(m.a)*320+c.x*.0,cz=Math.cos(m.a)*320,tx=Math.cos(m.a),tz=-Math.sin(m.a);const pts=[[cx-tx*m.w/2,0,cz-tz*m.w/2],[cx,m.h,cz],[cx+tx*m.w/2,0,cz+tz*m.w/2]].map(p=>P(...p));if(pts.some(p=>p[2]<2))continue;g.beginPath();pts.forEach((p,i)=>{const s=S(p);i?g.lineTo(s[0],s[1]):g.moveTo(s[0],s[1])});g.fill()}
+ /* ground grid */
+ const seg=(a,b)=>{let p=P(...a),q=P(...b);const n=.05;if(p[2]<n&&q[2]<n)return;if(p[2]<n){const u=(n-p[2])/(q[2]-p[2]);p=p.map((v,i)=>v+(q[i]-v)*u)}else if(q[2]<n){const u=(n-q[2])/(p[2]-q[2]);q=q.map((v,i)=>v+(p[i]-v)*u)}const A=S(p),B=S(q);g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1])};
+ g.beginPath();for(let z=-60;z<=60;z+=3)seg([-60,0,z],[60,0,z]);for(let x=-60;x<=60;x+=3)seg([x,0,-60],[x,0,60]);g.strokeStyle='rgba(255,255,255,.07)';g.lineWidth=1;g.stroke();
+ if(o.fxGround)o.fxGround(g,P,S);
+ /* drawables */
+ const L=[],sY=Math.sin(c.yaw),cY=Math.cos(c.yaw),fw=(x,z)=>(x-c.x)*sY+(z-c.z)*cY;
+ for(const b of BLD){const cx=Math.sin(b.a)*b.r,cz=Math.cos(b.a)*b.r,tx=Math.cos(b.a),tz=-Math.sin(b.a);if(fw(cx,cz)<.3)continue;const cs=[[cx-tx*b.w/2,0,cz-tz*b.w/2],[cx+tx*b.w/2,0,cz+tz*b.w/2],[cx+tx*b.w/2,b.h,cz+tz*b.w/2],[cx-tx*b.w/2,b.h,cz-tz*b.w/2]].map(p=>P(...p));if(cs.some(p=>p[2]<.5))continue;const d=(cs[0][2]+cs[1][2])/2;
+  L.push([d,()=>{g.filter=blur(d);g.fillStyle=b.c;g.beginPath();cs.forEach((p,i)=>{const s=S(p);i?g.lineTo(s[0],s[1]):g.moveTo(s[0],s[1])});g.fill();
+   for(const w of b.win){if(!w[2])continue;const q=P(cx+tx*w[0],w[1],cz+tz*w[0]);if(q[2]<.5)continue;const s=S(q),z=Math.max(1,F*.5/q[2]);g.fillStyle='rgba(255,210,160,.55)';g.fillRect(s[0]-z/2,s[1]-z*.7,z,z*1.4)}g.filter='none'}])}
+ for(const t of TREES){if(fw(t[0],t[1])<.4)continue;const b=P(t[0],0,t[1]);if(b[2]<.3)continue;const tp=P(t[0],t[2],t[1]);const sb=S(b),st=S(tp),h=sb[1]-st[1];if(h<=0)continue;
+  L.push([b[2],()=>{g.filter=blur(b[2]);g.fillStyle='#3a2f2a';g.fillRect(sb[0]-h*.04,sb[1]-h*.5,h*.08,h*.5);g.fillStyle=t[3]<.5?'#30463f':'#3b5850';g.beginPath();g.ellipse(sb[0],sb[1]-h*.66,h*.26,h*.36,0,0,TAU);g.fill();g.filter='none'}])}
+ for(const l of LAMPS){if(fw(l[0],l[1])<.4)continue;const b=P(l[0],0,l[1]);if(b[2]<.3)continue;const tp=P(l[0],3.1,l[1]);const sb=S(b),st=S(tp),h=sb[1]-st[1];
+  L.push([b[2],()=>{const bf=blur(b[2]);g.filter=bf;g.fillStyle='#4a4f5c';g.fillRect(sb[0]-Math.max(.6,h*.012),st[1],Math.max(1.2,h*.024),h);g.filter='none';
+   const r=Math.max(2,h*.06);lights.push([st[0],st[1],1]);
+   if(o.anam&&c.ap){const br=c.ap*Math.abs(1/b[2]-1/c.focus)*W/120*1.6+r;g.fillStyle='rgba(255,214,170,.5)';g.beginPath();g.ellipse(st[0],st[1],br*.55,br,0,0,TAU);g.fill()}
+   else{g.filter=bf;const gg=g.createRadialGradient(st[0],st[1],0,st[0],st[1],r*3.5);gg.addColorStop(0,'rgba(255,222,180,.95)');gg.addColorStop(.3,'rgba(255,200,150,.5)');gg.addColorStop(1,'rgba(255,200,150,0)');g.fillStyle=gg;g.beginPath();g.arc(st[0],st[1],r*3.5,0,TAU);g.fill();g.filter='none'}}])}
+ for(const a of acts){if(a.hide||fw(a.x,a.z)<.05)continue;const b=P(a.x,a.y||0,a.z);if(b[2]<.05)continue;const tp=P(a.x,(a.y||0)+(a.h||1.7),a.z);const sb=S(b),st=S(tp),h=Math.hypot(sb[0]-st[0],sb[1]-st[1]);
+  const vx=c.x-a.x,vz=c.z-a.z,va=Math.atan2(vx,vz);let df=Math.atan2(Math.sin(va-a.face),Math.cos(va-a.face));const ad=Math.abs(df);
+  const view=ad<.9?'front':ad>2.25?'back':'side',nose=Math.sin(a.face-c.yaw)>=0?1:-1;
+  L.push([b[2],()=>{g.filter=blur(b[2]);person(g,sb[0],sb[1],h,a,view,nose,tm);g.filter='none'}])}
+ if(o.props)for(const p of o.props){const b=P(p.x,p.y,p.z);if(b[2]<.05)continue;L.push([b[2],()=>{g.filter=blur(b[2]);p.draw(g,P,S,F);g.filter='none'}])}
+ L.sort((a,b)=>b[0]-a[0]).forEach(d=>d[1]());
+ if(o.fx)o.fx(g,W,H,P,S,F);
+ g.restore();
+ return lights;
+}
+/* overhead view */
+function topv(g,W,H,c,acts,tm){
+ const s=(W/2)/(Math.tan(c.fov*D/2)*(c.y-1.6));
+ g.fillStyle='#22262f';g.fillRect(-W,-H,W*3,H*3);
+ g.save();g.translate(W/2,H/2);g.rotate(c.spin||0);
+ const M=(x,z)=>[(x-c.x)*s,-(z-c.z)*s];
+ {const o=M(0,0);g.fillStyle='#2b303b';g.beginPath();g.arc(o[0],o[1],s*2.6,0,TAU);g.fill();g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=1;for(const r of [.9,1.7,2.6]){g.beginPath();g.arc(o[0],o[1],s*r,0,TAU);g.stroke()}for(let i=0;i<12;i++){const a=i/12*TAU;g.beginPath();g.moveTo(o[0]+Math.cos(a)*s*.9,o[1]+Math.sin(a)*s*.9);g.lineTo(o[0]+Math.cos(a)*s*2.6,o[1]+Math.sin(a)*s*2.6);g.stroke()}g.fillStyle='#4a4f5c';g.fillRect(o[0]+s*1.9,o[1]-s*.5,s*.35,s*1.1);g.fillRect(o[0]-s*2.25,o[1]-s*.5,s*.35,s*1.1)}
+ g.strokeStyle='rgba(255,255,255,.07)';g.beginPath();for(let v=-30;v<=30;v+=3){const a=M(v,-30),b=M(v,30);g.moveTo(...a);g.lineTo(...b);const e=M(-30,v),f=M(30,v);g.moveTo(...e);g.lineTo(...f)}g.stroke();
+ for(const t of TREES){const p=M(t[0],t[1]);g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.arc(p[0]+s*.4,p[1]+s*.4,s*1.2,0,TAU);g.fill();g.fillStyle=t[3]<.5?'#30463f':'#3b5850';g.beginPath();g.arc(p[0],p[1],s*1.2,0,TAU);g.fill()}
+ for(const l of LAMPS){const p=M(l[0],l[1]);const gg=g.createRadialGradient(p[0],p[1],0,p[0],p[1],s*2.2);gg.addColorStop(0,'rgba(255,214,170,.35)');gg.addColorStop(1,'rgba(255,214,170,0)');g.fillStyle=gg;g.beginPath();g.arc(p[0],p[1],s*2.2,0,TAU);g.fill();g.fillStyle='#ffd9a8';g.beginPath();g.arc(p[0],p[1],s*.15,0,TAU);g.fill()}
+ for(const a of acts){const p=M(a.x,a.z);g.save();g.translate(p[0],p[1]);g.rotate(-a.face+Math.PI);
+  g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(s*.12,s*.12,s*.32,s*.2,0,0,TAU);g.fill();
+  g.fillStyle=a.col;g.beginPath();g.ellipse(0,0,s*.27,s*.14,0,0,TAU);g.fill();g.fillStyle='#2a1d18';g.beginPath();g.arc(0,0,s*.11,0,TAU);g.fill();g.restore()}
+ g.restore();
+}
+/* map inset */
+function map(g,W,H,dm,c,acts){
+ const s=Math.round(Math.min(W*.34,H*.46)),x0=8,y0=H-s-8,R=dm.R,cx=dm.mc[0],cz=dm.mc[1],k=s/(2*R);
+ const M=(x,z)=>[x0+s/2+(x-cx)*k,y0+s/2-(z-cz)*k];
+ g.save();g.beginPath();g.roundRect(x0,y0,s,s,8);g.fillStyle='rgba(14,15,18,.85)';g.fill();g.strokeStyle='rgba(255,255,255,.14)';g.lineWidth=1;g.stroke();g.clip();
+ const st=R>30?12:R>12?4:1;g.strokeStyle='rgba(255,255,255,.05)';g.beginPath();for(let v=-60;v<=60;v+=st){const a=M(v,-60),b=M(v,60);g.moveTo(...a);g.lineTo(...b);const e=M(-60,v),f=M(60,v);g.moveTo(...e);g.lineTo(...f)}g.stroke();
+ if(R>20){g.strokeStyle='rgba(255,255,255,.18)';g.beginPath();const o=M(0,0);g.arc(o[0],o[1],50*k,0,TAU);g.stroke()}
+ g.fillStyle='#35514a';for(const t of TREES){const p=M(t[0],t[1]);g.beginPath();g.arc(p[0],p[1],Math.max(1.1,k*.9),0,TAU);g.fill()}
+ g.strokeStyle='rgba(157,177,255,.55)';g.setLineDash([3,3]);g.beginPath();dm.path.forEach((p,i)=>{const m=M(p[0],p[1]);i?g.lineTo(m[0],m[1]):g.moveTo(m[0],m[1])});g.stroke();g.setLineDash([]);
+ for(const a of acts){if(a.hide)continue;const p=M(a.x,a.z),r=a.kind==='golem'?5:3.4;g.fillStyle=a.col;g.beginPath();g.arc(p[0],p[1],r,0,TAU);g.fill();g.strokeStyle=a.col;g.lineWidth=1.5;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[0]+Math.sin(a.face)*r*2.2,p[1]-Math.cos(a.face)*r*2.2);g.stroke()}
+ const m=M(c.x,c.z);
+ if(c.pitch<-1.4){g.strokeStyle='#9DB1FF';g.lineWidth=2;g.beginPath();g.arc(m[0],m[1],7,0,TAU);g.stroke()}
+ else{const hf=c.fov*D/2,Ln=s*.38;g.fillStyle='rgba(157,177,255,.2)';g.beginPath();g.moveTo(m[0],m[1]);g.lineTo(m[0]+Math.sin(c.yaw-hf)*Ln,m[1]-Math.cos(c.yaw-hf)*Ln);g.lineTo(m[0]+Math.sin(c.yaw+hf)*Ln,m[1]-Math.cos(c.yaw+hf)*Ln);g.closePath();g.fill()}
+ g.save();g.translate(m[0],m[1]);g.rotate(c.yaw);g.fillStyle='#9DB1FF';g.beginPath();g.roundRect(-5,-3,10,7,2);g.fill();g.beginPath();g.moveTo(-3,-3);g.lineTo(3,-3);g.lineTo(4,-7);g.lineTo(-4,-7);g.fill();g.restore();
+ const hx=x0+s-10,h0=y0+20,h1=y0+s-10,hy=h1-(h1-h0)*Math.min(1,Math.max(0,c.y/dm.hM));
+ g.strokeStyle='rgba(255,255,255,.2)';g.lineWidth=2;g.beginPath();g.moveTo(hx,h0);g.lineTo(hx,h1);g.stroke();g.fillStyle='#9DB1FF';g.beginPath();g.arc(hx,hy,3.2,0,TAU);g.fill();
+ g.fillStyle='#A9ACB5';g.font='500 10px "Noto Sans KR",sans-serif';g.fillText('위에서 본 모습',x0+7,y0+14);g.fillText('높이',hx-22,h1+1);
+ g.restore();
+}
+/* post: fisheye bulge */
+function bulge(g,O,W,H){const R=Math.hypot(W,H)/2,N=26;g.fillStyle='#000';g.fillRect(0,0,W,H);
+ for(let i=N;i>=1;i--){const rd=R*i/N,rs=R*Math.pow(i/N,1.75);const sc=rd/rs;g.save();g.beginPath();g.arc(W/2,H/2,rd,0,TAU);g.clip();g.translate(W/2,H/2);g.scale(sc,sc);g.translate(-W/2,-H/2);g.drawImage(O,0,0,W,H);g.restore()}
+ const gg=g.createRadialGradient(W/2,H/2,H*.42,W/2,H/2,W*.56);gg.addColorStop(0,'rgba(0,0,0,0)');gg.addColorStop(1,'rgba(0,0,0,.95)');g.fillStyle=gg;g.fillRect(0,0,W,H)}
+
+/* ---------- demos ---------- */
+const P0=()=>[{...PERSON}];
+const LK=(o,p)=>{look(o,p);return o};
+const demos={
+ 1:{dur:8000,cam:t=>LK({x:0,y:9,z:K([[0,-40],[1,-37]]),fov:58},[0,1,0]),lb:()=>'거리 약 40m'},
+ 2:{dur:7000,cam:t=>LK({x:0,y:2,z:K([[0,-12.5],[1,-11.5]]),fov:48},[0,1,0]),lb:()=>'거리 약 12m'},
+ 3:{dur:6000,cam:t=>LK({x:0,y:1,z:-4.3,fov:50},[0,.92,0]),acts:t=>[{...PERSON,arms:K([[0,0],[.5,0],[.7,-2.4],[.9,-2.4],[1,0]])}],lb:()=>'머리부터 발끝까지'},
+ 5:{dur:6000,cam:(t,s)=>LK({x:0,y:1.4,z:-2.25,fov:50,sh:.5},[0,1.32,0]),lb:()=>'허리 위로'},
+ 7:{dur:7000,cam:t=>LK({x:0,y:1.55,z:K([[0,-1.05],[1,-.9]]),fov:50},[0,1.53,0]),acts:t=>[{...PERSON,tear:K([[0,0],[.55,0],[.9,1]])}],lb:()=>'머리와 어깨'},
+ 9:{dur:6000,cam:t=>LK({x:-.061,y:1.547,z:-.2,fov:50},[-.061,1.547,0]),acts:t=>[{...PERSON,dil:K([[0,0],[.5,0],[.8,1],[1,1]])}],lb:()=>'눈 하나'},
+ 11:{dur:6000,cam:t=>LK({x:0,y:.32,z:K([[0,-2.7],[1,-2.1]]),fov:58},[0,1.5,0]),lb:()=>'무릎 높이에서 올려다봄'},
+ 12:{dur:6000,cam:t=>LK({x:0,y:4.6,z:K([[0,-2.9],[1,-2.5]]),fov:55},[0,.55,0]),lb:()=>'위에서 내려다봄'},
+ 13:{dur:9000,cam:t=>({x:0,y:4.5,z:0,yaw:0,pitch:-Math.PI/2,fov:60,spin:K([[0,0],[1,Math.PI/2,'lin']])}),lb:()=>'바로 위 90°'},
+ 14:{dur:6000,cam:t=>{const c=LK({x:0,y:1.5,z:-3.2,fov:50},[0,1.3,0]);c.roll=K([[0,0],[.3,0],[.55,-20*D],[1,-20*D]]);return c},lb:t=>t<.4?'수평':'20° 기울임'},
+ 15:{dur:7000,cam:(t,s)=>({x:Math.sin(s*.006)*.03,y:1.62+Math.abs(Math.sin(s*.006))*.05,z:K([[0,-6],[1,5,'lin']]),yaw:Math.sin(s*.003)*.03,pitch:-.04,fov:62}),acts:t=>[{...PERSON,z:8.5,col:'#9DB1FF'}],pov:1,lb:()=>'인물의 눈 = 카메라'},
+ 17:{dur:7000,cam:t=>LK({x:0,y:1.5,z:-5.5,fov:50},[0,1.2,0]),acts:t=>[{...PERSON,x:K([[0,-4.2],[1,4.2,'lin']]),face:Math.PI/2,walk:1}],lb:()=>'카메라는 그대로'},
+ 18:{dur:6000,cam:t=>LK({x:0,y:1.5,z:K([[0,-7.5],[.8,-1.6],[1,-1.6]]),fov:45},[0,1.45,0])},
+ 20:{dur:6000,cam:t=>LK({x:0,y:1.5,z:K([[0,-1.6],[.15,-1.6],[.85,-10],[1,-10]]),fov:45},[0,1.4,0])},
+ 21:{dur:7000,cam:t=>LK({x:0,y:K([[0,1.55],[.2,1.55],[.85,3.8],[1,3.8]]),z:K([[0,-.75],[.2,-.75],[.85,-10.5],[1,-10.5]]),fov:48},[0,1.35,0]),acts:t=>{const a=[{...PERSON}];for(let i=0;i<9;i++){const an=(-120+i*30)*D,r=2.4+(i%3)*.9;a.push({x:Math.sin(an)*r,y:0,z:Math.cos(an)*r,face:Math.atan2(-Math.sin(an),-Math.cos(an)),col:'#5e6a5c',kind:'zombie'})}return a}},
+ 23:{dur:6000,cam:(t,s)=>{const c=LK({x:-.25,y:1.55,z:-2.4,fov:50},[-.25,1.42,0]);c.yaw+=nz(s*.0011)*.022;c.pitch+=nz(s*.0013+3)*.016;c.roll=nz(s*.0009+7)*.02;return c},acts:t=>[{...PERSON,face:K([[0,Math.PI+.9],[.5,Math.PI+.9],[.8,Math.PI],[1,Math.PI]])}],lb:()=>'숨 쉬듯 흔들림'},
+ 26:{dur:7000,cam:t=>{const z=K([[0,0],[1,10,'lin']]);return LK({x:0,y:1.65,z:z-2.7,fov:52},[0,1.25,z+4])},acts:t=>[{...PERSON,z:K([[0,0],[1,10,'lin']]),face:0,walk:1}],mc:[0,5]},
+ 27:{dur:7000,cam:t=>{const x=K([[0,-5],[1,5,'lin']]);return {x,y:1.4,z:-3.6,yaw:0,pitch:-.03,fov:50}},acts:t=>[{...PERSON,x:K([[0,-5],[1,5,'lin']]),face:Math.PI/2,walk:1}],lb:()=>'앞뒤 배경이 다른 속도로'},
+ 31:{dur:7000,cam:t=>({x:0,y:1.5,z:-5,yaw:K([[0,-58*D],[.15,-58*D],[.85,0],[1,0]]),pitch:-.03,fov:50})},
+ 32:{dur:5000,cam:t=>({x:0,y:1.5,z:-5,yaw:K([[0,0],[.42,0],[.52,62*D,'io'],[1,62*D]]),pitch:-.03,fov:48}),acts:t=>[{...PERSON},{...PERSON,x:4.41,z:-2.65,face:Math.atan2(-4.41,-2.35),col:'#9DB1FF'}],smear:1},
+ 33:{dur:7000,cam:t=>({x:0,y:1.25,z:-2.1,yaw:0,pitch:K([[0,-44*D],[.15,-44*D],[.85,30*D],[1,30*D]]),fov:55})},
+ 34:{dur:7000,cam:t=>{const a=K([[0,-75*D],[.15,-75*D],[.85,75*D],[1,75*D]]);return LK({x:Math.sin(a)*3.3,y:1.5,z:-Math.cos(a)*3.3,fov:50},[0,1.35,0])}},
+ 36:{dur:7000,cam:t=>LK({x:0,y:K([[0,1.5],[.15,1.5],[.85,15],[1,15]]),z:-7,fov:56},[0,1,0]),hM:17},
+ 38:{dur:8000,cam:t=>LK({x:0,y:K([[0,1.7],[.1,1.7],[.9,27],[1,27]]),z:K([[0,-2.6],[.1,-2.6],[.9,-40],[1,-40]]),fov:60},[0,1.2,0]),hM:28},
+ 39:{dur:8000,cam:t=>LK({x:0,y:1.5,z:-6.5,fov:K([[0,55],[1,17,'lin']])},[0,1.42,0]),lb:(t,c)=>'화각 '+Math.round(c.fov)+'°'},
+ 40:{dur:5000,cam:t=>LK({x:0,y:1.5,z:-6.5,fov:K([[0,55],[.45,55],[.5,8,'out'],[1,8]])},[0,1.55,0]),acts:t=>[{...PERSON,shock:t>.48}],lb:(t,c)=>'화각 '+Math.round(c.fov)+'°'},
+ 42:{dur:7000,cam:t=>{const d=K([[0,2.4],[.15,2.4],[.85,10],[1,10]]),fv=2*Math.atan(2.552/(2*d))/D;return LK({x:0,y:1.5,z:-d,fov:fv},[0,1.45,0])},lb:(t,c)=>'화각 '+Math.round(c.fov)+'° · 거리 '+(-c.z).toFixed(1)+'m'},
+ 43:{dur:7000,cam:t=>({...LK({x:.1,y:1.25,z:-3.3,fov:40},[.15,1.2,0]),ap:9,focus:K([[0,1.05],[.3,1.05],[.5,3.3],[.8,3.3],[1,1.05]])}),acts:t=>[{...PERSON,x:.45}],props:[{x:-.32,y:.9,z:-2.3,draw(g,P,S,F){const b=S(P(-.32,.62,-2.3)),tp=S(P(-.32,1.22,-2.3)),h=b[1]-tp[1];g.strokeStyle='#4f7a5c';g.lineWidth=Math.max(1,h*.03);g.beginPath();g.moveTo(b[0],b[1]);g.quadraticCurveTo(b[0]+h*.08,b[1]-h*.5,tp[0],tp[1]);g.stroke();g.fillStyle='#4f7a5c';g.beginPath();g.ellipse(b[0]+h*.1,b[1]-h*.4,h*.12,h*.05,-.5,0,TAU);g.fill();for(let i=0;i<6;i++){const a=i/6*TAU;g.fillStyle='#9DB1FF';g.beginPath();g.ellipse(tp[0]+Math.cos(a)*h*.08,tp[1]+Math.sin(a)*h*.08,h*.07,h*.04,a,0,TAU);g.fill()}g.fillStyle='#FFB892';g.beginPath();g.arc(tp[0],tp[1],h*.045,0,TAU);g.fill()}}],lb:(t,c)=>c.focus<2?'초점: 앞의 꽃':'초점: 뒤의 인물'},
+ 44:{dur:7000,lens:14},46:{dur:7000,lens:35},48:{dur:7000,lens:85},50:{dur:7000,lens:200},
+ 51:{dur:7000,cam:t=>({...LK({x:0,y:1.45,z:K([[0,-2.6],[1,-2]]),fov:46},[0,1.4,0]),ap:8,focus:K([[0,2.6],[1,2]])}),post:'anam',lb:()=>'2.39:1 와이드'},
+ 53:{dur:8000,cam:t=>{const a=K([[0,-25*D],[1,25*D]]);return LK({x:Math.sin(a)*1.3,y:.95,z:-Math.cos(a)*1.3,fov:112},[0,1.35,0])},post:'fish'},
+ 54:{dur:9000,cam:t=>{const c=LK({x:0,y:21,z:-25,fov:42},[0,0,2]);c.yaw+=K([[0,-.18],[1,.18]]);return c},acts:t=>{const a=[];seed=5;for(let i=0;i<22;i++){const x=(rnd()-.5)*16,z=(rnd()-.5)*14+2,d=rnd()<.5?1:-1;a.push({x:x+K([[0,0],[1,d*2,'lin']]),y:0,z,face:d>0?Math.PI/2:-Math.PI/2,col:['#FFB892','#9DB1FF','#e88f8f','#f2d36b','#8fd1b5'][i%5],walk:1})}return a},post:'tilt',hM:24,lb:()=>'가운데 띠만 선명'},
+ 57:{dur:7000,cam:t=>({x:0,y:1.55,z:-3,yaw:.05,pitch:-.02,fov:50,ap:9,focus:1.55}),acts:t=>[{...PERSON,x:-.36,z:-1.6},{...PERSON,x:1.3,z:6.5,col:'#9DB1FF'}],post:'split',lb:t=>t<.45?'일반 렌즈: 먼 인물은 흐림':'스플릿 디옵터: 둘 다 선명'},
+ 61:{dur:5000,cam:(t,s)=>{const c=LK({x:0,y:.28,z:-3.4,fov:62},[0,1.05,0]);const u=t-.45;if(u>0){c.pitch+=Math.exp(-u*30)*Math.sin(u*120)*.05}return c},acts:t=>[{...PERSON,y:K([[0,9],[.3,9],[.45,0,'in'],[1,0]]),crouch:K([[0,0],[.44,0],[.45,1,'lin'],[.75,1],[.9,0]])}],fxGround:null,lb:()=>'지면 높이 · 고정'},
+ 62:{dur:6500,cam:t=>LK({x:0,y:1.3,z:-9.5,fov:56},[0,1.2,0]),acts:t=>{const s=K([[0,0],[.28,.4,'lin'],[.72,.5,'sio'],[.86,1,'lin'],[1,1]]);return [{...PERSON,x:-5.5+11*s,y:Math.max(0,Math.sin(Math.min(1,Math.max(0,(s-.36)/.28))*Math.PI)*1.3),face:Math.PI/2,walk:1,ws:s>.36&&s<.64?.15:1}]},lb:t=>(t>.28&&t<.72)?'슬로모션 ×0.2':'정상 속도 ×1'},
+ 63:{dur:6000,cam:t=>{const c=LK({x:0,y:1.1,z:-3,fov:66},[0,2.7,5]);let sh=0;for(const ts of [.15,.32,.49,.66]){const u=t-ts;if(u>0)sh+=Math.exp(-u*28)*Math.sin(u*110)}c.pitch+=sh*.045;c.y+=sh*.08;return c},acts:t=>[{x:0,y:0,z:K([[0,10],[.7,4,'lin'],[1,4]]),face:Math.PI,col:'#5d626d',kind:'golem',h:4.4,walk:t<.7?1:0,ws:.5}],lb:()=>'쿵 → 튀고 → 가라앉기'},
+ 69:{dur:8000,cam:t=>{const a=t*TAU;return LK({x:Math.sin(a)*3.4,y:1.45,z:-Math.cos(a)*3.4,fov:52},[0,1.2,0])},acts:t=>{const a=[{...PERSON,z:-.22},{...PERSON,z:.22,face:0,col:'#9DB1FF',arms:K([[0,0],[.5,0],[.7,-1.4],[1,-1.4]])}];for(let i=0;i<10;i++){const an=i/10*TAU,r=K([[0,7],[1,5]]);a.push({x:Math.sin(an)*r,y:0,z:Math.cos(an)*r,face:an+Math.PI,col:'#4b4f5b',kind:'enemy'})}return a},lb:()=>'한 바퀴 360°'},
+ 71:{dur:5000,cam:t=>({x:0,y:1.5,z:-4,yaw:0,pitch:-.02,fov:52}),acts:t=>[{x:0,y:0,z:4,face:Math.PI,col:'#4b4f5b',kind:'enemy',arms:-.9}],spear:1,lb:()=>'렌즈를 향해 정면으로'}
+};
+/* lens demos: same subject size, different distance */
+for(const n of [44,46,48,50]){const mm=demos[n].lens,hf=2*Math.atan(18/mm),vf=2*Math.atan(Math.tan(hf/2)*9/16),d=.5/Math.tan(vf/2);
+ demos[n].cam=t=>{const c=LK({x:K([[0,-.12*d],[1,.12*d]]),y:1.42,z:-d,fov:hf/D},[0,1.38,0]);if(mm>=85){c.ap=mm>=200?14:10;c.focus=d}return c};
+ demos[n].lb=()=>mm+'mm · 화각 '+Math.round(hf/D)+'° · 거리 '+(d<2?d.toFixed(1):Math.round(d))+'m'}
+
+function setup(dm){
+ dm.cam0=dm.cam;dm.path=[];let mx=6;const mc=dm.mc||[0,0];
+ for(let i=0;i<=60;i++){const t=i/60,c=dm.cam(t,t*dm.dur);dm.path.push([c.x,c.z]);mx=Math.max(mx,Math.hypot(c.x-mc[0],c.z-mc[1])*1.2)}
+ dm.R=Math.min(mx,70);dm.mc=mc;dm.hM=dm.hM||5;
+}
+function camAt(dm,t,s){const c={x:0,y:1.5,z:-4,yaw:0,pitch:0,roll:0,fov:50,focus:4,ap:0,...dm.cam(t,s)};if(c.sh){c.yaw+=nz(s*.0011)*.01*c.sh;c.pitch+=nz(s*.0013+3)*.008*c.sh}return c}
+
+/* draw one demo frame */
+function frame(card,t,s){
+ const {g,W,H,dm}=card;g.setTransform(card.dpr,0,0,card.dpr,0,0);
+ const c=camAt(dm,t,s),acts=dm.acts?dm.acts(t):P0(),o={props:dm.props};
+ if(n61(dm)){o.fxGround=(g,P,S)=>{if(t<.45)return;const u=Math.min(1,(t-.45)/.15);g.strokeStyle='rgba(255,184,146,.75)';g.lineWidth=1.6;g.beginPath();for(let i=0;i<9;i++){const a=i/9*TAU+.3;let px=0,pz=0;for(let j=1;j<=4;j++){const r=j*.65*u,q1=P(px,0,pz),q2=P(Math.sin(a+j*.25)*r,0,Math.cos(a+j*.25)*r);if(q1[2]>.1&&q2[2]>.1){const A=S(q1),B=S(q2);g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1])}px=Math.sin(a+j*.25)*r;pz=Math.cos(a+j*.25)*r}}g.stroke();
+   const du=Math.max(0,1-(t-.45)*3);if(du>0){for(let i=0;i<10;i++){const a=i/10*TAU,r=.4+(1-du)*1.8,q=P(Math.sin(a)*r,.2,Math.cos(a)*r);if(q[2]<.1)continue;const sp=S(q),rr=Math.max(2,30/q[2]);g.fillStyle=`rgba(200,190,180,${.35*du})`;g.beginPath();g.arc(sp[0],sp[1],rr,0,TAU);g.fill()}}}}
+ if(dm.spear){o.fx=(g,W,H,P,S,F)=>{const tz=K([[0,3.3],[.3,3.3],[.56,-3.86,'in'],[1,-3.86]],t);const a=P(0,1.47,tz),b=P(.06,1.38,tz+2.6);if(a[2]<.04)return;const A=S(a),B=S(b);const w=Math.max(2,F*.03/a[2]);g.strokeStyle='#8a6f55';g.lineWidth=Math.max(1.5,F*.018/b[2]);g.beginPath();g.moveTo(B[0],B[1]);g.lineTo(A[0],A[1]);g.stroke();g.fillStyle='#cfd3dc';g.beginPath();g.moveTo(A[0]-w*1.3,A[1]);g.lineTo(A[0],A[1]-w*1.6);g.lineTo(A[0]+w*1.3,A[1]);g.lineTo(A[0],A[1]+w*1.6);g.closePath();g.fill();g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=Math.max(1,w*.08);g.stroke();
+   if(t>.55&&t<.68){g.fillStyle=`rgba(255,255,255,${(.68-t)*6})`;g.fillRect(0,0,W,H)}}}
+ let lights;
+ if(dm.post){
+  if(!card.O){card.O=document.createElement('canvas')}const O=card.O;if(O.width!==card.cv.width||O.height!==card.cv.height){O.width=card.cv.width;O.height=card.cv.height}
+  const og=O.getContext('2d');og.setTransform(card.dpr,0,0,card.dpr,0,0);
+  if(dm.post==='anam')o.anam=1;
+  lights=scene(og,W,H,c,acts,o,s);
+  if(dm.post==='fish'){bulge(g,O,W,H)}
+  else if(dm.post==='tilt'){g.clearRect(0,0,W,H);if(hasF)g.filter='saturate(1.6) contrast(1.08)';g.drawImage(O,0,0,W,H);if(hasF){for(const [y0,y1,b] of [[0,.3,4],[.3,.4,1.8],[.62,.72,1.8],[.72,1,4]]){g.save();g.beginPath();g.rect(0,H*y0,W,H*(y1-y0));g.clip();g.filter=`blur(${b}px) saturate(1.6)`;g.drawImage(O,0,0,W,H);g.restore()}}g.filter='none'}
+  else if(dm.post==='anam'){g.drawImage(O,0,0,W,H);const bar=Math.max(0,(H-W/2.39)/2);
+   for(const l of lights){const gg=g.createLinearGradient(l[0]-W*.45,0,l[0]+W*.45,0);gg.addColorStop(0,'rgba(110,150,255,0)');gg.addColorStop(.5,`rgba(140,175,255,${.55*l[2]})`);gg.addColorStop(1,'rgba(110,150,255,0)');g.fillStyle=gg;g.fillRect(l[0]-W*.45,l[1]-1.2,W*.9,2.4)}
+   g.fillStyle='#000';g.fillRect(0,0,W,bar);g.fillRect(0,H-bar,W,bar)}
+  else if(dm.post==='split'){g.drawImage(O,0,0,W,H);if(t>=.45){const c2={...c,focus:9.6};scene(og,W,H,c2,acts,o,s);const sx=W*.47;g.save();g.beginPath();g.rect(sx,0,W-sx,H);g.clip();g.drawImage(O,0,0,W,H);g.restore();const gg=g.createLinearGradient(sx-6,0,sx+6,0);gg.addColorStop(0,'rgba(255,255,255,0)');gg.addColorStop(.5,'rgba(255,255,255,.18)');gg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gg;g.fillRect(sx-6,0,12,H)}}
+ }else if(dm.smear){
+  const c1=camAt(dm,Math.max(0,t-.012),s),dy=c.yaw-c1.yaw;
+  if(Math.abs(dy)>.004){g.fillStyle='#000';g.fillRect(0,0,W,H);const N=7;for(let i=0;i<N;i++){g.globalAlpha=1/(i+1)*.9+.1;const ci={...c,yaw:c.yaw-dy*i*.8};scene(g,W,H,ci,acts,o,s)}g.globalAlpha=1}
+  else scene(g,W,H,c,acts,o,s);
+ }else scene(g,W,H,c,acts,o,s);
+ if(dm.pov){const sw=Math.sin(s*.006);for(const [x,d] of [[.2,1],[.8,-1]]){const hx=W*x+sw*d*W*.02,hy=H*.98-Math.abs(sw)*H*.03*d;g.fillStyle='#FFB892';g.beginPath();g.ellipse(hx,hy+H*.1,W*.07,H*.14,d*.3,0,TAU);g.fill();g.fillStyle='#f1c7a8';g.beginPath();g.ellipse(hx+d*W*.01,hy-H*.03,W*.045,H*.07,d*.3,0,TAU);g.fill()}}
+ map(g,W,H,dm,c,acts);
+ const lb=dm.lb?dm.lb(t,c):'';
+ if(lb!==card.lbt){card.lbt=lb;card.chip.textContent=lb;card.chip.hidden=!lb}
+}
+function n61(dm){return dm===demos[61]}
+
+/* ---------- cards runtime ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cards=[];
+for(const [n,dm] of Object.entries(demos)){setup(dm)}
+document.querySelectorAll('.card').forEach(el=>{
+ const n=+el.dataset.n,dm=demos[n];if(!dm)return;
+ const cv=el.querySelector('canvas'),c={el,cv,g:cv.getContext('2d'),dm,chip:el.querySelector('.chip'),t0:performance.now(),on:!RM,vis:false,dpr:1,W:1,H:1};
+ cards.push(c);el._c=c;
+ el.querySelector('.rp').onclick=()=>{c.t0=performance.now();c.on=true;c.pt=0};
+ el.querySelector('.st').onclick=()=>{if(c.on){c.on=false;c.pt=performance.now()}else{c.on=true;if(c.pt)c.t0+=performance.now()-c.pt;c.pt=0}};
+});
+const fit=c=>{const r=c.cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);c.dpr=d;c.W=r.width;c.H=r.height;c.cv.width=Math.round(r.width*d);c.cv.height=Math.round(r.height*d);c.dirty=1};
+const ro=new ResizeObserver(es=>es.forEach(e=>{const c=e.target._c;if(c)fit(c)}));
+cards.forEach(c=>{c.cv._c=c;ro.observe(c.cv)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{e.target._c.vis=e.isIntersecting}),{rootMargin:'120px'});
+cards.forEach(c=>io.observe(c.el));
+function draw1(c,now){if(!(c.W>2&&c.H>2))return;const s=c.on?now-c.t0:(c.pt?c.pt-c.t0:c.dm.dur*.62);const t=((s%c.dm.dur)+c.dm.dur)%c.dm.dur/c.dm.dur;try{frame(c,t,s)}catch(e){console.error(e)}}
+
+/* hero */
+const hcv=document.getElementById('hero'),hero={cv:hcv,g:hcv.getContext('2d'),dm:{dur:9000,cam:t=>{const a=K([[0,-80*D],[.5,80*D],[1,-80*D]]);return LK({x:Math.sin(a)*4.2,y:1.5,z:-Math.cos(a)*4.2,fov:78},[0,1.05,0])},acts:t=>[{...PERSON},{...PERSON,x:-1.2,z:1.6,face:Math.PI*.8,col:'#9DB1FF'}]},chip:document.getElementById('heroLb'),t0:performance.now(),on:!RM,vis:true,dpr:1,W:0,H:0};
+setup(hero.dm);hero.dm.lb=()=>'아크 샷 · 인물을 중심에 두고 반원';hcv._c=hero;ro.observe(hcv);new IntersectionObserver(es=>{hero.vis=es[0].isIntersecting}).observe(hcv);
+
+let last=0;
+function loop(now){if(now-last>30){last=now;for(const c of cards){if(c.vis&&(c.on||c.dirty)){c.dirty=0;draw1(c,now)}}if(hero.vis&&(hero.on||hero.dirty)){hero.dirty=0;draw1(hero,now)}}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+/* copy */
+document.querySelectorAll('.cp').forEach(b=>b.onclick=async()=>{const txt=b.previousElementSibling.textContent;try{await navigator.clipboard.writeText(txt);b.textContent='복사됨'}catch(e){b.textContent='길게 눌러 복사'}setTimeout(()=>b.textContent='복사',1600)});
+
+/* ---------- builder ---------- */
+const SP=[['천천히','slow and gradual'],['부드럽고 일정하게','smooth and steady'],['걷는 속도로','at walking pace'],['빠르게','fast'],['순간적으로 확','in a sudden snap']];
+const FR=[['인물을 화면 중앙에','keep the subject centered'],['눈높이 유지','hold eye level'],['얼굴을 화면 왼쪽 1/3에','keep the face on the left third'],['수평선 수평 유지','keep the horizon level'],['인물 크기 그대로','keep the subject the same size in frame']];
+const EN=[['얼굴 클로즈업에서','end on a close-up of the face'],['전신 풀샷에서','end on a full shot'],['넓은 전경에서','end on a wide view of the whole place'],['인물이 멈춰 서면','end when the subject stops'],['직접 쓰기','']];
+const bm=document.getElementById('bm'),bs=document.getElementById('bs'),bf=document.getElementById('bf'),be=document.getElementById('be'),bec=document.getElementById('bec'),bsc=document.getElementById('bsc');
+bm.innerHTML=CH.map(c=>`<optgroup label="${c[1]}">${T.filter(x=>x[1]===c[0]).map(x=>`<option value="${x[0]}">${pad(x[0])} ${x[2]} · ${esc(x[3])}</option>`).join('')}</optgroup>`).join('');
+const opt=(el,a)=>el.innerHTML=a.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('');
+opt(bs,SP);opt(bf,FR);opt(be,EN);bm.value='18';
+const enName=x=>x[3].replace(/\s*\(.*\)/,'');
+function build(){
+ const x=T.find(r=>r[0]===+bm.value),sp=SP[bs.value],fr=FR[bf.value],en=EN[be.value];
+ const custom=+be.value===EN.length-1;bec.hidden=!custom;
+ const endTxt=custom?bec.value.trim():en[1];
+ const cam=`${enName(x)}, ${sp[1]}, ${fr[1]}${endTxt?', '+endTxt:''}.`;
+ const scn=bsc.value.trim();
+ document.getElementById('out').innerHTML=`<b>CAMERA</b>  ${esc(cam)}\n<u>SCENE</u>  ${scn?esc(scn):'(장면 묘사를 따로 적어 주세요)'}`;
+ document.getElementById('outKo').textContent=`카메라: ${x[2]} · ${sp[0]} · ${fr[0]} · ${custom?(endTxt||'멈출 곳 미정'):en[0]+' 멈춤'}`;
+ const ck=[['무빙',1],['속도',1],['프레이밍',1],['엔드',!!endTxt],['장면 분리',!!scn]];
+ document.getElementById('chk').innerHTML=ck.map(k=>`<span class="${k[1]?'ok':'no'}">${k[1]?'✓':'·'} ${k[0]}</span>`).join('');
+ build.txt=`CAMERA: ${cam}\nSCENE: ${scn}`;
+}
+[bm,bs,bf,be,bec,bsc].forEach(el=>el.addEventListener('input',build));build();
+document.getElementById('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(build.txt);b.textContent='복사됨'}catch(er){b.textContent='길게 눌러 복사'}setTimeout(()=>b.textContent='프롬프트 복사',1600)};
+document.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{bm.value=b.dataset.n;build();document.getElementById('builder').scrollIntoView({behavior:RM?'auto':'smooth'})});
+
+/* active chapter chip */
+{const ls=[...document.querySelectorAll('#chs a')];
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)ls.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-35% 0px -60% 0px'});
+ document.querySelectorAll('.ch').forEach(c=>so.observe(c));}
+
+/* search */
+const qi=document.getElementById('q');
+qi.addEventListener('input',()=>{const v=qi.value.trim().toLowerCase();let any=false;
+ document.querySelectorAll('.ch').forEach(sec=>{let k=0;sec.querySelectorAll('.card,.mi').forEach(el=>{const x=T.find(r=>r[0]===+el.dataset.n);const m=!v||(x[2]+' '+x[3]+' '+x[5]).toLowerCase().includes(v);el.hidden=!m;if(m)k++});const mo=sec.querySelector('.more');if(mo)mo.hidden=![...mo.querySelectorAll('.mi')].some(e=>!e.hidden);sec.hidden=!k;if(k)any=true});
+ document.getElementById('none').hidden=any});
+if(location.hash){const el=document.querySelector(location.hash);if(el)setTimeout(()=>el.scrollIntoView(),50)}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
