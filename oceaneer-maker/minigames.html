@@ -1323,6 +1323,9 @@ h1,h2,h3{font-family:var(--f-title)}
 .title-panel{max-height:90%;overflow:auto}
 .title-panel .pal-say img{width:42px}.title-panel .pal-say .pal-line{font-size:12px}
 .title-panel .how{margin:4px 0}
+.pal{position:absolute;right:5%;bottom:1%;height:64%;aspect-ratio:3/4;z-index:2;animation:slidein .6s cubic-bezier(.2,.8,.2,1) both;pointer-events:none}
+.pal.maru{height:46%}
+.pal img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
 @media (prefers-reduced-motion:reduce){.ch::before,.msg-box .pl::before,.tbtn::before,.msg-box.ready .nxt{animation:none!important}}
 </style>
 <script>

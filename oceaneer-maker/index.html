@@ -1810,6 +1810,17 @@ const kidStage=G=>chapOf(Math.min(9,G.turn))>=2?2:chapOf(Math.min(9,G.turn));
 function setExp(exp,cls){const k=$("#kid");if(!k)return;const G=SAVE.game;k.innerHTML=kidSVG({stage:G?kidStage(G):0,look:look(),exp});k.classList.remove("jump","sad");if(cls){void k.offsetWidth;k.classList.add(cls)}}
 function showMentor(i){const g=$("#gst");if(!g)return;let m=$("#mtr");if(!m){m=E("div","mentor");m.id="mtr";g.appendChild(m)}m.innerHTML=mentorSVG(i)}
 function hideMentor(){const m=$("#mtr");if(m)m.remove()}
+/* 도우미 해루·마루 (한국해양재단 캐릭터): 장면 오른쪽에 등장 */
+function showPal(who,pose){const g=$("#gst");if(!g)return;hideMentor();let p=$("#pal");if(!p){p=E("div","pal");p.id="pal";g.appendChild(p)}p.className="pal "+who;p.innerHTML=`<img src="art/kmf/${who}${pose||1}.webp" alt="${who==="haru"?"해루":"마루"}">`}
+function hidePal(){const p=$("#pal");if(p)p.remove()}
+async function meetPals(G){
+  await talk("📖 바다 일기","바닷가에서 낡은 잠수모를 쓴 아이와 강아지 한 마리를 만났다.");
+  showPal("haru",1);setExp("o");await sleep(300);setExp("h");
+  await talks("해루 · 호기심 많은 탐험가",["안녕! 나는 해루야. 우연히 발견한 오래된 잠수모를 쓰면 바다의 목소리가 들려.","새로운 걸 알아내는 게 제일 좋아! 앞으로 10년 동안 네 바다 여행을 옆에서 도와줄게."]);
+  showPal("maru",2);
+  await talks("마루 · 바다를 지키는 수호자",["멍! 나는 마루야. 해루 곁을 늘 지키지.","바다의 작은 변화도 놓치지 않아. 위험한 순간엔 내가 먼저 알려 줄게!"]);
+  hidePal();G.palmet=true;persist();
+}
 function bubble(text){const g=$("#gst");if(!g)return;const b=E("div","hfl");b.textContent=text;g.appendChild(b);setTimeout(()=>b.remove(),1900)}
 function animStats(G,gains){let any=false;Object.entries(gains).forEach(([k,d])=>{const r=$("#st-"+k);if(!r)return;r.querySelector("i").style.width=G.stats[k]+"%";r.querySelector("b").textContent=Math.round(G.stats[k]);if(d>0){any=true;const f=E("span","fl","+"+d);r.appendChild(f);setTimeout(()=>f.remove(),1500);r.classList.add("glow");setTimeout(()=>r.classList.remove("glow"),1300)}});if(any)sfx("up")}
 const gainText=g=>Object.entries(g).filter(([,d])=>d>0).map(([k,d])=>`${STATN[k]} +${d}`).join(" · ");
@@ -1945,15 +1956,15 @@ function pickScreen(after,first){
 
 /* ============ 턴 사이 일반 이벤트 (장마다 3개) ============ */
 const EVT=[
- {ch:0,ic:"🌀",t:"저녁 뉴스에서 태풍이 올라온다는 소식이 나왔다.",q:"무엇을 할까?",o:[["태풍이 가는 길을 지도에서 찾아본다","태풍은 바다에서 힘을 얻어 올라온대. 바다와 날씨는 이어져 있구나.",{K:3,E:1}],["가족과 비상용품을 챙긴다","손전등, 물, 구급상자. 준비해 두니 마음이 놓였다.",{C:4,S:1}]]},
- {ch:0,ic:"🏊",t:"친구가 주말에 생존 수영을 배우러 가자고 했다.",q:"어떻게 할까?",o:[["같이 배우러 간다","물에 뜨는 법을 배웠다. 숨을 천천히 쉬는 게 중요했다.",{P:4,C:2}],["도서관에서 바다 책을 빌린다","바다 생물 도감이 정말 두꺼웠다. 밤새 읽고 싶었다.",{K:4}]]},
- {ch:0,ic:"🪼",t:"바닷가 모래 위에 해파리가 떠밀려 와 있었다.",q:"어떻게 할까?",o:[["만지지 않고 어른에게 알린다","죽은 해파리도 쏠 수 있대. 만지지 않길 잘했다.",{C:4,S:1}],["멀리서 사진을 찍어 도감에서 찾아본다","이름을 찾아보니 바다의 온도와도 관계가 있다고 한다.",{K:3,E:2}]]},
- {ch:1,ic:"🛳️",t:"수학여행에서 처음으로 큰 여객선을 탔다.",q:"배에 오르자마자 무엇을 할까?",o:[["구명조끼가 어디 있는지 먼저 확인한다","선원 아저씨가 칭찬해 주셨다. 안전은 확인부터!",{C:4,K:1}],["갑판에서 바다 사진을 찍는다","물보라 사이로 무지개가 보였다. 멋진 사진이 나왔다.",{T:3,S:1}]]},
- {ch:1,ic:"🧪",t:"새 학기 동아리를 정하는 날이다.",q:"어느 동아리에 들어갈까?",o:[["해양 과학 탐구반","바닷물 염도 실험을 했다. 숫자로 바다를 보는 게 재미있다.",{K:3,T:2}],["학교 방송반","바다 쓰레기 문제를 뉴스로 만들었다. 친구들이 많이 봤다.",{S:3,T:2}]]},
+ {ch:0,ic:"🌀",w:"멍! 태풍 소식이 들리면 바닷가나 방파제에는 절대 가면 안 돼. 어른 말씀을 꼭 따르자!",t:"저녁 뉴스에서 태풍이 올라온다는 소식이 나왔다.",q:"무엇을 할까?",o:[["태풍이 가는 길을 지도에서 찾아본다","태풍은 바다에서 힘을 얻어 올라온대. 바다와 날씨는 이어져 있구나.",{K:3,E:1}],["가족과 비상용품을 챙긴다","손전등, 물, 구급상자. 준비해 두니 마음이 놓였다.",{C:4,S:1}]]},
+ {ch:0,ic:"🏊",w:"물에 들어갈 땐 준비 운동부터! 꼭 어른과 함께, 안전한 곳에서 해야 해.",t:"친구가 주말에 생존 수영을 배우러 가자고 했다.",q:"어떻게 할까?",o:[["같이 배우러 간다","물에 뜨는 법을 배웠다. 숨을 천천히 쉬는 게 중요했다.",{P:4,C:2}],["도서관에서 바다 책을 빌린다","바다 생물 도감이 정말 두꺼웠다. 밤새 읽고 싶었다.",{K:4}]]},
+ {ch:0,ic:"🪼",w:"잠깐! 해파리는 죽어 있어도 쏠 수 있어. 맨손으로 만지면 안 돼!",t:"바닷가 모래 위에 해파리가 떠밀려 와 있었다.",q:"어떻게 할까?",o:[["만지지 않고 어른에게 알린다","죽은 해파리도 쏠 수 있대. 만지지 않길 잘했다.",{C:4,S:1}],["멀리서 사진을 찍어 도감에서 찾아본다","이름을 찾아보니 바다의 온도와도 관계가 있다고 한다.",{K:3,E:2}]]},
+ {ch:1,ic:"🛳️",w:"배에 타면 구명조끼가 어디 있는지, 비상구가 어디인지부터 확인하자!",t:"수학여행에서 처음으로 큰 여객선을 탔다.",q:"배에 오르자마자 무엇을 할까?",o:[["구명조끼가 어디 있는지 먼저 확인한다","선원 아저씨가 칭찬해 주셨다. 안전은 확인부터!",{C:4,K:1}],["갑판에서 바다 사진을 찍는다","물보라 사이로 무지개가 보였다. 멋진 사진이 나왔다.",{T:3,S:1}]]},
+ {ch:1,ic:"🧪",h:"바닷물이 왜 짠지 궁금하지 않아? 나는 실험이 제일 재미있더라!",t:"새 학기 동아리를 정하는 날이다.",q:"어느 동아리에 들어갈까?",o:[["해양 과학 탐구반","바닷물 염도 실험을 했다. 숫자로 바다를 보는 게 재미있다.",{K:3,T:2}],["학교 방송반","바다 쓰레기 문제를 뉴스로 만들었다. 친구들이 많이 봤다.",{S:3,T:2}]]},
  {ch:1,ic:"📚",t:"시험 기간이 다가왔다. 할 일이 많다.",q:"어떻게 공부할까?",o:[["계획을 세우고 쉬는 시간도 지킨다","계획대로 하니 덜 지치고 머리에도 잘 들어왔다.",{K:3,P:1,C:1}],["주말에 몰아서 한꺼번에 한다","많이 외웠지만 너무 피곤했다. 다음엔 나눠서 해야지.",{K:4}]]},
- {ch:2,ic:"🤢",t:"실습선 첫날, 배가 흔들려 멀미가 심하다.",q:"어떻게 할까?",o:[["선배에게 멀미를 줄이는 요령을 묻는다","먼 수평선을 보고 바람을 쐬라고 하셨다. 한결 나아졌다.",{S:3,C:2}],["물을 조금씩 마시며 끝까지 버틴다","힘들었지만 해냈다. 몸이 바다에 조금씩 익숙해진다.",{P:3,C:2}]]},
- {ch:2,ic:"📊",t:"해양 쓰레기 조사 자료를 정리하는 일을 맡았다.",q:"무엇에 집중할까?",o:[["자료를 표와 그래프로 정리한다","어느 해변에 어떤 쓰레기가 많은지 한눈에 보였다.",{K:3,T:2}],["정리한 결과를 지역 봉사단과 나눈다","봉사단이 다음 청소 장소를 정할 때 내 자료를 썼다.",{S:3,E:2}]]},
- {ch:2,ic:"🌏",t:"다른 나라 학생들과 바다를 주제로 교류하는 날이다.",q:"무엇을 해 볼까?",o:[["우리 바다 이야기를 들려준다","갯벌 이야기를 하자 모두 신기해했다. 바다는 서로를 잇는다.",{S:4,K:1}],["함께 발표 자료를 만든다","나라마다 바다를 지키는 방법이 달랐다. 많이 배웠다.",{T:3,K:1,S:1}]]},
+ {ch:2,ic:"🤢",w:"멀미가 심하면 무리하지 마. 먼 수평선을 보고, 힘들면 꼭 선배에게 말해.",t:"실습선 첫날, 배가 흔들려 멀미가 심하다.",q:"어떻게 할까?",o:[["선배에게 멀미를 줄이는 요령을 묻는다","먼 수평선을 보고 바람을 쐬라고 하셨다. 한결 나아졌다.",{S:3,C:2}],["물을 조금씩 마시며 끝까지 버틴다","힘들었지만 해냈다. 몸이 바다에 조금씩 익숙해진다.",{P:3,C:2}]]},
+ {ch:2,ic:"📊",h:"자료를 모으면 바다가 하는 이야기가 들려. 어떤 쓰레기가 많은지 같이 볼까?",t:"해양 쓰레기 조사 자료를 정리하는 일을 맡았다.",q:"무엇에 집중할까?",o:[["자료를 표와 그래프로 정리한다","어느 해변에 어떤 쓰레기가 많은지 한눈에 보였다.",{K:3,T:2}],["정리한 결과를 지역 봉사단과 나눈다","봉사단이 다음 청소 장소를 정할 때 내 자료를 썼다.",{S:3,E:2}]]},
+ {ch:2,ic:"🌏",h:"나라는 달라도 바다는 이어져 있어. 우리 바다 이야기를 들려주자!",t:"다른 나라 학생들과 바다를 주제로 교류하는 날이다.",q:"무엇을 해 볼까?",o:[["우리 바다 이야기를 들려준다","갯벌 이야기를 하자 모두 신기해했다. 바다는 서로를 잇는다.",{S:4,K:1}],["함께 발표 자료를 만든다","나라마다 바다를 지키는 방법이 달랐다. 많이 배웠다.",{T:3,K:1,S:1}]]},
  {ch:3,ic:"🎤",t:"첫 면접을 앞두고 있다. 떨린다.",q:"어떻게 준비할까?",o:[["친구와 모의 면접을 해 본다","말할수록 자신감이 생겼다. 내 경험이 곧 내 이야기다.",{S:3,C:2}],["지금까지의 활동을 포트폴리오로 정리한다","바다 일기부터 실습 기록까지, 쌓아 온 게 많았다.",{T:3,K:2}]]},
  {ch:3,ic:"🏫",t:"초등학교 친구들을 오랜만에 만났다. 모두 다른 꿈을 꾸고 있다.",q:"무엇을 할까?",o:[["친구들의 꿈 이야기를 듣는다","바다와 상관없어 보이는 일도 바다와 이어져 있었다.",{S:3,E:1}],["어릴 적 바다 일기를 함께 읽는다","삐뚤빼뚤한 글씨 속에 지금의 내가 있었다.",{K:2,E:2}]]},
  {ch:3,ic:"📝",t:"일에 필요한 자격증 시험 공고가 났다.",q:"어떻게 할까?",o:[["이론 공부를 꼼꼼히 한다","어려운 용어도 하나씩 익혔다. 합격 소식이 기다려진다.",{K:3,C:2}],["실기와 체력 준비를 한다","매일 조금씩 연습했다. 몸이 먼저 기억하게 되었다.",{P:4,T:1}]]}];
@@ -1964,6 +1975,8 @@ async function runEvent(G){
   G.used=G.used||[];const pool=EVT.map((e,i)=>i).filter(i=>EVT[i].ch===chapOf(t)&&!G.used.includes(i));if(!pool.length)return;
   const i=pool[Math.random()*pool.length|0],e=EVT[i];hideMentor();
   await talk(e.ic+" 그날의 일",e.t);
+  if(e.w){showPal("maru",3);await talk("마루",e.w);hidePal()}
+  else if(e.h){showPal("haru",2);await talk("해루",e.h);hidePal()}
   const c=await choose(e.ic+" 그날의 일",e.q,e.o.map(o=>o[0])),o=e.o[c];
   const gains={};Object.entries(o[2]).forEach(([k,d])=>{const nv=Math.max(0,Math.min(100,G.stats[k]+d));gains[k]=nv-G.stats[k];G.stats[k]=nv});
   G.used.push(i);G.evd=true;persist();setExp("h","jump");animStats(G,gains);bubble(gainText(gains));
@@ -2019,6 +2032,7 @@ async function stepIntro(){
   setView(gameShell(G),"game-v");G.seen=G.seen||[];
   if([0,3,6,8].includes(t)&&!G.seen.includes(t)){await chapterCard(chapOf(t));G.seen.push(t);persist()}
   await talk("📖 바다 일기",TURNTXT[t]);
+  if(t===0&&!G.palmet)await meetPals(G);
   if(m&&!G.md){
     showMentor(mi);setExp("o");await sleep(300);setExp("n");
     await talks(`${m.n} · ${m.role}`,m.lines);
@@ -2248,6 +2262,9 @@ h1,h2,h3{font-family:var(--f-title)}
 .title-panel{max-height:90%;overflow:auto}
 .title-panel .pal-say img{width:42px}.title-panel .pal-say .pal-line{font-size:12px}
 .title-panel .how{margin:4px 0}
+.pal{position:absolute;right:5%;bottom:1%;height:64%;aspect-ratio:3/4;z-index:2;animation:slidein .6s cubic-bezier(.2,.8,.2,1) both;pointer-events:none}
+.pal.maru{height:46%}
+.pal img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
 @media (prefers-reduced-motion:reduce){.ch::before,.msg-box .pl::before,.tbtn::before,.msg-box.ready .nxt{animation:none!important}}
 </style>
 <script>
