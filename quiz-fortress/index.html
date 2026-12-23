@@ -1,9 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>퀴즈 포트리스</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gothic+A1:wght@500;700;800;900&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout: a wooden game cabinet — parchment panels in dark wood frames on a cocoa ground, framing one landscape battlefield. Deliberately single warm theme. */
 :root{
@@ -18,9 +16,9 @@
   --ok:#2f9e4c;
   --bad:#d9443c;
   --soft:#efe0c2;
-  --font-title:"Bagel Fat One","Gothic A1","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  --font-display:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  --font-body:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --font-title:"QF Title","QF Menu","Apple SD Gothic Neo","Malgun Gothic",sans-serif;   /* 제목·큰 숫자: Bagel Fat One */
+  --font-display:"QF Menu","Apple SD Gothic Neo","Malgun Gothic",sans-serif;               /* 메뉴·버튼·짧은 말: Jua */
+  --font-body:"QF Body","Apple SD Gothic Neo","Malgun Gothic",sans-serif;                  /* 문제·해설·긴 글: Pretendard */
   color-scheme: light;
 }
 html,body{height:100%}
@@ -32,7 +30,7 @@ body{
 }
 .wrap{max-width:1240px;margin:0 auto;padding-block:16px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
 .panel{background:var(--paper);border:4px solid var(--ink);border-radius:16px;box-shadow:inset 0 0 0 3px var(--grid),0 6px 0 var(--ink)}
-h1,h2,h3{font-family:var(--font-display);font-weight:800;text-wrap:balance;margin:0}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;text-wrap:balance;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px var(--p1)!important}
 ::selection{background:var(--sun);color:var(--ink)}
@@ -333,9 +331,9 @@ textarea{width:100%;min-height:150px;border:3px solid var(--ink);border-radius:1
 /* ================= 업그레이드: 글꼴 역할 · 게임 화면 · 상태 ================= */
 /* 제목 글꼴(Bagel Fat One)은 굵기 하나뿐이라 400으로 고정해 가짜 굵기를 막아요 */
 .hero h1,.ribbon,.verdict,.rcard h4,.score big,#turnLabel,.timer,.readout,.effect .big,.end-title{font-family:var(--font-title);font-weight:400;letter-spacing:0}
-.chip,.tag,.tcard b,.label,.wind,.turnflag,.ptop b,.tankrow .who,.choice,.plate,.pill,.rcard .kicker,.opt h2,.qtext,kbd{font-weight:800}
-.qtext{font-family:var(--font-display);font-weight:800;line-height:1.4;word-break:keep-all}
-.choice{font-family:var(--font-display);word-break:keep-all;line-height:1.3}
+.btn,.chip,.tag,.tcard b,.label,.wind,.turnflag,.ptop b,.tankrow .who,.plate,.pill,.rcard .kicker,.opt h2,.item,kbd{font-weight:400}
+.qtext{font-family:var(--font-body);font-weight:700;line-height:1.45;word-break:keep-all;letter-spacing:-.01em}
+.choice{font-family:var(--font-body);font-weight:700;word-break:keep-all;line-height:1.3}
 .hero p,.tcard small,.result p,.effect span,.wr,.modal .fmt{word-break:keep-all}
 .hero h1{font-size:clamp(46px,7vw,80px);line-height:1.05}
 .verdict{font-size:clamp(34px,5.5vw,46px)}
@@ -407,9 +405,57 @@ html{scrollbar-color:var(--plate-dk) var(--cocoa)}
 }
 .firebtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1}
 .firebtn .fl{font-family:var(--font-title);font-weight:400;font-size:30px}
-.firebtn small{font-size:12px;font-weight:800;word-break:keep-all}
+.firebtn small{font-size:12px;white-space:nowrap;font-weight:800;word-break:keep-all}
 #turnLabel{color:#fff!important}
 @media (prefers-reduced-motion:reduce){.timer.hurry,.btn.firebtn.charging{animation:none}}
+
+/* ================= 공통 디자인 지침 반영: 카드 줄이기 · 각 줄이기 · 장면 중심 ================= */
+/* 모서리: 알약·과한 라운드를 줄이고 역할마다 다르게 */
+.btn{border-radius:8px}.btn.small{border-radius:7px}.btn.big{border-radius:10px}
+.chip{border-radius:6px}.pill,.modal .pill{border-radius:5px}.tag{border-radius:5px}
+.choice,.qtext,.effect.info,.wr{border-radius:8px}.modal .box{border-radius:12px}
+.panel,#setup .panel{border-radius:10px}.stage{border-radius:12px}
+.item{border-radius:7px}.timer,.center{border-radius:8px}.hpbar,.pclip,.gauge{border-radius:5px}
+
+/* 시작 화면: 매달린 나무 간판 + 한 장의 양피지 게시판 */
+#setup .hero{position:relative;margin-top:22px;background:linear-gradient(#7a5540,#5c4033 55%,#4a3428);border:5px solid var(--wd);border-radius:6px;box-shadow:inset 0 0 0 3px #8e6a52,inset 0 6px 0 rgba(255,255,255,.08),0 8px 0 var(--wd);
+  background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 2px,transparent 2px 14px),linear-gradient(#7a5540,#5c4033 55%,#4a3428)}
+#setup .hero::before,#setup .hero::after{content:"";position:absolute;top:-26px;width:8px;height:26px;background:linear-gradient(90deg,#8a8f99,#c9ced6,#8a8f99);border:2px solid var(--wd);border-bottom:0}
+#setup .hero::before{left:18%}#setup .hero::after{right:18%}
+#setup .hero p{color:#f3e3c8}
+#setup .hero canvas{border-color:var(--wd);box-shadow:inset 0 0 0 3px #8e6a52;border-radius:4px}
+#setup .setup-grid{background:var(--parch);border:5px solid var(--wd);border-radius:10px;box-shadow:inset 0 0 0 4px var(--plate),0 8px 0 var(--wd);gap:0;padding:10px 8px}
+#setup .setup-grid>.opt{background:none;border:0;box-shadow:none;border-radius:0;padding:14px 18px}
+#setup .setup-grid>.opt+.opt{border-top:2px solid var(--plate)}
+#setup .setup-grid>.opt:nth-child(2){border-top:0;border-left:2px solid var(--plate)}
+#setup .opt h2{border-radius:4px}
+/* 탱크 고르기: 카드 대신 받침대 위의 캐릭터 */
+#setup .tcards{gap:14px}
+#setup .tcard{background:none;border:0;box-shadow:none;border-radius:0;padding:0 4px 8px;position:relative}
+#setup .tcard canvas{border:4px solid var(--plate-dk);border-radius:6px 6px 0 0;border-bottom:0}
+#setup .tcard>b{display:block;margin-top:-2px;background:linear-gradient(#7a5540,#5c4033);color:var(--gold-hi);text-align:center;padding:4px 6px;border:3px solid var(--wd);border-radius:0 0 6px 6px;font-size:19px;text-shadow:0 2px 0 var(--wd)}
+#setup .tcard small,#setup .tcard .stats{padding:0 4px}
+#setup .tcard[aria-pressed="true"]{background:none;box-shadow:none}
+#setup .tcard[aria-pressed="true"] canvas{border-color:var(--gold);box-shadow:0 0 0 3px var(--wd),0 0 18px rgba(255,201,40,.8)}
+#setup .tcard[aria-pressed="true"]>b{background:linear-gradient(var(--gold-hi),var(--gold) 55%,var(--gold-dk));color:var(--wd);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+#setup .tcard:hover canvas{border-color:var(--wood)}
+.start-row{margin-top:6px}
+
+/* 화면 전환 덧문 */
+#shutter{position:fixed;inset:0;z-index:80;pointer-events:none}
+#shutter i{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.1) 0 3px,transparent 3px 46px),linear-gradient(#7a5540,#5c4033);border:5px solid var(--wd);box-shadow:inset 0 0 0 4px #8e6a52;transition:transform .42s cubic-bezier(.7,0,.2,1)}
+#shutter i:first-child{left:0;transform:translateX(-101%)}
+#shutter i:last-child{right:0;transform:translateX(101%)}
+#shutter.close i{transform:translateX(0)}
+#shutter.open i:first-child{transform:translateX(-101%)}
+#shutter.open i:last-child{transform:translateX(101%)}
+
+@media (max-width:760px){
+  #setup .setup-grid>.opt:nth-child(2){border-left:0;border-top:2px solid var(--plate)}
+  #setup .tcard{display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:10px}
+  #setup .tcard canvas{grid-row:1/5;border-radius:6px;border-bottom:4px solid var(--plate-dk)}
+  #setup .tcard>b{border-radius:6px;margin:0}
+}
 </style>
 
 <!-- ================= SETUP ================= -->
@@ -443,7 +489,6 @@ html{scrollbar-color:var(--plate-dk) var(--cocoa)}
         <button class="chip" data-v="mid">3~4학년</button>
         <button class="chip" data-v="high">5~6학년</button>
       </div>
-      <div class="subrow">모든 문제는 4지선다로 나와요.</div>
     </div>
     <div class="panel opt wide">
       <h2><span class="num">3</span>어떤 과목을 풀까요?</h2>
@@ -478,7 +523,7 @@ html{scrollbar-color:var(--plate-dk) var(--cocoa)}
     <button class="btn primary big" id="startBtn">게임 시작!</button>
     <span id="setupMsg" role="status"></span>
   </div>
-  <p class="help">조작법(원작과 같아요): <kbd>↑</kbd><kbd>↓</kbd> 각도, <kbd>←</kbd><kbd>→</kbd> 이동, <kbd>스페이스</kbd>를 누르고 있으면 파워가 차오르고 떼는 순간 발사돼요. 지난번 파워는 게이지 위 빨간 표시로 남아요. 태블릿에서는 화면 아래 버튼을 쓰세요.</p>
+  <p class="help"><kbd>↑</kbd><kbd>↓</kbd> 각도 · <kbd>←</kbd><kbd>→</kbd> 이동 · <kbd>스페이스</kbd> 길게 눌렀다 떼면 발사</p>
 </section>
 
 <!-- ================= GAME ================= -->
@@ -522,7 +567,7 @@ html{scrollbar-color:var(--plate-dk) var(--cocoa)}
         <button class="btn pbtn" id="angDn" style="grid-area:dn" aria-label="각도 내리기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
         <button class="btn pbtn" id="mvR" style="grid-area:r" aria-label="오른쪽으로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
-      <button class="btn primary firebtn" id="fireBtn"><span class="fl">발사</span><small>누르고 있다가 떼기</small></button>
+      <button class="btn primary firebtn" id="fireBtn"><span class="fl">발사</span><small>길게 눌렀다 떼기</small></button>
     </div>
     <div class="sysbtns">
       <button class="btn small" id="passBtn">이번 차례 넘기기</button>
@@ -534,6 +579,7 @@ html{scrollbar-color:var(--plate-dk) var(--cocoa)}
 </section>
 
 <!-- ================= MODALS ================= -->
+<div id="shutter" hidden aria-hidden="true"><i></i><i></i></div>
 <div class="modal" id="quizModal" hidden>
   <div class="box panel" role="dialog" aria-modal="true" aria-labelledby="qText">
     <div class="qhead" id="qHead"></div>
@@ -979,7 +1025,7 @@ function drawHero(){
   c.fillStyle=INK; c.beginPath(); c.arc(x2-60,gy(x2-60)-6,6,0,7); c.fill();
   drawTank(c,'turtle',x1,gy(x1)+2,1,52,1.6);
   drawTank(c,'rabbit',x2,gy(x2)+2,-1,135,1.6);
-  c.font='22px "Bagel Fat One", sans-serif'; c.fillStyle=INK; c.textAlign='center'; c.fillText('7 × 8 = ?',w/2,gy(w/2)+48);
+  c.font='22px "QF Title", sans-serif'; c.fillStyle=INK; c.textAlign='center'; c.fillText('7 × 8 = ?',w/2,gy(w/2)+48);
 }
 
 /* ===================== 게임 상태 ===================== */
@@ -1332,8 +1378,8 @@ function renderControls(){
     b.disabled=!can||(k==='aim'&&game.turn.aim)||(k==='shield'&&p.shield);
     b.onclick=()=>useItem(k); box.appendChild(b);
   }); }
-  const base=(p.buff==='good'?'황금탄 장전(위력 130%)! ':p.buff==='bad'?'비구름 때문에 위력 70%, 이동 절반. ':'')+'↑↓ 각도 · ←→ 이동 · 스페이스(또는 발사 버튼)를 누르고 있다가 원하는 파워에서 떼세요.';
-  const hints={quiz:'문제를 풀면 조준할 수 있어요.',aim:p.ai?'컴퓨터가 각도를 맞추고 파워를 모으는 중이에요.':(game.turn.shot?`${ITEMS[game.turn.shot].name} 장전! `+base:base+(p.lastPower!=null?' 게이지 위 빨간 표시가 지난번 파워예요.':'')),flying:'포탄이 날아가는 중…',settle:'',over:'',intro:''};
+  const base=(p.buff==='good'?'황금탄 장전(위력 130%)! ':p.buff==='bad'?'비구름 때문에 위력 70%, 이동 절반. ':'')+'발사 버튼(스페이스)을 길게 눌렀다 떼세요.';
+  const hints={quiz:'문제를 풀면 조준할 수 있어요.',aim:p.ai?'컴퓨터가 각도를 맞추고 파워를 모으는 중이에요.':(game.turn.shot?`${ITEMS[game.turn.shot].name} 장전! `+base:base+(p.lastPower!=null?' 빨간 표시는 지난번 파워.':'')),flying:'포탄이 날아가는 중…',settle:'',over:'',intro:''};
   $('#hint').textContent=hints[game.phase]||'';
 }
 const dialCv=$('#dial'), dctx=dialCv.getContext('2d');
@@ -1359,9 +1405,9 @@ function drawDial(p){
   const [px,py]=pt(worldAngle(p),R-10);
   c.lineWidth=6; c.lineCap='round'; c.strokeStyle=p.color; c.beginPath(); c.moveTo(cx,cy); c.lineTo(px,py); c.stroke();
   c.fillStyle=INK; c.beginPath(); c.arc(cx,cy,6,0,7); c.fill();
-  c.font='26px "Bagel Fat One", sans-serif'; c.textAlign='center'; c.textBaseline='alphabetic'; c.fillStyle=INK;
+  c.font='26px "QF Title", sans-serif'; c.textAlign='center'; c.textBaseline='alphabetic'; c.fillStyle=INK;
   c.fillText(`${Math.round(p.rel)}°`,cx,cy-56>40?cy-58:40);
-  c.font='800 13px "Gothic A1", sans-serif'; c.fillStyle='#6e5340'; c.fillText(`${p.t.minA}~${p.t.maxA}°`,cx,cy-38);
+  c.font="700 13px 'QF Body', sans-serif"; c.fillStyle='#6e5340'; c.fillText(`${p.t.minA}~${p.t.maxA}°`,cx,cy-38);
 }
 function liveReadout(){
   const p=curP();
@@ -1501,7 +1547,7 @@ function render(){
     }
     if(q.buff==='bad'&&!q.dead) drawRainCloud(c,q);
     if(!q.dead){
-      const ty=q.y-66; c.font='15px "Bagel Fat One", sans-serif'; c.textAlign='center'; c.textBaseline='middle';
+      const ty=q.y-66; c.font='15px "QF Title", sans-serif'; c.textAlign='center'; c.textBaseline='middle';
       const tw=c.measureText(q.label).width+14; rr(c,q.x-tw/2,ty-10,tw,20,7); c.fillStyle=q.color; c.fill(); c.lineWidth=2; c.strokeStyle=INK; c.stroke();
       c.fillStyle='#fff'; c.fillText(q.label,q.x,ty+1);
       rr(c,q.x-22,ty+14,44,7,3.5); c.fillStyle='#fff'; c.fill(); c.stroke();
@@ -1512,7 +1558,7 @@ function render(){
   if(['quiz','aim'].includes(game.phase)&&!p.dead){ const by=p.y-96+Math.sin(game.timer*5)*4; c.fillStyle='#ffc83a'; c.strokeStyle=INK; c.lineWidth=2.5; c.beginPath(); c.moveTo(p.x-9,by);c.lineTo(p.x+9,by);c.lineTo(p.x,by+11);c.closePath(); c.fill(); c.stroke(); }
   // 드래그 선
   if(game.phase==='aim'&&!p.dead){
-    const txt=game.charging?`${Math.round(p.rel)}° · 파워 ${Math.round(p.power*100)}`:`${Math.round(p.rel)}°`; c.font='17px "Bagel Fat One", sans-serif'; c.textAlign='center'; c.textBaseline='middle';
+    const txt=game.charging?`${Math.round(p.rel)}° · 파워 ${Math.round(p.power*100)}`:`${Math.round(p.rel)}°`; c.font='17px "QF Title", sans-serif'; c.textAlign='center'; c.textBaseline='middle';
     const tx=clamp(p.x,70,W-70), ty=p.y+26; const tw=c.measureText(txt).width+16; rr(c,tx-tw/2,ty-12,tw,24,8); c.fillStyle='#fff'; c.fill(); c.strokeStyle=INK; c.lineWidth=2; c.stroke(); c.fillStyle=INK; c.fillText(txt,tx,ty+1);
   }
   // 포탄
@@ -1523,7 +1569,7 @@ function render(){
     const col=s.mod==='special'?'#ffc83a':s.mod==='teleport'?'#a57cff':s.mod==='power'?'#ff6a55':bf==='good'?'#ffcf33':bf==='bad'?'#8a93a6':INK;
     const rad=(s.mod==='special'?9:6)*(bf==='good'?1.3:bf==='bad'?.8:1);
     if(bf==='good'&&s.y>=0&&!D3){ const g=c.createRadialGradient(s.x,s.y,2,s.x,s.y,rad*3); g.addColorStop(0,'rgba(255,220,90,.7)'); g.addColorStop(1,'rgba(255,220,90,0)'); c.fillStyle=g; c.beginPath(); c.arc(s.x,s.y,rad*3,0,7); c.fill(); }
-    if(s.y<0){ const ax=clamp(s.x,12,W-12); c.fillStyle=col; c.beginPath(); c.moveTo(ax,6); c.lineTo(ax-8,20); c.lineTo(ax+8,20); c.closePath(); c.fill(); c.font='13px "Bagel Fat One", sans-serif'; c.textAlign='center'; c.fillStyle=INK; c.fillText(Math.round(-s.y)+'',ax,32); continue; }
+    if(s.y<0){ const ax=clamp(s.x,12,W-12); c.fillStyle=col; c.beginPath(); c.moveTo(ax,6); c.lineTo(ax-8,20); c.lineTo(ax+8,20); c.closePath(); c.fill(); c.font='13px "QF Title", sans-serif'; c.textAlign='center'; c.fillStyle=INK; c.fillText(Math.round(-s.y)+'',ax,32); continue; }
     if(D3) continue;
     c.beginPath(); c.arc(s.x,s.y,rad,0,7); c.fillStyle=col; c.fill(); c.lineWidth=2; c.strokeStyle=INK; c.stroke();
     c.fillStyle='rgba(255,255,255,.7)'; c.beginPath(); c.arc(s.x-2,s.y-2,rad/3,0,7); c.fill();
@@ -1537,7 +1583,7 @@ function render(){
   }
   // 팝업 글자
   for(const q of game.popups){
-    c.globalAlpha=Math.min(1,q.life*1.5); c.font=`${q.size}px "Bagel Fat One", sans-serif`; c.textAlign='center'; c.textBaseline='middle';
+    c.globalAlpha=Math.min(1,q.life*1.5); c.font=`${q.size}px "QF Title", sans-serif`; c.textAlign='center'; c.textBaseline='middle';
     const x=clamp(q.x,90,W-90); c.lineWidth=5; c.strokeStyle='#fff'; c.strokeText(q.text,x,q.y); c.fillStyle=q.color; c.fillText(q.text,x,q.y); c.globalAlpha=1;
   }
   c.setTransform(dpr,0,0,dpr,0,0);
@@ -1580,9 +1626,9 @@ function drawBanner(c,b){
     rr(c,-230,-62,460,124,30); c.fillStyle='#5b6680'; c.fill(); c.strokeStyle=INK; c.lineWidth=4; c.stroke();
   }
   c.textAlign='center'; c.textBaseline='middle';
-  c.font='56px "Bagel Fat One", sans-serif'; c.lineWidth=8; c.strokeStyle=b.kind==='good'?'#fff':INK; c.strokeText(b.title,0,-14);
+  c.font='56px "QF Title", sans-serif'; c.lineWidth=8; c.strokeStyle=b.kind==='good'?'#fff':INK; c.strokeText(b.title,0,-14);
   c.fillStyle=b.kind==='good'?'#c2410c':'#ffffff'; c.fillText(b.title,0,-14);
-  c.font='24px "Bagel Fat One", sans-serif'; c.lineWidth=5; c.strokeStyle=b.kind==='good'?'#fff':INK; c.strokeText(b.sub,0,32); c.fillStyle=INK; if(b.kind==='bad') c.fillStyle='#e3e8f0'; c.fillText(b.sub,0,32);
+  c.font='24px "QF Title", sans-serif'; c.lineWidth=5; c.strokeStyle=b.kind==='good'?'#fff':INK; c.strokeText(b.sub,0,32); c.fillStyle=INK; if(b.kind==='bad') c.fillStyle='#e3e8f0'; c.fillText(b.sub,0,32);
   c.restore();
 }
 function drawRewardFx(c,f){
@@ -1597,9 +1643,9 @@ function drawRewardFx(c,f){
     c.save(); c.translate(x,y); c.rotate(t*1.4); c.fillStyle='rgba(255,216,77,.55)';
     for(let i=0;i<12;i++){ c.rotate(Math.PI/6); c.beginPath(); c.moveTo(0,0); c.lineTo(R*2.6,-R*.28); c.lineTo(R*2.6,R*.28); c.closePath(); c.fill(); }
     c.restore();
-    c.font=`${Math.round(30*s/1.35)}px "Bagel Fat One", sans-serif`; c.textAlign='center'; c.textBaseline='middle'; c.lineWidth=6; c.strokeStyle='#fff';
+    c.font=`${Math.round(30*s/1.35)}px "QF Title", sans-serif`; c.textAlign='center'; c.textBaseline='middle'; c.lineWidth=6; c.strokeStyle='#fff';
     const label=(f.k==='special'?'필살탄 획득!':'보상 획득!'); c.strokeText(label,x,y-R-26); c.fillStyle=INK; c.fillText(label,x,y-R-26);
-    c.font=`${Math.round(36*s/1.35)}px "Bagel Fat One", sans-serif`; c.strokeText(ITEMS[f.k].name,x,y+R+28); c.fillStyle='#c2410c'; c.fillText(ITEMS[f.k].name,x,y+R+28);
+    c.font=`${Math.round(36*s/1.35)}px "QF Title", sans-serif`; c.strokeText(ITEMS[f.k].name,x,y+R+28); c.fillStyle='#c2410c'; c.fillText(ITEMS[f.k].name,x,y+R+28);
   }
   c.beginPath(); c.arc(x,y,R,0,7); c.fillStyle=ITEMS[f.k].color; c.fill(); c.lineWidth=4; c.strokeStyle=INK; c.stroke();
   const img=ITEM_IMG[f.k]; if(img&&img.complete) c.drawImage(img,x-R*.62,y-R*.62,R*1.24,R*1.24);
@@ -1916,8 +1962,8 @@ function thumbRenderer(w,h){
     thumbR.setPixelRatio(1); thumbR.setSize(w,h,false); return thumbR;
   }catch(e){ return null; }
 }
-function studio(){
-  const sc=new THREE.Scene();
+function studio(bg){
+  const sc=new THREE.Scene(); sc.background=new THREE.Color(bg||'#cde8f6');
   sc.add(new THREE.HemisphereLight(0xd6ecff,0xc79a62,.9));
   const l=new THREE.DirectionalLight(0xfff1d6,1.25); l.position.set(-5,10,9); l.castShadow=true; l.shadow.mapSize.set(1024,1024); Object.assign(l.shadow.camera,{left:-8,right:8,top:6,bottom:-4}); sc.add(l);
   return sc;
@@ -1937,7 +1983,7 @@ function thumbTo(ctx2,key,face,w,h){
 }
 function heroTo(cv2){
   const w=cv2.width,h=cv2.height, r=thumbRenderer(w*2,h*2); if(!r) return false;
-  const sc=studio(); sc.fog=new THREE.Fog('#ecdfc6',30,80);
+  const sc=studio('#a9d8f2'); sc.fog=new THREE.Fog('#d9e9ee',40,90);
   const slab=sandSlab(22,5); sc.add(slab);
   const mtn=new THREE.MeshStandardMaterial({color:'#9c93b8',roughness:1,flatShading:true});
   [[-12,-26,8,7],[0,-30,11,9],[12,-27,8,6]].forEach(([x,z,rr2,ht])=>{ const m=new THREE.Mesh(new THREE.ConeGeometry(rr2,ht,7),mtn); m.position.set(x,ht/2-2,z); sc.add(m); });
@@ -1980,11 +2026,11 @@ function endGame(winner){
   $('#endModal').hidden=false; setTimeout(()=>$('#endAgain').focus(),50);
 }
 function goHome(){ game=null; $('#quizModal').hidden=true; $('#endModal').hidden=true; $('#menuModal').hidden=true; $('#game').hidden=true; $('#setup').hidden=false; refreshSetup(); window.scrollTo({top:0}); }
-$('#endAgain').onclick=()=>startGame();
-$('#endHome').onclick=goHome;
+$('#endAgain').onclick=()=>shutter(startGame);
+$('#endHome').onclick=()=>shutter(goHome);
 $('#menuBtn').onclick=()=>{ $('#menuModal').hidden=false; $('#menuBack').focus(); };
 $('#menuBack').onclick=()=>{ $('#menuModal').hidden=true; last=performance.now(); };
-$('#menuHome').onclick=goHome;
+$('#menuHome').onclick=()=>shutter(goHome);
 
 /* ===================== 소리 ===================== */
 let AC=null;
@@ -2052,9 +2098,18 @@ $('#edClear').onclick=()=>{
   $('#edMsg').className='ok'; $('#edMsg').textContent='모두 지웠어요.';
 };
 
+/* ===================== 화면 전환: 나무 덧문 ===================== */
+let shutBusy=false;
+function shutter(fn){
+  const el=$('#shutter');
+  if(shutBusy) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!el){ fn(); return; }
+  shutBusy=true; el.hidden=false; el.classList.remove('open'); void el.offsetWidth; el.classList.add('close');
+  setTimeout(()=>{ fn(); el.classList.remove('close'); el.classList.add('open'); setTimeout(()=>{ el.hidden=true; el.classList.remove('open'); shutBusy=false; },420); },430);
+}
 /* ===================== 시작 ===================== */
 $('#customOnly').onchange=refreshSetup;
-$('#startBtn').onclick=()=>{ ac(); startGame(); };
+$('#startBtn').onclick=()=>{ ac(); sfx('item'); shutter(startGame); };
 bindChips(); buildTankCards(); refreshSetup();
 drawHero();
 })();
