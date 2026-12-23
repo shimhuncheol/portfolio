@@ -2,43 +2,47 @@
 <title>퀴즈 포트리스</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gothic+A1:wght@500;700;800;900&display=swap">
 <style>
-/* Layout: sticker-outlined panels on graph paper, framing one landscape battlefield canvas. Deliberately single (bright) theme. */
+/* Layout: a wooden game cabinet — parchment panels in dark wood frames on a cocoa ground, framing one landscape battlefield. Deliberately single warm theme. */
 :root{
-  --ink:#1f2a44;
-  --paper:#ffffff;
-  --bg:#eaf5fd;
-  --grid:#d3e8f7;
-  --muted:#5a6a86;
-  --p1:#10a395;
-  --p2:#ff6a55;
-  --sun:#ffc83a;
-  --ok:#22a04b;
-  --bad:#e5484d;
-  --soft:#f3f8fc;
-  --font-display:"Jua","Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  --font-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --ink:#3b2a20;
+  --paper:#fcf5e6;
+  --bg:#4a3428;
+  --grid:#dcc49c;
+  --muted:#6e5340;
+  --p1:#0f9a8a;
+  --p2:#f0604c;
+  --sun:#ffc928;
+  --ok:#2f9e4c;
+  --bad:#d9443c;
+  --soft:#efe0c2;
+  --font-title:"Bagel Fat One","Gothic A1","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --font-display:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --font-body:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   color-scheme: light;
 }
 html,body{height:100%}
 body{
   background-color:var(--bg);
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:26px 26px;
-  color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5;
+  background-image:radial-gradient(rgba(255,255,255,.05) 2px,transparent 2.5px),radial-gradient(rgba(0,0,0,.12) 2px,transparent 2.5px);
+  background-size:34px 34px,34px 34px;background-position:0 0,17px 17px;
+  color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5;font-weight:500;
 }
 .wrap{max-width:1240px;margin:0 auto;padding-block:16px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
-.panel{background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:4px 5px 0 var(--ink)}
-h1,h2,h3{font-family:var(--font-display);font-weight:400;text-wrap:balance;margin:0}
+.panel{background:var(--paper);border:4px solid var(--ink);border-radius:16px;box-shadow:inset 0 0 0 3px var(--grid),0 6px 0 var(--ink)}
+h1,h2,h3{font-family:var(--font-display);font-weight:800;text-wrap:balance;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.btn{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:8px 16px;box-shadow:3px 3px 0 var(--ink);font-family:var(--font-display);font-size:18px;transition:transform .08s,box-shadow .08s}
-.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px var(--p1)!important}
+::selection{background:var(--sun);color:var(--ink)}
+.btn{background:var(--paper);border:3px solid var(--ink);border-radius:12px;padding:8px 18px;box-shadow:0 4px 0 var(--ink);font-family:var(--font-display);font-weight:800;font-size:18px;transition:transform .08s,box-shadow .08s,filter .15s}
+.btn:hover:not(:disabled){filter:brightness(1.06)}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--ink)}
 .btn.primary{background:var(--sun)}
 .btn.big{font-size:26px;padding:12px 34px;border-radius:18px}
-.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:3px 3px 0 var(--ink)}
-.btn.small{font-size:15px;padding:4px 12px;border-radius:10px;box-shadow:2px 2px 0 var(--ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:0 4px 0 var(--ink)}
+.btn.small{font-size:15px;padding:6px 14px;border-radius:10px;box-shadow:0 3px 0 var(--ink)}
 
 /* ---------- setup ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;padding:18px 22px}
@@ -77,7 +81,7 @@ kbd{font-family:inherit;border:2px solid var(--ink);border-bottom-width:4px;bord
 
 /* ---------- game ---------- */
 #game.wrap{gap:14px;padding-block:14px 24px}
-#game .panel{box-shadow:3px 4px 0 var(--ink)}
+#game .panel{box-shadow:inset 0 0 0 3px var(--grid),0 5px 0 var(--ink)}
 .hud{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;padding:8px 10px;align-items:stretch}
 .pcard{border:3px solid transparent;border-radius:14px;padding:6px 10px;display:flex;flex-direction:column;gap:5px;min-width:0;transition:border-color .2s,background .2s}
 .pcard.active{border-color:var(--ink);background:#fff8de}
@@ -134,9 +138,9 @@ kbd{font-family:inherit;border:2px solid var(--ink);border-bottom-width:4px;bord
 .pbtn{padding:0;font-size:20px;touch-action:none;border-radius:12px}
 .firebtn{width:118px;height:88px;font-size:18px;line-height:1.2;touch-action:none;user-select:none;-webkit-user-select:none}
 .firebtn.charging{background:#ff8a3d;color:#fff}
-.sysbtns{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:2px dashed var(--grid);padding-top:10px}
+.sysbtns{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:2px solid var(--grid);padding-top:12px}
 .items{display:flex;gap:6px;flex-wrap:wrap}
-.item{display:flex;align-items:center;gap:4px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);padding:3px 10px 3px 6px;font-family:var(--font-display);font-size:15px;box-shadow:2px 2px 0 var(--ink)}
+.item{display:flex;align-items:center;gap:6px;border:3px solid var(--ink);border-radius:10px;background:var(--paper);padding:4px 12px 4px 6px;font-family:var(--font-display);font-weight:800;font-size:15px;box-shadow:0 3px 0 var(--ink);min-height:44px}
 .item[aria-pressed="true"]{background:#fff0b8;box-shadow:inset 0 0 0 2px var(--sun)}
 .item:disabled{opacity:.45;cursor:not-allowed}
 .noitems{color:var(--muted);font-size:14px}
@@ -236,7 +240,6 @@ textarea{width:100%;min-height:150px;border:3px solid var(--ink);border-radius:1
   --gold:#ffc928; --gold-hi:#ffe680; --gold-dk:#e39b00; --teal:#2e9e86; --teal-dk:#1d6e5c; --okc:#45b85e; --noc:#e2554d; --brown-mute:#7a5d48;
   --ol:-2px -2px 0 var(--wd),2px -2px 0 var(--wd),-2px 2px 0 var(--wd),2px 2px 0 var(--wd),0 -2px 0 var(--wd),0 2px 0 var(--wd),-2px 0 0 var(--wd),2px 0 0 var(--wd),0 4px 0 var(--wd);
 }
-body:has(#setup:not([hidden])){background-color:var(--cocoa);background-image:radial-gradient(rgba(255,255,255,.05) 2px,transparent 2.5px),radial-gradient(rgba(0,0,0,.12) 2px,transparent 2.5px);background-size:34px 34px,34px 34px;background-position:0 0,17px 17px}
 #setup{color:var(--wd)}
 #setup .panel,.modal .box{background:var(--parch);border:4px solid var(--wd);border-radius:16px;box-shadow:inset 0 0 0 3px var(--plate),0 6px 0 var(--wd)}
 .modal{background:rgba(28,16,9,.62)}
@@ -250,10 +253,10 @@ body:has(#setup:not([hidden])){background-color:var(--cocoa);background-image:ra
 .plate{display:inline-block;background:var(--plate);border:2px solid var(--plate-dk);border-radius:6px;padding:1px 12px;font-family:var(--font-display);font-size:15px;color:var(--wd)}
 
 /* 입체 버튼: 노랑(주요) · 청록(보조) */
-#setup .btn,.modal .btn{background:linear-gradient(#5cc7ae,var(--teal) 55%,var(--teal-dk));color:#fff;text-shadow:var(--ol);border:3px solid var(--wd);border-radius:12px;box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.18),0 4px 0 var(--wd)}
-#setup .btn.primary,.modal .btn.primary{background:linear-gradient(var(--gold-hi),var(--gold) 55%,var(--gold-dk));color:var(--wd);text-shadow:0 1px 0 rgba(255,255,255,.6)}
-#setup .btn:active,.modal .btn:active{transform:translateY(4px);box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 0 0 var(--wd)}
-#setup .btn:disabled,.modal .btn:disabled{filter:grayscale(.7);box-shadow:0 4px 0 var(--wd)}
+.btn{background:linear-gradient(#5cc7ae,var(--teal) 55%,var(--teal-dk));color:#fff;text-shadow:var(--ol);border:3px solid var(--wd);border-radius:12px;box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.18),0 4px 0 var(--wd)}
+.btn.primary{background:linear-gradient(var(--gold-hi),var(--gold) 55%,var(--gold-dk));color:var(--wd);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.btn:active{transform:translateY(4px);box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 0 0 var(--wd)}
+.btn:disabled{filter:grayscale(.7);box-shadow:0 4px 0 var(--wd)}
 #setup .btn.big{font-size:30px;padding:12px 44px;border-width:4px;border-radius:16px;box-shadow:inset 0 4px 0 rgba(255,255,255,.55),inset 0 -6px 0 rgba(0,0,0,.18),0 6px 0 var(--wd)}
 
 /* 시작 메뉴 */
@@ -326,6 +329,87 @@ body:has(#setup:not([hidden])){background-color:var(--cocoa);background-image:ra
 .modal .actions{justify-content:center}
 @media (max-width:760px){.choices{grid-template-columns:1fr}.ribbon{font-size:22px;padding:5px 20px 7px}}
 @media (prefers-reduced-motion:reduce){.verdict.ok::before{animation:none}}
+
+/* ================= 업그레이드: 글꼴 역할 · 게임 화면 · 상태 ================= */
+/* 제목 글꼴(Bagel Fat One)은 굵기 하나뿐이라 400으로 고정해 가짜 굵기를 막아요 */
+.hero h1,.ribbon,.verdict,.rcard h4,.score big,#turnLabel,.timer,.readout,.effect .big,.end-title{font-family:var(--font-title);font-weight:400;letter-spacing:0}
+.chip,.tag,.tcard b,.label,.wind,.turnflag,.ptop b,.tankrow .who,.choice,.plate,.pill,.rcard .kicker,.opt h2,.qtext,kbd{font-weight:800}
+.qtext{font-family:var(--font-display);font-weight:800;line-height:1.4;word-break:keep-all}
+.choice{font-family:var(--font-display);word-break:keep-all;line-height:1.3}
+.hero p,.tcard small,.result p,.effect span,.wr,.modal .fmt{word-break:keep-all}
+.hero h1{font-size:clamp(46px,7vw,80px);line-height:1.05}
+.verdict{font-size:clamp(34px,5.5vw,46px)}
+.ribbon{font-size:24px}
+.btn.big{font-family:var(--font-title);font-weight:400;font-size:32px;letter-spacing:.02em}
+.btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 0 var(--ink))}
+
+/* 게임 화면 */
+.stage{border:5px solid var(--ink);border-radius:18px;box-shadow:inset 0 0 0 3px var(--wood),0 6px 0 var(--ink)}
+.hud{background:linear-gradient(#fcf5e6,#f1e1c2)}
+.pcard{border-radius:12px}
+.pcard.active{border-color:var(--ink);background:#fff3c4;box-shadow:0 0 0 3px var(--sun),0 3px 0 var(--ink)}
+.ptop b{font-size:19px}
+.turnflag{background:linear-gradient(var(--gold-hi),var(--gold));border-color:var(--ink);font-size:13px;padding:1px 8px}
+.hpbar{height:22px;border-color:var(--ink);background:#2c1f17;box-shadow:inset 0 2px 4px rgba(0,0,0,.5)}
+.hpbar i{background:repeating-linear-gradient(90deg,#5fd36f 0 12px,#3fae52 12px 14px);box-shadow:inset 0 3px 0 rgba(255,255,255,.35)}
+.hpbar i.low{background:repeating-linear-gradient(90deg,#ff6b5e 0 12px,#d9443c 12px 14px)}
+.hpbar span{color:#fff;text-shadow:0 1px 0 var(--ink),1px 0 0 var(--ink),-1px 0 0 var(--ink),0 -1px 0 var(--ink);font-weight:900;line-height:16px}
+.pmeta{color:var(--muted)}
+.streak i{border-color:var(--ink);background:#e8d6b3}
+.streak i.on{background:var(--sun);box-shadow:0 0 6px rgba(255,201,40,.9)}
+.shieldtag{background:#cfe6ff;border-color:var(--ink)}
+.buff{border-color:var(--ink)}
+.center{background:var(--wood);border:3px solid var(--ink);border-radius:12px;padding:6px 14px;box-shadow:inset 0 0 0 2px #7a5a45}
+#turnLabel{font-size:24px;text-shadow:0 2px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink)}
+#phaseLabel{color:#f3e3c8}
+.timer{background:#2c1f17;border-color:var(--ink);color:var(--gold-hi);box-shadow:inset 0 2px 4px rgba(0,0,0,.5);min-width:62px}
+.timer.hurry{background:#5a1712;color:#ffb4a8;animation:hurry .8s ease-in-out infinite}
+@keyframes hurry{50%{transform:scale(1.08)}}
+.console{background:linear-gradient(#fcf5e6,#f1e1c2)}
+.wind{color:var(--ink)}
+.wind svg path{stroke:var(--ink)}
+.bars i{border-color:var(--ink);background:#e8d6b3}
+.bars i.on{background:#3fb6e8;box-shadow:inset 0 2px 0 rgba(255,255,255,.45)}
+.label{color:var(--muted)}
+.pclip{height:30px;border-color:var(--ink);background:#2c1f17;box-shadow:inset 0 2px 4px rgba(0,0,0,.5)}
+.pclip i{background:linear-gradient(90deg,#ffe066,#ffb02e 55%,#f0604c);box-shadow:inset 0 4px 0 rgba(255,255,255,.35)}
+.pclip .ticks{background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(0,0,0,.35) calc(10% - 2px) 10%)}
+#prevMark{top:-1px;width:16px;height:12px;text-shadow:none}
+#prevMark svg{display:block;width:16px;height:12px;fill:var(--p2);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.gauge{border-color:var(--ink);background:#2c1f17}
+.gauge i{background:linear-gradient(#3fd2bd,var(--p1))}
+.readout{font-size:24px;color:var(--ink);min-width:56px;text-align:right}
+.padgrid{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,46px);gap:6px}
+.pbtn{display:grid;place-items:center;border-radius:12px}
+.firebtn{width:128px;height:100px;font-size:18px;border-width:4px;border-radius:18px}
+.btn.firebtn.charging{background:linear-gradient(#ffb070,#f0782e 55%,#c9480f);color:#fff;text-shadow:var(--ol);animation:charge .35s ease-in-out infinite alternate}
+@keyframes charge{to{box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 4px 0 var(--ink),0 0 0 6px rgba(255,160,60,.45)}}
+.item{background:var(--paper);border-color:var(--ink)}
+.item[aria-pressed="true"]{background:linear-gradient(var(--gold-hi),var(--gold));box-shadow:0 3px 0 var(--ink)}
+.item .ico{border-color:var(--ink)}
+.item.fresh{background:#fff3c4}
+.noitems,.hint{color:var(--muted)}
+.hint{font-weight:700}
+.tag{border-color:var(--ink)}
+#dial{filter:drop-shadow(0 3px 0 var(--ink))}
+
+/* 스크롤바 · 손가락 */
+html{scrollbar-color:var(--plate-dk) var(--cocoa)}
+.modal .box{scrollbar-color:var(--plate-dk) var(--parch)}
+.btn,.chip,.choice,.tcard,.item{-webkit-tap-highlight-color:transparent}
+.chip{min-height:44px}
+@media (max-width:760px){
+  .hud{grid-template-columns:1fr 1fr}
+  .center{flex-direction:row;justify-content:center}
+  .padgrid{grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,50px)}
+  .firebtn{flex:1;max-width:200px}
+  .ribbon{font-size:20px}
+}
+.firebtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1}
+.firebtn .fl{font-family:var(--font-title);font-weight:400;font-size:30px}
+.firebtn small{font-size:12px;font-weight:800;word-break:keep-all}
+#turnLabel{color:#fff!important}
+@media (prefers-reduced-motion:reduce){.timer.hurry,.btn.firebtn.charging{animation:none}}
 </style>
 
 <!-- ================= SETUP ================= -->
@@ -394,7 +478,7 @@ body:has(#setup:not([hidden])){background-color:var(--cocoa);background-image:ra
     <button class="btn primary big" id="startBtn">게임 시작!</button>
     <span id="setupMsg" role="status"></span>
   </div>
-  <p class="help">조작법(원작과 같아요): <kbd>↑</kbd><kbd>↓</kbd> 각도, <kbd>←</kbd><kbd>→</kbd> 이동, <kbd>스페이스</kbd>를 누르고 있으면 파워가 차오르고 떼는 순간 발사돼요. 지난번 파워는 게이지 위 ▼로 표시돼요. 태블릿에서는 화면 아래 버튼을 쓰세요.</p>
+  <p class="help">조작법(원작과 같아요): <kbd>↑</kbd><kbd>↓</kbd> 각도, <kbd>←</kbd><kbd>→</kbd> 이동, <kbd>스페이스</kbd>를 누르고 있으면 파워가 차오르고 떼는 순간 발사돼요. 지난번 파워는 게이지 위 빨간 표시로 남아요. 태블릿에서는 화면 아래 버튼을 쓰세요.</p>
 </section>
 
 <!-- ================= GAME ================= -->
@@ -420,7 +504,7 @@ body:has(#setup:not([hidden])){background-color:var(--cocoa);background-image:ra
     <div class="cmain">
       <div class="prow">
         <span class="label">파워</span>
-        <div class="powerbar"><b id="prevMark" title="지난번 파워" hidden>▼</b><div class="pclip"><i id="powerFill"></i><div class="ticks"></div></div></div>
+        <div class="powerbar"><b id="prevMark" title="지난번 파워" hidden><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 1h14L8 11z"/></svg></b><div class="pclip"><i id="powerFill"></i><div class="ticks"></div></div></div>
         <span class="readout" id="readout">0</span>
       </div>
       <div class="prow">
@@ -433,12 +517,12 @@ body:has(#setup:not([hidden])){background-color:var(--cocoa);background-image:ra
     </div>
     <div class="pad">
       <div class="padgrid">
-        <button class="btn pbtn" id="angUp" style="grid-area:up" aria-label="각도 올리기">▲</button>
-        <button class="btn pbtn" id="mvL" style="grid-area:l" aria-label="왼쪽으로 이동">◀</button>
-        <button class="btn pbtn" id="angDn" style="grid-area:dn" aria-label="각도 내리기">▼</button>
-        <button class="btn pbtn" id="mvR" style="grid-area:r" aria-label="오른쪽으로 이동">▶</button>
+        <button class="btn pbtn" id="angUp" style="grid-area:up" aria-label="각도 올리기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+        <button class="btn pbtn" id="mvL" style="grid-area:l" aria-label="왼쪽으로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="btn pbtn" id="angDn" style="grid-area:dn" aria-label="각도 내리기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+        <button class="btn pbtn" id="mvR" style="grid-area:r" aria-label="오른쪽으로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
-      <button class="btn primary firebtn" id="fireBtn">누르고 있다가<br>떼면 발사</button>
+      <button class="btn primary firebtn" id="fireBtn"><span class="fl">발사</span><small>누르고 있다가 떼기</small></button>
     </div>
     <div class="sysbtns">
       <button class="btn small" id="passBtn">이번 차례 넘기기</button>
@@ -895,7 +979,7 @@ function drawHero(){
   c.fillStyle=INK; c.beginPath(); c.arc(x2-60,gy(x2-60)-6,6,0,7); c.fill();
   drawTank(c,'turtle',x1,gy(x1)+2,1,52,1.6);
   drawTank(c,'rabbit',x2,gy(x2)+2,-1,135,1.6);
-  c.font='22px Jua, sans-serif'; c.fillStyle=INK; c.textAlign='center'; c.fillText('7 × 8 = ?',w/2,gy(w/2)+48);
+  c.font='22px "Bagel Fat One", sans-serif'; c.fillStyle=INK; c.textAlign='center'; c.fillText('7 × 8 = ?',w/2,gy(w/2)+48);
 }
 
 /* ===================== 게임 상태 ===================== */
@@ -1081,7 +1165,7 @@ function fire(){
 function passTurn(msg){
   if(!game||game.phase!=='aim') return;
   const p=curP(); game.charging=false; game.moveDir=0; game.angDir=0; game.ai=null;
-  popup(p.x,p.y-90,msg||'차례를 넘겼어요','#5a6a86',18);
+  popup(p.x,p.y-90,msg||'차례를 넘겼어요','#6e5340',18);
   game.phase='settle'; game.settleT=.5; renderHUD(); renderControls();
 }
 function startCharge(){ if(!humanAim()||game.charging) return; ac(); game.charging=true; curP().power=0; $('#fireBtn').classList.add('charging'); }
@@ -1109,7 +1193,7 @@ function simulate(p,angle,power,max=1500,pts=null){
   return {x:s.x,y:s.y,r:'timeout',hit:null,t:s.t};
 }
 function resolveShot(s,res){
-  if(res==='out'){ popup(clamp(s.x,60,W-60),clamp(s.y,60,H-40),'화면 밖으로!','#5a6a86'); return; }
+  if(res==='out'){ popup(clamp(s.x,60,W-60),clamp(s.y,60,H-40),'화면 밖으로!','#6e5340'); return; }
   if(s.mod==='teleport'){
     const p=s.owner; if(s.x>15&&s.x<W-15&&gAt(s.x)<VOID-5){ p.x=s.x; p.y=gAt(s.x)-1; p.vy=0; burst(s.x,s.y,'#a57cff',18,120); popup(s.x,s.y-50,'순간이동!','#7c4dff'); sfx('item'); }
     return;
@@ -1133,7 +1217,7 @@ function explode(x,y,shooter,mod){
       if(q.shield){ q.shield=false; popup(q.x,q.y-60,'막았다!','#3b82f6',22); continue; }
       const f=1-clamp((d-TANK_R)/r,0,1); const amt=Math.max(1,Math.round(dmg*(0.35+0.65*f)));
       q.hp=Math.max(0,q.hp-amt); popup(q.x,q.y-60,'-'+amt,'#e5484d',26);
-      if(q===shooter) popup(q.x,q.y-88,'앗, 내 탱크!','#5a6a86',15);
+      if(q===shooter) popup(q.x,q.y-88,'앗, 내 탱크!','#6e5340',15);
     }
   }
   renderHUD();
@@ -1249,7 +1333,7 @@ function renderControls(){
     b.onclick=()=>useItem(k); box.appendChild(b);
   }); }
   const base=(p.buff==='good'?'황금탄 장전(위력 130%)! ':p.buff==='bad'?'비구름 때문에 위력 70%, 이동 절반. ':'')+'↑↓ 각도 · ←→ 이동 · 스페이스(또는 발사 버튼)를 누르고 있다가 원하는 파워에서 떼세요.';
-  const hints={quiz:'문제를 풀면 조준할 수 있어요.',aim:p.ai?'컴퓨터가 각도를 맞추고 파워를 모으는 중이에요.':(game.turn.shot?`${ITEMS[game.turn.shot].name} 장전! `+base:base+(p.lastPower!=null?' ▼는 지난번 파워예요.':'')),flying:'포탄이 날아가는 중…',settle:'',over:'',intro:''};
+  const hints={quiz:'문제를 풀면 조준할 수 있어요.',aim:p.ai?'컴퓨터가 각도를 맞추고 파워를 모으는 중이에요.':(game.turn.shot?`${ITEMS[game.turn.shot].name} 장전! `+base:base+(p.lastPower!=null?' 게이지 위 빨간 표시가 지난번 파워예요.':'')),flying:'포탄이 날아가는 중…',settle:'',over:'',intro:''};
   $('#hint').textContent=hints[game.phase]||'';
 }
 const dialCv=$('#dial'), dctx=dialCv.getContext('2d');
@@ -1258,7 +1342,7 @@ function drawDial(p){
   c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,w,h);
   const pt=(deg,r)=>[cx+Math.cos(deg*Math.PI/180)*r, cy-Math.sin(deg*Math.PI/180)*r];
   // 바탕 반원
-  c.beginPath(); c.moveTo(cx-R,cy); c.arc(cx,cy,R,Math.PI,0); c.closePath(); c.fillStyle='#f3f8fc'; c.fill(); c.lineWidth=3; c.strokeStyle=INK; c.stroke();
+  c.beginPath(); c.moveTo(cx-R,cy); c.arc(cx,cy,R,Math.PI,0); c.closePath(); c.fillStyle='#fcf5e6'; c.fill(); c.lineWidth=3; c.strokeStyle='#3b2a20'; c.stroke();
   // 쏠 수 있는 각도 범위(몸체 기준)
   const a1=worldAngle(p,p.t.minA), a2=worldAngle(p,p.t.maxA);
   const lo=Math.min(a1,a2), hi=Math.max(a1,a2);
@@ -1275,9 +1359,9 @@ function drawDial(p){
   const [px,py]=pt(worldAngle(p),R-10);
   c.lineWidth=6; c.lineCap='round'; c.strokeStyle=p.color; c.beginPath(); c.moveTo(cx,cy); c.lineTo(px,py); c.stroke();
   c.fillStyle=INK; c.beginPath(); c.arc(cx,cy,6,0,7); c.fill();
-  c.font='26px Jua, sans-serif'; c.textAlign='center'; c.textBaseline='alphabetic'; c.fillStyle=INK;
+  c.font='26px "Bagel Fat One", sans-serif'; c.textAlign='center'; c.textBaseline='alphabetic'; c.fillStyle=INK;
   c.fillText(`${Math.round(p.rel)}°`,cx,cy-56>40?cy-58:40);
-  c.font='13px "Gowun Dodum", sans-serif'; c.fillStyle='#5a6a86'; c.fillText(`${p.t.minA}~${p.t.maxA}°`,cx,cy-38);
+  c.font='800 13px "Gothic A1", sans-serif'; c.fillStyle='#6e5340'; c.fillText(`${p.t.minA}~${p.t.maxA}°`,cx,cy-38);
 }
 function liveReadout(){
   const p=curP();
@@ -1417,7 +1501,7 @@ function render(){
     }
     if(q.buff==='bad'&&!q.dead) drawRainCloud(c,q);
     if(!q.dead){
-      const ty=q.y-66; c.font='15px Jua, sans-serif'; c.textAlign='center'; c.textBaseline='middle';
+      const ty=q.y-66; c.font='15px "Bagel Fat One", sans-serif'; c.textAlign='center'; c.textBaseline='middle';
       const tw=c.measureText(q.label).width+14; rr(c,q.x-tw/2,ty-10,tw,20,7); c.fillStyle=q.color; c.fill(); c.lineWidth=2; c.strokeStyle=INK; c.stroke();
       c.fillStyle='#fff'; c.fillText(q.label,q.x,ty+1);
       rr(c,q.x-22,ty+14,44,7,3.5); c.fillStyle='#fff'; c.fill(); c.stroke();
@@ -1428,7 +1512,7 @@ function render(){
   if(['quiz','aim'].includes(game.phase)&&!p.dead){ const by=p.y-96+Math.sin(game.timer*5)*4; c.fillStyle='#ffc83a'; c.strokeStyle=INK; c.lineWidth=2.5; c.beginPath(); c.moveTo(p.x-9,by);c.lineTo(p.x+9,by);c.lineTo(p.x,by+11);c.closePath(); c.fill(); c.stroke(); }
   // 드래그 선
   if(game.phase==='aim'&&!p.dead){
-    const txt=game.charging?`${Math.round(p.rel)}° · 파워 ${Math.round(p.power*100)}`:`${Math.round(p.rel)}°`; c.font='17px Jua, sans-serif'; c.textAlign='center'; c.textBaseline='middle';
+    const txt=game.charging?`${Math.round(p.rel)}° · 파워 ${Math.round(p.power*100)}`:`${Math.round(p.rel)}°`; c.font='17px "Bagel Fat One", sans-serif'; c.textAlign='center'; c.textBaseline='middle';
     const tx=clamp(p.x,70,W-70), ty=p.y+26; const tw=c.measureText(txt).width+16; rr(c,tx-tw/2,ty-12,tw,24,8); c.fillStyle='#fff'; c.fill(); c.strokeStyle=INK; c.lineWidth=2; c.stroke(); c.fillStyle=INK; c.fillText(txt,tx,ty+1);
   }
   // 포탄
@@ -1439,7 +1523,7 @@ function render(){
     const col=s.mod==='special'?'#ffc83a':s.mod==='teleport'?'#a57cff':s.mod==='power'?'#ff6a55':bf==='good'?'#ffcf33':bf==='bad'?'#8a93a6':INK;
     const rad=(s.mod==='special'?9:6)*(bf==='good'?1.3:bf==='bad'?.8:1);
     if(bf==='good'&&s.y>=0&&!D3){ const g=c.createRadialGradient(s.x,s.y,2,s.x,s.y,rad*3); g.addColorStop(0,'rgba(255,220,90,.7)'); g.addColorStop(1,'rgba(255,220,90,0)'); c.fillStyle=g; c.beginPath(); c.arc(s.x,s.y,rad*3,0,7); c.fill(); }
-    if(s.y<0){ const ax=clamp(s.x,12,W-12); c.fillStyle=col; c.beginPath(); c.moveTo(ax,6); c.lineTo(ax-8,20); c.lineTo(ax+8,20); c.closePath(); c.fill(); c.font='13px Jua, sans-serif'; c.textAlign='center'; c.fillStyle=INK; c.fillText(Math.round(-s.y)+'',ax,32); continue; }
+    if(s.y<0){ const ax=clamp(s.x,12,W-12); c.fillStyle=col; c.beginPath(); c.moveTo(ax,6); c.lineTo(ax-8,20); c.lineTo(ax+8,20); c.closePath(); c.fill(); c.font='13px "Bagel Fat One", sans-serif'; c.textAlign='center'; c.fillStyle=INK; c.fillText(Math.round(-s.y)+'',ax,32); continue; }
     if(D3) continue;
     c.beginPath(); c.arc(s.x,s.y,rad,0,7); c.fillStyle=col; c.fill(); c.lineWidth=2; c.strokeStyle=INK; c.stroke();
     c.fillStyle='rgba(255,255,255,.7)'; c.beginPath(); c.arc(s.x-2,s.y-2,rad/3,0,7); c.fill();
@@ -1453,7 +1537,7 @@ function render(){
   }
   // 팝업 글자
   for(const q of game.popups){
-    c.globalAlpha=Math.min(1,q.life*1.5); c.font=`${q.size}px Jua, sans-serif`; c.textAlign='center'; c.textBaseline='middle';
+    c.globalAlpha=Math.min(1,q.life*1.5); c.font=`${q.size}px "Bagel Fat One", sans-serif`; c.textAlign='center'; c.textBaseline='middle';
     const x=clamp(q.x,90,W-90); c.lineWidth=5; c.strokeStyle='#fff'; c.strokeText(q.text,x,q.y); c.fillStyle=q.color; c.fillText(q.text,x,q.y); c.globalAlpha=1;
   }
   c.setTransform(dpr,0,0,dpr,0,0);
@@ -1496,9 +1580,9 @@ function drawBanner(c,b){
     rr(c,-230,-62,460,124,30); c.fillStyle='#5b6680'; c.fill(); c.strokeStyle=INK; c.lineWidth=4; c.stroke();
   }
   c.textAlign='center'; c.textBaseline='middle';
-  c.font='56px Jua, sans-serif'; c.lineWidth=8; c.strokeStyle=b.kind==='good'?'#fff':INK; c.strokeText(b.title,0,-14);
+  c.font='56px "Bagel Fat One", sans-serif'; c.lineWidth=8; c.strokeStyle=b.kind==='good'?'#fff':INK; c.strokeText(b.title,0,-14);
   c.fillStyle=b.kind==='good'?'#c2410c':'#ffffff'; c.fillText(b.title,0,-14);
-  c.font='24px Jua, sans-serif'; c.lineWidth=5; c.strokeStyle=b.kind==='good'?'#fff':INK; c.strokeText(b.sub,0,32); c.fillStyle=INK; if(b.kind==='bad') c.fillStyle='#e3e8f0'; c.fillText(b.sub,0,32);
+  c.font='24px "Bagel Fat One", sans-serif'; c.lineWidth=5; c.strokeStyle=b.kind==='good'?'#fff':INK; c.strokeText(b.sub,0,32); c.fillStyle=INK; if(b.kind==='bad') c.fillStyle='#e3e8f0'; c.fillText(b.sub,0,32);
   c.restore();
 }
 function drawRewardFx(c,f){
@@ -1513,9 +1597,9 @@ function drawRewardFx(c,f){
     c.save(); c.translate(x,y); c.rotate(t*1.4); c.fillStyle='rgba(255,216,77,.55)';
     for(let i=0;i<12;i++){ c.rotate(Math.PI/6); c.beginPath(); c.moveTo(0,0); c.lineTo(R*2.6,-R*.28); c.lineTo(R*2.6,R*.28); c.closePath(); c.fill(); }
     c.restore();
-    c.font=`${Math.round(30*s/1.35)}px Jua, sans-serif`; c.textAlign='center'; c.textBaseline='middle'; c.lineWidth=6; c.strokeStyle='#fff';
+    c.font=`${Math.round(30*s/1.35)}px "Bagel Fat One", sans-serif`; c.textAlign='center'; c.textBaseline='middle'; c.lineWidth=6; c.strokeStyle='#fff';
     const label=(f.k==='special'?'필살탄 획득!':'보상 획득!'); c.strokeText(label,x,y-R-26); c.fillStyle=INK; c.fillText(label,x,y-R-26);
-    c.font=`${Math.round(36*s/1.35)}px Jua, sans-serif`; c.strokeText(ITEMS[f.k].name,x,y+R+28); c.fillStyle='#c2410c'; c.fillText(ITEMS[f.k].name,x,y+R+28);
+    c.font=`${Math.round(36*s/1.35)}px "Bagel Fat One", sans-serif`; c.strokeText(ITEMS[f.k].name,x,y+R+28); c.fillStyle='#c2410c'; c.fillText(ITEMS[f.k].name,x,y+R+28);
   }
   c.beginPath(); c.arc(x,y,R,0,7); c.fillStyle=ITEMS[f.k].color; c.fill(); c.lineWidth=4; c.strokeStyle=INK; c.stroke();
   const img=ITEM_IMG[f.k]; if(img&&img.complete) c.drawImage(img,x-R*.62,y-R*.62,R*1.24,R*1.24);
