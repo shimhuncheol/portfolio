@@ -229,6 +229,103 @@ textarea{width:100%;min-height:150px;border:3px solid var(--ink);border-radius:1
 @keyframes fall{to{transform:translateY(560px) rotate(560deg);opacity:0}}
 @keyframes glow{50%{box-shadow:0 0 0 5px #ffc83a,2px 2px 0 var(--ink);transform:translateY(-2px)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.rcard,.rcard::before,.item.fresh,.confetti i{animation:none!important}.confetti{display:none}}
+
+/* ================= 나무·양피지 스킨: 시작 메뉴와 모든 창 ================= */
+:root{
+  --wd:#3b2a20; --wood:#5c4033; --cocoa:#4a3428; --parch:#f6ead2; --parch2:#fcf5e6; --plate:#dcc49c; --plate-dk:#b4956a;
+  --gold:#ffc928; --gold-hi:#ffe680; --gold-dk:#e39b00; --teal:#2e9e86; --teal-dk:#1d6e5c; --okc:#45b85e; --noc:#e2554d; --brown-mute:#7a5d48;
+  --ol:-2px -2px 0 var(--wd),2px -2px 0 var(--wd),-2px 2px 0 var(--wd),2px 2px 0 var(--wd),0 -2px 0 var(--wd),0 2px 0 var(--wd),-2px 0 0 var(--wd),2px 0 0 var(--wd),0 4px 0 var(--wd);
+}
+body:has(#setup:not([hidden])){background-color:var(--cocoa);background-image:radial-gradient(rgba(255,255,255,.05) 2px,transparent 2.5px),radial-gradient(rgba(0,0,0,.12) 2px,transparent 2.5px);background-size:34px 34px,34px 34px;background-position:0 0,17px 17px}
+#setup{color:var(--wd)}
+#setup .panel,.modal .box{background:var(--parch);border:4px solid var(--wd);border-radius:16px;box-shadow:inset 0 0 0 3px var(--plate),0 6px 0 var(--wd)}
+.modal{background:rgba(28,16,9,.62)}
+.modal .box{border-width:5px;box-shadow:inset 0 0 0 4px var(--wood),inset 0 0 0 7px var(--plate),0 8px 0 var(--wd),0 18px 40px rgba(0,0,0,.45);padding:22px 24px}
+
+/* 리본 제목 */
+.ribbon{position:relative;align-self:center;display:inline-block;margin:2px 26px 4px;padding:6px 30px 8px;background:linear-gradient(var(--gold-hi),var(--gold) 55%,var(--gold-dk));border:3px solid var(--wd);border-radius:6px;font-family:var(--font-display);font-size:26px;line-height:1.15;color:var(--wd);text-align:center;box-shadow:inset 0 3px 0 rgba(255,255,255,.55),0 4px 0 var(--wd);z-index:1}
+.ribbon::before,.ribbon::after{content:"";position:absolute;top:10px;width:30px;height:100%;background:var(--gold-dk);border:3px solid var(--wd);z-index:-1}
+.ribbon::before{left:-24px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,30% 50%)}
+.ribbon::after{right:-24px;clip-path:polygon(0 0,100% 0,70% 50%,100% 100%,0 100%)}
+.plate{display:inline-block;background:var(--plate);border:2px solid var(--plate-dk);border-radius:6px;padding:1px 12px;font-family:var(--font-display);font-size:15px;color:var(--wd)}
+
+/* 입체 버튼: 노랑(주요) · 청록(보조) */
+#setup .btn,.modal .btn{background:linear-gradient(#5cc7ae,var(--teal) 55%,var(--teal-dk));color:#fff;text-shadow:var(--ol);border:3px solid var(--wd);border-radius:12px;box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.18),0 4px 0 var(--wd)}
+#setup .btn.primary,.modal .btn.primary{background:linear-gradient(var(--gold-hi),var(--gold) 55%,var(--gold-dk));color:var(--wd);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+#setup .btn:active,.modal .btn:active{transform:translateY(4px);box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 0 0 var(--wd)}
+#setup .btn:disabled,.modal .btn:disabled{filter:grayscale(.7);box-shadow:0 4px 0 var(--wd)}
+#setup .btn.big{font-size:30px;padding:12px 44px;border-width:4px;border-radius:16px;box-shadow:inset 0 4px 0 rgba(255,255,255,.55),inset 0 -6px 0 rgba(0,0,0,.18),0 6px 0 var(--wd)}
+
+/* 시작 메뉴 */
+#setup .hero{background:linear-gradient(#fcf5e6,#f1e1c2)}
+#setup .hero h1{color:#fff;text-shadow:var(--ol),0 6px 0 var(--wd);letter-spacing:0}
+#setup .hero h1 span{color:var(--gold)}
+#setup .hero p{color:var(--brown-mute)}
+#setup .hero canvas{border-color:var(--wd);border-width:4px;box-shadow:inset 0 0 0 3px var(--plate)}
+#setup .opt h2{align-self:flex-start;background:var(--plate);border:2px solid var(--plate-dk);border-radius:8px;padding:2px 14px 2px 6px;font-size:21px}
+#setup .opt h2 .num{background:var(--wood);color:var(--gold-hi);width:28px;height:28px;font-size:16px}
+#setup .chip{background:var(--parch2);color:var(--wd);border:3px solid var(--plate-dk);border-radius:10px;box-shadow:0 3px 0 var(--plate-dk)}
+#setup .chip:hover{border-color:var(--wd)}
+#setup .chip[aria-pressed="true"]{background:linear-gradient(var(--gold-hi),var(--gold) 55%,var(--gold-dk));border-color:var(--wd);color:var(--wd);box-shadow:inset 0 3px 0 rgba(255,255,255,.5),0 3px 0 var(--wd)}
+#setup .subrow{color:var(--brown-mute)}
+#setup .tcard{background:var(--parch2);border:3px solid var(--plate-dk);border-radius:12px;box-shadow:0 3px 0 var(--plate-dk)}
+#setup .tcard canvas{border-radius:8px;border:2px solid var(--plate-dk)}
+#setup .tcard small{color:var(--brown-mute)}
+#setup .tcard .dots i{border-color:var(--wood)}
+#setup .tcard .dots i.on{background:var(--gold);border-color:var(--wd)}
+#setup .tcard[aria-pressed="true"]{background:#fff3c4;border-color:var(--wd);box-shadow:0 0 0 4px var(--gold),0 4px 0 var(--wd)}
+#setup .help,#setup #setupMsg{color:#f3e3c8}
+#setup #setupMsg{color:#ffb4a8}
+#setup kbd{background:var(--parch2);border-color:var(--wd);color:var(--wd)}
+#setup .check input{accent-color:var(--teal)}
+
+/* 문제 창 */
+.qhead{flex-direction:column;align-items:center;gap:8px;margin-top:-6px}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.modal .pill{background:var(--plate);border-color:var(--plate-dk);color:var(--wd)}
+.qtext{text-align:center;color:var(--wd);background:var(--parch2);border:3px solid var(--plate-dk);border-radius:12px;padding:14px 16px;box-shadow:inset 0 -3px 0 rgba(180,149,106,.35)}
+.choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choice{background:var(--parch2);color:var(--wd);border:3px solid var(--wd);border-radius:12px;box-shadow:inset 0 -4px 0 rgba(180,149,106,.35),0 4px 0 var(--wd);font-family:var(--font-display);font-size:20px;min-height:58px}
+.choice .n{background:var(--wood);color:var(--gold-hi)}
+.choice:hover:not(:disabled){background:#fff3c4}
+.choice:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--wd)}
+.choice.right{background:linear-gradient(#7fd98e,var(--okc));border-color:var(--wd);color:#fff;text-shadow:var(--ol)}
+.choice.right .n{background:#1f6d33;color:#fff}
+.choice.wrong{background:linear-gradient(#f08a83,var(--noc));border-color:var(--wd);color:#fff;text-shadow:var(--ol)}
+.choice.wrong .n{background:#8a1f1a;color:#fff}
+.choice:disabled:not(.right):not(.wrong){opacity:.55}
+.verdict{position:relative;z-index:0;color:#fff;font-size:clamp(36px,6vw,50px);text-shadow:var(--ol),0 6px 0 var(--wd);padding:10px 0 4px}
+.verdict.ok::before{content:"";position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;z-index:-1;background:repeating-conic-gradient(rgba(255,214,70,.55) 0 9deg,transparent 9deg 22deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 62%);mask:radial-gradient(circle,#000 20%,transparent 62%);animation:spin 9s linear infinite;pointer-events:none}
+.verdict.no{color:#ffd9d4}
+.effect{border:3px solid var(--wd);border-radius:10px;box-shadow:0 4px 0 var(--wd)}
+.effect.good{background:linear-gradient(var(--gold-hi),var(--gold));margin-inline:-10px;border-radius:6px}
+.effect.bad{background:linear-gradient(#8f84b3,#6c5f93);color:#fff;margin-inline:-10px;border-radius:6px}
+.effect.bad b{color:#fff}
+.effect .big{color:#fff;text-shadow:var(--ol)}
+.effect.info{background:var(--parch2);border-color:var(--plate-dk);box-shadow:0 3px 0 var(--plate-dk);color:var(--wd)}
+.rcard{background:var(--parch2);border:4px solid var(--wd);border-radius:14px;box-shadow:inset 0 0 0 3px var(--plate),0 6px 0 var(--wd);color:var(--wd)}
+.rcard::before{background:repeating-conic-gradient(rgba(255,206,60,.5) 0 10deg,transparent 10deg 22deg)}
+.rcard .kicker{display:inline-block;background:var(--wood);color:var(--gold-hi);border-radius:6px}
+.rcard .ico{display:grid;margin:8px auto;width:92px;height:92px;border-radius:14px;border:4px solid var(--wd);background:linear-gradient(#a08a7c,#7d6658);box-shadow:inset 0 0 0 3px #c9b6a6,0 4px 0 var(--wd);color:#fff}
+.rcard .ico svg{stroke:#fff;filter:drop-shadow(0 2px 0 var(--wd))}
+.rcard h4{color:#fff;text-shadow:var(--ol)}
+.confetti i{border:1px solid rgba(59,42,32,.4)}
+
+/* 결과 · 메뉴 · 문제 넣기 창 */
+.end-title{align-self:center}
+.score{background:var(--parch2);border:3px solid var(--wd)!important;border-radius:12px;box-shadow:inset 0 0 0 3px var(--plate),0 4px 0 var(--wd);color:var(--wd)}
+.score big{color:#fff;text-shadow:var(--ol);font-size:40px}
+.wrongs h3{align-self:center;background:var(--plate);border:2px solid var(--plate-dk);border-radius:8px;padding:1px 16px;font-size:20px;color:var(--wd)}
+.wr{background:var(--parch2);border:2px solid var(--plate-dk);border-radius:10px;color:var(--wd);box-shadow:0 3px 0 var(--plate-dk)}
+.wr .a{color:#247a3a}
+.wr small{color:var(--brown-mute)}
+.modal .box>p,.modal .fmt{color:var(--brown-mute);text-align:center}
+.modal .fmt code{background:var(--plate);border-color:var(--plate-dk);color:var(--wd)}
+.modal textarea{background:var(--parch2);border-color:var(--wd);color:var(--wd)}
+.modal h3{color:var(--wd)}
+.modal .actions{justify-content:center}
+@media (max-width:760px){.choices{grid-template-columns:1fr}.ribbon{font-size:22px;padding:5px 20px 7px}}
+@media (prefers-reduced-motion:reduce){.verdict.ok::before{animation:none}}
 </style>
 
 <!-- ================= SETUP ================= -->
@@ -364,7 +461,7 @@ textarea{width:100%;min-height:150px;border:3px solid var(--ink);border-radius:1
 
 <div class="modal" id="endModal" hidden>
   <div class="box panel" role="dialog" aria-modal="true" aria-labelledby="endTitle">
-    <h2 class="end-title" id="endTitle"></h2>
+    <h2 class="end-title ribbon" id="endTitle"></h2>
     <div class="scores" id="endScores"></div>
     <div class="wrongs" id="endWrongs"></div>
     <div class="actions">
@@ -376,7 +473,7 @@ textarea{width:100%;min-height:150px;border:3px solid var(--ink);border-radius:1
 
 <div class="modal" id="menuModal" hidden>
   <div class="box panel" role="dialog" aria-modal="true" style="width:min(420px,100%)">
-    <h2 style="font-size:28px">잠깐 멈춤</h2>
+    <h2 class="ribbon">잠깐 멈춤</h2>
     <p style="margin:0">처음 화면으로 돌아가면 지금 하던 게임은 끝나요.</p>
     <div class="actions">
       <button class="btn" id="menuHome">처음으로</button>
@@ -387,7 +484,7 @@ textarea{width:100%;min-height:150px;border:3px solid var(--ink);border-radius:1
 
 <div class="modal" id="editorModal" hidden>
   <div class="box panel" role="dialog" aria-modal="true" aria-labelledby="edTitle" style="width:min(760px,100%)">
-    <h2 id="edTitle" style="font-size:28px">문제 넣기 · 고치기</h2>
+    <h2 id="edTitle" class="ribbon">문제 넣기 · 고치기</h2>
     <p class="fmt">엑셀이나 구글 시트에서 칸을 복사해 붙여넣으면 돼요. 한 줄에 한 문제, 칸 순서는<br>
       <code>과목</code> <code>학년</code> <code>문제</code> <code>정답</code> <code>오답1</code> <code>오답2</code> <code>오답3</code> <code>해설</code><br>
       학년은 <code>1~2</code>, <code>3~4</code>, <code>5~6</code>, <code>전체</code> 중 하나로 써요. 오답3과 해설은 비워도 돼요. 칸 구분은 탭이나 <code>|</code>를 써요.</p>
@@ -894,7 +991,7 @@ function grantReward(p){
 function showQuiz(p,q){
   const n=4;
   const choices=shuffle([q.answer,...shuffle(q.wrongs.slice()).slice(0,n-1)]);
-  $('#qHead').innerHTML=`<span class="tag" style="--c:${p.color}">${p.label}</span><b style="font-family:var(--font-display);font-size:18px">${p.t.name}의 문제</b><span class="pill">${q.subject}</span><span class="pill">${GRADE_LABEL[S.grade]}</span>`;
+  $('#qHead').innerHTML=`<div class="ribbon">${p.label} · ${p.t.name}의 문제</div><div class="qmeta"><span class="pill">${q.subject}</span><span class="pill">${GRADE_LABEL[S.grade]}</span><span class="pill">4지선다</span></div>`;
   $('#qText').textContent=q.q;
   const box=$('#qChoices'); box.innerHTML=''; $('#qResult').innerHTML='';
   choices.forEach((ch,i)=>{
