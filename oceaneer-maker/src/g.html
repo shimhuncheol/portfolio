@@ -144,6 +144,13 @@ body.on-title .top,body.on-title .foot{display:none}
 .mg-rib{margin:-6px 0 12px;background:linear-gradient(90deg,#173763,#2B8CA0);color:#FFF3D0;font-family:var(--f-title);padding:6px 14px;border-radius:8px;border:2px solid var(--brass)}
 .res-kid{height:170px;aspect-ratio:2/3}.res-kid svg,.res-kid img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
 .res-kid.yay img,.res-kid.yay svg{animation:jump .7s ease 2}.res-kid.sad img{filter:saturate(.75) brightness(.92)}
+.chr{position:absolute;bottom:2%;z-index:2;height:46%;width:auto;filter:drop-shadow(0 5px 6px rgba(0,0,0,.4));animation:chrin .7s cubic-bezier(.2,1.4,.4,1) both}
+.chr.haru{left:4%}.chr.maru{right:4%;height:40%;animation-delay:.25s}
+@keyframes chrin{from{transform:translateY(120%)}}
+.conf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}.conf i{position:absolute;top:-4%;width:8px;height:8px;animation:conf var(--t) var(--d) linear 3 both}
+@keyframes conf{to{transform:translate(18px,720px)}}
+@media (max-width:480px){.end-stage{aspect-ratio:1/1}.end-stage .kid{height:74%;bottom:15%}.end-stage .end-rib{top:2%;font-size:12px;padding:2px 12px}.end-stage .end-title{bottom:2%;font-size:17px;padding:3px 10px}.chr{height:34%;bottom:16%}.chr.haru{left:1%}.chr.maru{right:1%;height:29%}.conf i{width:6px;height:6px}}
+@media (prefers-reduced-motion:reduce){.chr{animation:none}.conf{display:none}}
 .hid-rib{position:absolute;top:5%;right:4%;background:#E2735A;color:#fff;font-family:var(--f-title);padding:3px 12px;border-radius:99px;border:2px solid #FFF3D0;animation:fadein 1s .8s both}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .gc{border:2px solid var(--brass-d);border-radius:12px;overflow:hidden;background:#FFF9EA;font-size:13px}
@@ -577,15 +584,22 @@ function endScreen(){mood(ENDS.find(x=>x.id===SAVE.game.ending)?.hidden?"hidden"
   const G=SAVE.game,e=ENDS.find(x=>x.id===G.ending),ds=domScores();renderNav();
   const v=setView(`<div class="end-wrap"><div class="end-stage">${e.bg&&ART[e.bg]?`<img class="scene-img" src="${ART[e.bg]}" alt="">`:endSceneSVG(e.cat)}${e.hidden?`<div class="hid-rib">✨ 히든 엔딩</div>`:""}<div class="kid" id="kid">${kidSVG({stage:3,cat:e.cat,look:look(),exp:"h"})}</div><div class="end-rib">ENDING ${e.id}</div><div class="end-title"><span>${e.ic}</span>${esc(e.n)}</div></div>
    <div class="msg-box" id="msg"><p class="tx"></p></div>
-   <div class="frame jobinfo"><h3 style="margin:0 0 6px">${e.ic} ${esc(e.n)}은 어떤 일을 할까?</h3><p style="margin:0">${JOBDESC[e.id]||""}</p>${(()=>{const near=matchScores(G.stats).filter(x=>x.e.id!==e.id).slice(0,2);return `<p class="hint" style="margin:8px 0 0">아깝게 놓친 직업: ${near.map(x=>x.e.ic+" "+esc(x.e.n)).join(", ")} — 다음엔 다른 능력을 키워 만나 봐요.</p>`})()}</div>
+   <div class="frame jobinfo"><h3 style="margin:0 0 6px">${e.ic} ${esc(e.n)}${(e.n.charCodeAt(e.n.length-1)-44032)%28?"은":"는"} 어떤 일을 할까?</h3><p style="margin:0">${JOBDESC[e.id]||""}</p>${(()=>{const near=matchScores(G.stats).filter(x=>x.e.id!==e.id).slice(0,2);return `<p class="hint" style="margin:8px 0 0">아깝게 놓친 직업: ${near.map(x=>x.e.ic+" "+esc(x.e.n)).join(", ")} — 다음엔 다른 능력을 키워 만나 봐요.</p>`})()}</div>
    <div class="frame"><div class="endres">
     <div><h3 style="margin:0 0 8px">나의 능력치</h3>${statBars(G.stats)}</div>
     <div><h3 style="margin:0 0 8px">해양 영역 점수 (참고용)</h3><div class="sbars">${["해양과학","해양영토","해양산업","해양문화","해양진로"].map((n,i)=>`<div class="sb"><span>${n}</span><span class="tr" style="--w:${ds[i]}%"><i></i></span><b>${ds[i]}</b></div>`).join("")}</div></div></div>
     <p class="hint" style="margin:10px 0 0">${catName(e)} · 엔딩 ${e.id}/${ENDS.length} · 플레이 시간 ${Math.floor(SAVE.sec/60)}분 · 도감 카드 ${cardCount()}/52장</p>
     <div class="row" style="margin-top:12px;justify-content:flex-start"><button class="btn big" data-a="code" type="button">결과 코드 보기</button><button class="btn" data-a="gal" type="button">엔딩 갤러리</button><button class="btn" data-a="new" type="button">처음부터 다시</button><button class="btn ghost" data-a="lob" type="button">내 방</button></div></div></div>`,"game-v");
-  sfx("fan");talk("📖 10년 뒤의 나",e.txt);
+  sfx("fan");(async()=>{const st=$(".end-stage"),on=()=>st&&st.isConnected;await talk("📖 10년 뒤의 나",e.txt);if(!on())return;
+    cheer(st);sfx("fan");const top=STATK.slice().sort((x,y)=>G.stats[y]-G.stats[x])[0],A=logActs(logStr(G)),best=A.slice().sort((x,y)=>y.gr-x.gr||y.tr-x.tr)[0],n=A.length;
+    await talk("해루",`${SESS.nick}, 꿈을 이룬 걸 축하해! 10년 동안 ${STATN[top]}을 가장 많이 키웠구나. 그 힘이 여기까지 데려다줬어.`);if(!on())return;
+    await talk("마루",best&&best.gr>=2?`멍! '${best.g.name}'에서 ${GRADES[best.gr].n}했을 때 정말 멋졌어. 바다 활동을 ${n}번이나 함께해서 신났어!`:n?`멍! 잘 안 되는 날에도 다시 바다로 와 줬지? 활동 ${n}번을 끝까지 해낸 게 제일 멋져!`:"멍! 쉬엄쉬엄 와도 괜찮아. 다음엔 바다 활동도 같이 해 보자!");if(!on())return;
+    await talk("해루와 마루",Object.keys(SAVE.endings).length<ENDS.length?"바다에는 아직 만나지 못한 직업이 많아. 다른 힘을 키워서 또 만나자!":"모든 엔딩을 만났어! 이제 바다의 모든 길을 아는 진짜 오셔니어야!")})();
   v.onclick=e2=>{const b=e2.target.closest("button[data-a]");if(!b||!b.isConnected)return;({code:codeScreen,gal:gallery,new:()=>{newGame();renderTurn()},lob:lobby})[b.dataset.a]()};
 }
+/* 엔딩 축하: 해루와 마루가 양쪽에서 나오고 색종이가 내려요 */
+function cheer(st){if(st.querySelector(".chr"))return;
+  st.insertAdjacentHTML("beforeend",`<img class="chr haru" src="art/kmf/haru1.webp" alt="손을 흔드는 해루"><img class="chr maru" src="art/kmf/maru2.webp" alt="신나서 뛰는 마루"><div class="conf" aria-hidden="true">${Array.from({length:36},(_,i)=>`<i style="left:${(i*37)%100}%;--d:${(i*53%30)/10}s;--t:${3+(i*17%20)/10}s;background:${["#ffd75a","#7fe0ff","#ff9d8a","#fff3c0"][i%4]}"></i>`).join("")}</div>`)}
 function gallery(){
   const v=setView(`<div class="frame"><h2>엔딩 갤러리 ${Object.keys(SAVE.endings).length}/${ENDS.length}</h2><p class="hint" style="margin:4px 0 12px">만난 엔딩이 나타나요. 능력치를 다르게 키우면 다른 엔딩을 만나요. 히든 엔딩 3개는 특별한 조건이 있어요.</p>
    <div class="gal">${ENDS.map(e=>{const on=SAVE.endings[e.id];return `<div class="gc ${on?"":"lock"}"><div class="th">${e.bg&&ART[e.bg]?`<img class="scene-img" src="${ART[e.bg]}" alt="">`:endSceneSVG(e.cat)}${on?`<div class="kid">${kidSVG({stage:3,cat:e.cat,look:look(),exp:"h"})}</div>`:""}</div><p><b>${on?e.ic+" "+esc(e.n):"엔딩 "+e.id}</b><br><span class="hint">${on?catName(e):e.hidden?"히든 엔딩":CATS[e.cat]}</span></p></div>`}).join("")}</div>

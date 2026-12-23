@@ -31,6 +31,10 @@
 .lms .empty{padding:18px 4px;color:#c9c3ff}
 .chip.lv{font-size:12px}.chip.lv.on{color:#9be7a8!important}.chip.lv.bad{color:#ffb3a6!important}
 .lms .avg{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:460px;font-size:14px;margin-top:8px}.lms .avg i{height:12px;background:linear-gradient(90deg,#3aa8e0 var(--w),#0b0920 0);box-shadow:inset 0 0 0 1px var(--ln)}
+.gst2{list-style:none;padding:0;margin:8px 0;max-width:720px}.gst2 li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(60px,1fr) 3em 7.5em 5.5em;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.gst2 i{height:12px;background:linear-gradient(90deg,#3aa8e0 var(--w),#0b0920 0);box-shadow:inset 0 0 0 1px var(--ln)}.gst2 b{text-align:right;font-variant-numeric:tabular-nums}.gst2 .dim{white-space:nowrap}
+.gst2 .hard i{background:linear-gradient(90deg,#ff9d6a var(--w),#0b0920 0)}.gst2 em{font-style:normal;color:#ffb38a;white-space:nowrap}
+@media (max-width:760px){.gst2 li{grid-template-columns:minmax(0,1fr) auto auto;gap:3px 10px}.gst2 i{grid-column:1/-1;grid-row:2}.gst2 b{grid-row:1;grid-column:3}.gst2 em{grid-row:1;grid-column:2}.gst2 .dim{grid-column:1/-1;margin-bottom:4px}}
 /* 학생 입장 */
 .door{border-top:1px solid #4a42a8;padding:10px 0}.door h3{font-size:16px;margin:0 0 8px;color:#fff1b8}
 .nkrow{display:flex;gap:8px}.nkrow input{flex:1;width:0}.nkrow .btn{white-space:nowrap}#rc{text-transform:uppercase}
@@ -78,6 +82,10 @@ function teacherHome(msg){
     jn.disabled=true;je.textContent="불러오고 있어요…";
     try{const R=await LIVE.joinRoom(c,k);TD.rooms.push(R);tsave();if(jn.isConnected)teacherRoom(c)}catch(e){if(jn.isConnected){jn.disabled=false;je.textContent=e.status?"코드와 열쇠가 맞지 않아요.":"인터넷 연결을 확인하고 다시 눌러 주세요."}}};
 }
+/* 미니게임별 학급 결과: 이미 받은 플레이 기록만 써서 계산해요 */
+function gameStat(L,box){const m={};L.forEach(r=>logActs(r.log).forEach(a=>{const x=m[a.g.id]||(m[a.g.id]={g:a.g,n:0,ok:0,who:new Set()});x.n++;if(a.gr>=2)x.ok++;x.who.add(r.id)}));
+  const R=Object.values(m).map(x=>({...x,p:Math.round(x.ok/x.n*100)})).sort((a,b)=>a.p-b.p||b.n-a.n),od=box.querySelector("#gv");
+  return `<details ${od&&od.open?"open":""} id="gv"><summary>미니게임별 결과 (어려워한 순서)</summary>${R.length?`<p class="dim">막대는 ‘성공’이나 ‘대성공’으로 끝난 비율이에요. 3번 이상 해서 절반을 못 넘기면 ‘어려워해요’로 표시해요.</p><ul class="gst2">${R.map(x=>`<li class="${x.n>=3&&x.p<50?"hard":""}"><span class="gn">${esc(x.g.name)}</span><i style="--w:${x.p}%" aria-hidden="true"></i><b>${x.p}%</b><span class="dim">${x.who.size}명이 ${x.n}번</span><em>${x.n>=3&&x.p<50?"어려워해요":""}</em></li>`).join("")}</ul>`:'<p class="dim">아직 끝낸 미니게임이 없어요.</p>'}</details>`}
 let LT=null;
 function teacherRoom(code,msg){
   const R=TD.rooms.find(r=>r.code===code);if(!R){teacherHome();return}
@@ -111,6 +119,7 @@ function teacherRoom(code,msg){
       return `<tr><td class="nn">${esc(r.nick)}${cnt[r.nick]>1?' <span class="dim">(같은 별명)</span>':""}</td><td><span class="dot ${s[0]}"></span>${s[1]}</td><td class="wide"><div class="pg ${r.ending?"fin":""}"><i aria-hidden="true">${Array.from({length:10},(_,i)=>`<u class="${i<done(r)?"f":""}"></u>`).join("")}</i><span>${done(r)}/10턴</span></div></td><td class="wide" data-l="지금">${esc(doing(r))}</td><td data-l="플레이">${fmtMin(r.min)}</td><td data-l="처음">${tm(r.first)}</td><td data-l="${r.sid?"마지막":"낸 시각"}">${tm(r.seen)}</td><td data-l="엔딩">${en?esc(en.n):"-"}</td><td class="wide"><button class="btn tb2" data-m="${esc(r.id)}" type="button" aria-expanded="${op}">${op?"접기":"자세히"}</button></td></tr>
       <tr class="more" ${op?"":"hidden"}><td colspan="9"><p>도감 카드 ${r.cards}/52장 · ${DN5.map((d,i)=>`${d} ${r.dom[i]}`).join(" · ")}</p>${r.log?`<ol class="plog">${logRead(r.log).map(x=>`<li><b>${x.t+1}턴</b> ${x.items.map(esc).join(" · ")||"-"}</li>`).join("")}</ol>`:'<p class="dim">아직 턴 기록이 없어요.</p>'}<button class="btn tb2" data-x="${esc(r.id)}" type="button">이 학생 기록 지우기</button></td></tr>`}).join("")}</tbody></table>
      <details ${box.querySelector("#av")&&box.querySelector("#av").open?"open":""} id="av"><summary>영역별 학급 평균 (참고용)</summary><div class="avg">${DN5.map((d,i)=>{const a=Math.round(avg(r=>r.dom[i]));return `<span>${d}</span><i style="--w:${a}%"></i><b>${a}</b>`}).join("")}</div></details>
+     ${gameStat(L,box)}
      <div class="row" style="margin-top:12px"><button class="btn" id="csv" type="button">표를 CSV로 복사</button><span class="dim" id="cm"></span></div><p class="dim">게임 점수는 수업 참고용이며 평가의 근거로는 부족해요.</p>`;
     if(fk){const b=[...box.querySelectorAll("[data-"+fk[0]+"]")].find(z=>z.dataset[fk[0]]===fk[1]);if(b)b.focus({preventScroll:true})}}
   async function pull(){if(!alive()){clearInterval(LT);return}if(document.visibilityState!=="visible")return;

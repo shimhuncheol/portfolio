@@ -211,6 +211,8 @@ function makeCode(){
 /* 플레이 기록 문자열: 턴 번호 + 기호(M 멘토, Q 다시 만난 멘토, E 이벤트, A 활동·미니게임 단계·등급, R 쉬기, H 희망 직군) */
 function logStr(G){if(!G||!G.log)return"";const p=[];for(let t=0;t<10;t++)if(G.log[t])p.push(t+G.log[t]);return p.join(".")}
 function logCk(s){let a=0;for(let i=0;i<s.length;i++)a=(a*31+s.charCodeAt(i))%36;return a.toString(36)}
+/* 기록에서 미니게임만 뽑기: g 게임, tr 파도 높이, gr 결과(0 실패 ~ 3 대성공) */
+function logActs(s){const o=[];(s||"").split(".").forEach(seg=>{let i=1;while(i<seg.length){const c=seg[i];if(c==="A"){const a=ACTS[parseInt(seg[i+1],36)],g=a&&GAMES.find(x=>x.id===a[0]),tr=+seg[i+2],gr=+seg[i+3];if(g&&GRADES[gr])o.push({g,tr,gr});i+=4}else i+=c==="M"||c==="E"?3:c==="Q"||c==="H"?2:1}});return o}
 function logRead(s){const out=[];if(!s)return out;s.split(".").forEach(seg=>{const t=+seg[0];if(isNaN(t))return;const items=[];let i=1;
   while(i<seg.length){const c=seg[i];
    if(c==="M"){const mi=+seg[i+1],k=+seg[i+2],m=MENT[mi];items.push(`멘토 ${m?m.n:"?"}: ${m&&m.o[k]?m.o[k][0]:"?"}`);i+=3}
