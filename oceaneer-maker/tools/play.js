@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const errs=[];const log=[];
  const p=await b.newPage({viewport:{width:1200,height:820}});p.on('pageerror',e=>errs.push(String(e)));
- await p.goto('file://'+process.cwd()+'/index.html');await p.waitForTimeout(300);
+ await p.route('**/config.js',r=>r.abort());await p.goto('file://'+process.cwd()+'/index.html');await p.waitForTimeout(300);
  // teacher makes room
  await p.click('[data-r=teacher]');await p.fill('#rn','4학년 1반');await p.click('#mk');await p.waitForTimeout(200);
  const room=await p.evaluate(()=>document.querySelector('#bc').textContent.trim());log.push('room '+room);
