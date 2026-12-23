@@ -41,7 +41,7 @@ const view={x:0,y:1.4,d:22,to:{x:0,hw:6.4,hh:3,shift:0}};
 function blockTex(ch,col){
   const c=document.createElement('canvas'); c.width=c.height=128; const x=c.getContext('2d'), t=new THREE.CanvasTexture(c);
   const draw=()=>{ x.fillStyle='#ecc58c'; x.fillRect(0,0,128,128); x.strokeStyle='#d9ab6c'; x.lineWidth=2; for(let i=0;i<9;i++){ x.beginPath(); x.moveTo(0,i*15+4); x.bezierCurveTo(40,i*15-3,80,i*15+12,128,i*15+3); x.stroke(); }
-    x.strokeStyle=col; x.lineWidth=10; x.strokeRect(11,11,106,106); x.fillStyle=col; x.font='76px "QF Title", sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(ch,64,70); t.needsUpdate=true; };
+    x.strokeStyle=col; x.lineWidth=10; x.strokeRect(11,11,106,106); x.fillStyle=col; x.font=`78px ${FONT.block}`; x.textAlign='center'; x.textBaseline='middle'; x.fillText(ch,64,70); t.needsUpdate=true; };
   draw(); t.userData={draw}; return t;
 }
 function buildLobby(){
@@ -67,7 +67,6 @@ function buildLobby(){
     const s=new THREE.Shape(); s.moveTo(0,0); s.lineTo(1.35,.38); s.lineTo(0,.8); s.lineTo(0,0); const f=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:.05,bevelEnabled:false}),M3(c,.9)); f.position.y=1.05; g.add(f); g.position.set(x,y,Z); shadowAll(g); sc.add(g); g.userData.f=f; return g; });
   const tanks={}; for(const k of LK){ const t=makeTank3D(k,.075), z=k==='cloud'?.5:0; t.s=t.K*1.95; t.hop=0; t.g.position.set(LX[k],0,z); t.g.rotation.y=k==='rabbit'?.32:-.32; sc.add(t.g); t.blinkAt=rand(1,3); tanks[k]=t; }
   LB={r,sc,cam:new THREE.PerspectiveCamera(30,1,.1,300),clouds,flags,tanks,t:0,cv:$('#lobbyCv')};
-  if(document.fonts) document.fonts.load('76px "QF Title"','ㄱ7A국+3ㅎB9가2×ㅁ5C?ㅂ8나!10산6').then(()=>texs.forEach(t=>t.userData.draw())).catch(()=>{});
 }
 let speaker=null, hop2d={};
 function hop(k){ if(LB) LB.tanks[k].hop=1; hop2d[k]=1; }
@@ -138,7 +137,7 @@ function goStep(i){
   if(s.pick){ showPick(); return; }
   speaker=s.who; hop(s.who); look({x:LX[s.who]*.62,hw:5,nw:3.3,hh:2.7,shift:.15});
   $('#briefName').textContent=TANKS[s.who].name;
-  s.opts().forEach(([label,set,on,off],j)=>{ const b=document.createElement('button'); b.className='btn'; b.textContent=label; b.style.setProperty('--r',[-.8,.6,-.4,.9][j%4]+'deg'); b.disabled=!!off; if(on) b.classList.add('last');
+  s.opts().forEach(([label,set,on,off],j)=>{ const b=document.createElement('button'); b.className='btn'; b.textContent=label; b.setAttribute('aria-pressed',String(!!on)); b.style.setProperty('--r',[-.8,.6,-.4,.9][j%4]+'deg'); b.disabled=!!off; if(on) b.classList.add('last');
     b.onclick=()=>{ set(); saveOpt(); sfx('wood'); goStep(step+1); }; box.appendChild(b); });
   typeInto($('#briefText'),s.say,()=>{ box.hidden=false; const f=box.querySelector('.last')||box.querySelector('button'); if(f) f.focus({preventScroll:true}); });
 }

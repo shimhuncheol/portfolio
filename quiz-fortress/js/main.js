@@ -17,7 +17,8 @@ function loop(now){
   if(!$('#setup').hidden) drawLobby(dt); else if(END) drawPortrait(dt);
   requestAnimationFrame(loop);
 }
-requestAnimationFrame(loop);
-
-
-boot();
+// 상자 뚜껑이 닫힌 채 글꼴을 기다렸다가 열림
+fontsReady().then(()=>{
+  boot(); last=performance.now(); requestAnimationFrame(loop);
+  const el=$('#shutter'); requestAnimationFrame(()=>requestAnimationFrame(()=>{ el.classList.add('open'); el.classList.remove('close'); setTimeout(()=>{ if(!shutBusy){ el.hidden=true; el.classList.remove('open'); } },calm()?0:450); }));
+});

@@ -1,0 +1,31 @@
+/* 크기·간격·시간. 1920×1080 기준값에 화면 배율(--u)을 곱하고, 요소마다 따로 최소·최대를 둠 */
+:root{
+  --u:min(calc(100vw / 1920),calc(100vh / 1080));
+  --font-title:'Cafe24Ssurround','Cafe24SsurroundAir','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+  --font-menu:'Cafe24SsurroundAir','SchoolSafetyRoundSmile','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+  --font-body:'SchoolSafetyRoundSmile','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+  --font-number:'Bungee','Cafe24Ssurround',sans-serif;
+  --font-title-mix:'Bungee Mix',var(--font-title);
+  --font-menu-mix:'Bungee Mix',var(--font-menu);
+
+  --font-size-title:clamp(28px,calc(46 * var(--u)),48px);
+  --font-size-button:clamp(27px,calc(36 * var(--u)),36px);
+  --font-size-menu:clamp(20px,calc(26 * var(--u)),26px);
+  --font-size-menu-small:clamp(18px,calc(22 * var(--u)),22px);
+  --font-size-question:clamp(24px,calc(36 * var(--u)),36px);
+  --font-size-answer:clamp(20px,calc(29 * var(--u)),30px);
+  --font-size-talk:clamp(20px,calc(28 * var(--u)),28px);
+  --font-size-body:clamp(17px,calc(21 * var(--u)),22px);
+  --font-size-caption:clamp(16px,calc(17 * var(--u)),18px);
+
+  --font-size-score:clamp(24px,calc(46 * var(--u)),56px);
+  --font-size-timer:clamp(34px,calc(66 * var(--u)),80px);
+  --font-size-combo:clamp(34px,calc(56 * var(--u)),72px);
+  --font-size-quantity:clamp(19px,calc(26 * var(--u)),28px);
+  --font-size-verdict:clamp(46px,calc(76 * var(--u)),80px);
+  --font-size-result:clamp(52px,calc(100 * var(--u)),112px);
+
+  --line-height-body:1.5; --line-height-title:1.2; --line-height-number:1.15;
+  --animation-fast:150ms; --animation-normal:250ms; --animation-event:600ms;
+  --ease-pop:cubic-bezier(.2,1.7,.4,1); --ease-spring:linear(0,.5 14%,1.12 30%,1.06 42%,.97 56%,1.01 74%,1);
+}

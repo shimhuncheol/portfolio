@@ -1,9 +1,9 @@
 # 퀴즈 포트리스 그래픽·소리 리소스
 
-세계관: **나무 장난감 상자 속 숫자·글자 블록 요새.** 재료는 호두나무 상자, 자작나무 판자, 종이, 빨강·초록 물감, 쇠못.
+세계관: **나무 장난감 상자 속 숫자·글자 블록 요새.** 재료는 민트·노랑·빨강으로 칠한 나무, 자작나무 판자, 종이, 쇠못.
 외곽선 색은 모두 `#33241c` 하나로 통일.
 
-**바꾸는 방법:** 같은 이름, 같은 형식의 파일로 덮어쓰면 게임 전체에 적용돼요. PNG로 바꾸려면 파일을 넣고 `js/toys.js`(보상)나 `index.html`·`style.css`(화면 부품)의 확장자를 `.png`로 고쳐요.
+**바꾸는 방법:** 같은 이름, 같은 형식의 파일로 덮어쓰면 게임 전체에 적용돼요. PNG로 바꾸려면 파일을 넣고 `js/toys.js`(보상)나 `index.html`·`design-system/`(화면 부품)의 확장자를 `.png`로 고쳐요.
 
 ## 1. 보상 아이템 `assets/items/` — 정사각형, 투명 배경, 512×512 이상 권장
 | 파일 | 그림 | 쓰는 곳 | 상태 |
@@ -17,15 +17,16 @@
 | special.svg | 별 박힌 포탄 | 필살탄, 탭 아이콘 | 완성 |
 
 ## 2. 화면 부품 `assets/ui/` — 정사각형, 투명 배경
-arrow(방향 버튼, 위쪽 기준) · power-mark(지난번 파워) · nail(못) · medal-on / medal-off(결과 메달) · sound-on / off · music-on / off · next(다음 대화)
+**logo**(게임 로고, 966×458) · check / cross(정답·오답 표시) · arrow(방향 버튼, 위쪽 기준) · power-mark(지난번 파워) · nail(못) · medal-on / medal-off(결과 메달) · sound-on / off · music-on / off · next(다음 대화)
 
 ## 3. 질감 `assets/textures/` — 이어 붙는 무늬
 | 파일 | 크기 | 쓰는 곳 |
 |---|---|---|
-| wood-dark.webp | 512×512 | 상자, 간판, 콘솔, 결과 화면 |
-| wood-light.webp | 512×512 | 버튼, 보기, 차례 간판 |
+| paint-mint.webp | 512×512 | 전투 화면 바깥, 쉬는 창, 장면 전환 |
+| paint-yellow.webp | 512×512 | 조종판, 차례 간판, 보상 상자, 승리 화면 |
+| paint-red.webp | 512×512 | 발사 등 중요한 버튼 |
+| wood-light.webp | 512×512 | 보통 버튼, 패배 화면 |
 | paper.webp | 512×512 | 대화창, 문제 종이 |
-| cloth-red.webp | 256×256 | 이름표, 보상 상자 |
 
 ## 4. 코드로 만든 3D 모형 (그림 파일 없음)
 | 대상 | 위치 |
@@ -49,7 +50,7 @@ arrow(방향 버튼, 위쪽 기준) · power-mark(지난번 파워) · nail(못)
 | teleport.png | 512×512 | `a tiny arched wooden door with a glowing cream swirl inside` |
 | wind.png | 512×512 | `a four-colour paper pinwheel on a wooden stick` |
 | special.png | 512×512 | `a black iron cannonball with a big golden star painted on it` |
-| wood-dark.webp | 1024×1024 | (공통 앞부분 없이) `seamless tileable dark walnut planks, horizontal grain, hand-painted game texture` |
+| paint-mint.webp | 1024×1024 | (공통 앞부분 없이) `seamless tileable mint-green painted wooden planks, subtle horizontal grain, hand-painted game texture` |
 
-## 7. 글꼴 `fonts/` (3종, 모두 SIL OFL 1.1)
-제목·숫자 Bagel Fat One · 메뉴·대화 Jua · 문제·해설 Pretendard
+## 7. 글꼴 `assets/fonts/` (4종, 모두 SIL OFL 1.1)
+제목 카페24 써라운드, 메뉴 카페24 써라운드에어, 문제·설명 학교안심 둥근미소, 숫자 Bungee. 자세한 조건은 `fonts/LICENSES.md`.

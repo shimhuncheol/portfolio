@@ -1,0 +1,11 @@
+/* 색: 나무 장난감 상자. 민트로 칠한 상자, 노란 조종판, 빨간 발사 버튼, 초록 방향 버튼 */
+:root{
+  --ink:#33241c; --cream:#fff6e2; --paper:#f8edd2; --dim:#6a4f3b; --walnut:#5c4030;
+  --mint:#74d0c0; --mint-dk:#2f8f82; --yellow:#ffcc40; --yellow-dk:#c98a12;
+  --birch:#e2b377; --birch-dk:#a26c38;
+  --red:#e2452f; --red-dk:#96281a; --green:#2c8a55; --green-dk:#1a5735;
+  --gold:#ffd23f; --ok:#23804a; --ok-dk:#14522e; --no:#6d5b4c; --well:#2a1b13;
+  --p1:#0d7f72; --p2:#d2452f;
+  --tex-mint:url(../assets/textures/paint-mint.webp); --tex-yellow:url(../assets/textures/paint-yellow.webp); --tex-red:url(../assets/textures/paint-red.webp);
+  --tex-light:url(../assets/textures/wood-light.webp); --tex-paper:url(../assets/textures/paper.webp);
+}

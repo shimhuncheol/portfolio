@@ -23,7 +23,7 @@ const ITEM_IMG={};
 for(const k of Object.keys(ITEMS)){ const img=new Image(); img.src=`assets/items/${k}.svg`; ITEM_IMG[k]=img; }
 const BUFF={good:{dmg:1.3,rad:1.2,fuel:1},bad:{dmg:.7,rad:.85,fuel:.5}};
 function rcard(k,i){
-  return `<div class="crate${k==='special'?' gold':''}" style="animation-delay:${.1+i*.25}s"><span class="kicker">${k==='special'?'3연속 정답!':'보상'}</span>${icon(k)}<div><h4>${ITEMS[k].name}</h4><p>${ITEMS[k].desc}</p></div></div>`;
+  return `<div class="crate${k==='special'?' gold':''}" style="animation-delay:${.1+i*.25}s"><span class="kicker">${k==='special'?'3연속 정답!':'보상'}</span>${icon(k)}<div><h4>${ITEMS[k].name}<span class="num">+1</span></h4><p>${ITEMS[k].desc}</p></div></div>`;
 }
 function confetti(host){
   const c=document.createElement('div'); c.className='confetti';

@@ -1,0 +1,28 @@
+/* 버튼: 기본 / 올림 / 눌림 / 고름 / 못 씀. 누르면 글자와 판이 함께 내려감 */
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{--lip:var(--birch-dk);--h:6px;position:relative;font:400 var(--font-size-menu)/1.25 var(--font-menu);color:var(--ink);text-align:center;background:linear-gradient(rgba(255,250,232,.62),rgba(255,244,214,.4)),var(--tex-light) 0 0/260px;-webkit-text-stroke:.022em currentColor;border:3px solid var(--ink);border-radius:5px 8px 4px 9px;padding:.42em 1.05em .5em;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -5px 0 rgba(110,66,28,.3),0 var(--h) 0 var(--lip),0 var(--h) 0 3px var(--ink);transform:rotate(var(--r,0deg));transition:transform var(--animation-fast),filter var(--animation-fast),box-shadow var(--animation-fast)}
+.btn:hover:not(:disabled){--h:9px;filter:brightness(1.08);transform:translateY(-3px)}
+.btn:active:not(:disabled){--h:0px;filter:brightness(.94);transform:translateY(6px);transition-duration:50ms}
+.btn[aria-pressed="true"],.btn.last{background:var(--tex-yellow) 0 0/260px;outline:4px solid var(--gold);outline-offset:3px}
+.btn:disabled{--h:0px;cursor:not-allowed;color:#5d4d3e;background:#d5c9b2;box-shadow:inset 0 3px 5px rgba(60,30,10,.25);transform:translateY(6px)}
+.btn:disabled img{opacity:.4}
+.btn.primary{--lip:var(--red-dk);color:#fff;-webkit-text-stroke:.03em #fff;text-shadow:0 .09em 0 var(--red-dk);background:var(--tex-red) 0 0/300px;box-shadow:inset 0 3px 0 rgba(255,255,255,.4),0 var(--h) 0 var(--lip),0 var(--h) 0 3px var(--ink)}
+.btn.primary:disabled{color:#fbefe0;background:#b08a7c;-webkit-text-stroke-color:#fbefe0;text-shadow:none}
+.btn.paint{--lip:var(--green-dk);background:linear-gradient(rgba(255,255,255,.22),transparent 45%),var(--green)}
+.btn.paint:disabled{background:#a9b59d}
+.btn.small{font-size:var(--font-size-menu-small)}
+/* 게임 시작: 포탄이 달린 큰 판자 */
+.btn.big{--h:9px;display:flex;align-items:center;gap:.45em;font-size:var(--font-size-button);padding:.42em 1.5em .5em 1em;border-width:4px;border-radius:9px 15px 8px 13px}
+.btn.big:hover:not(:disabled){--h:12px}.btn.big:active:not(:disabled){--h:0px;transform:translateY(9px)}
+.btn.big img{width:1.75em;height:1.75em;margin:-.3em 0;transition:transform var(--animation-normal) var(--ease-pop)}.btn.big:hover img{transform:rotate(-18deg) scale(1.12)}
+/* 쇠 손잡이 */
+.knob{width:clamp(42px,calc(56*var(--u)),58px);aspect-ratio:1;padding:.4em;border:3px solid var(--ink);border-radius:50%;background:radial-gradient(circle at 35% 28%,#fffbe8,#f0cf83 60%,#bd8f45);box-shadow:0 4px 0 var(--ink);transition:transform var(--animation-fast),filter var(--animation-fast)}
+.knob:hover{filter:brightness(1.08);transform:translateY(-2px)}.knob:active{transform:translateY(4px);box-shadow:none}.knob img{width:100%;height:100%}
+.knob[aria-pressed="false"]{background:#b3a48d}
+.pbtn{--s:clamp(52px,calc(70*var(--u)),72px);padding:0;width:var(--s);height:var(--s);display:grid;place-items:center;touch-action:none}.pbtn img{width:52%;height:52%}
+.pbtn .l{transform:rotate(-90deg)}.pbtn .r{transform:rotate(90deg)}.pbtn .dn{transform:rotate(180deg)}
+.firebtn{--h:9px;width:clamp(112px,calc(172*var(--u)),176px);aspect-ratio:1.06;border-width:4px;border-radius:50%;padding:0;font-size:clamp(30px,calc(44*var(--u)),46px);touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:inset 0 6px 0 rgba(255,255,255,.35),0 var(--h) 0 var(--red-dk),0 var(--h) 0 4px var(--ink)}
+.firebtn.charging{--h:0px;background:#ff8a1f;transform:translateY(9px)!important;box-shadow:inset 0 6px 12px rgba(90,20,0,.55),0 0 0 7px rgba(255,255,255,.8)!important}
+.firebtn:disabled{transform:translateY(9px)}
+:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px var(--ink)!important}

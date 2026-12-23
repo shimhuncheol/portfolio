@@ -5,19 +5,24 @@ function endGame(winner){
   if(!game) return;
   const won=!!winner&&!winner.ai; stopMusic(); sfx(won?'win':'lose');
   const t=$('#endTitle');
-  t.textContent=!winner?'무승부!':won?`${winner.label} 승리!`:'다음엔 이길 수 있어!';
-  t.classList.toggle('lose',!won);
+  t.textContent=!winner?'무승부!':won?`${winner.label} 승리!`:'졌지만 잘했어!';
+  t.className='fx-pop '+(won?'win-in':'lose-in'); $('#endModal .box').classList.toggle('lost',!won);
+  const left=won?winner.hp*5:0; if(winner) winner.score+=winner.hp*5;
   const star=won?winner:game.players[0];
   END={key:star.key,won,t:0};
   const rate=star.asked?star.correct/star.asked:0, medals=(won?1:0)+(rate>=.5?1:0)+(rate>=.8?1:0);
   $('#endMedals').innerHTML=[0,1,2].map(i=>`<img src="assets/ui/medal-${i<medals?'on':'off'}.svg" alt="" class="${i<medals?'on':''}" style="animation-delay:${.35+i*.3}s">`).join('');
   $('#endMedals').setAttribute('aria-label',`메달 3개 중 ${medals}개`);
   for(let i=0;i<medals;i++) setTimeout(()=>sfx('medal'),500+i*300);
-  $('#endScores').innerHTML=game.players.filter(p=>!p.ai).map(p=>`<span><span class="tag" style="--c:${p.color}">${p.label}</span> ${p.asked}문제 중 <b>${p.correct}</b>문제 정답</span>`).join('');
+  const mine=game.players.filter(p=>!p.ai), key=S.mode==='ai'?S.diff:'pvp', top=Math.max(...mine.map(p=>p.score)), old=bestOf(key);
+  $('#endScores').innerHTML=mine.map(p=>`<div class="final"><span class="tag" style="--c:${p.color}">${p.label}</span><span class="num fx-num" data-to="${p.score}"></span><small>${p.asked}문제 중 ${p.correct}문제 정답${p===winner&&left?`, 남은 체력 보너스 +${left}`:''}</small></div>`).join('');
+  document.querySelectorAll('#endScores [data-to]').forEach(countUp);
+  const bb=$('#endBest'), fresh=top>old&&top>0; if(fresh) saveBest(key,top);
+  bb.className=fresh?'record fx-pop':''; bb.textContent=fresh?'최고 기록!':`최고 기록 ${comma(old)}`; if(fresh) setTimeout(()=>{ if(END) sfx('reward'); },1000);
   const humans=game.players.filter(p=>!p.ai);
   const wb=$('#endWrongs'); wb.innerHTML='';
   const all=humans.flatMap(p=>p.wrongs.map(w=>({...w,who:p})));
-  const h=document.createElement('h3'); h.textContent=all.length?'다시 볼 문제':'틀린 문제가 하나도 없어요!'; wb.appendChild(h);
+  const h=document.createElement('h3'); h.className='t-menu'; h.textContent=all.length?'다시 볼 문제':'틀린 문제가 하나도 없어요!'; wb.appendChild(h);
   for(const w of all){
     const d=document.createElement('div'); d.className='wr';
     d.innerHTML=`<small></small><b></b><span class="a"></span><br><small class="e"></small>`;
@@ -28,6 +33,12 @@ function endGame(winner){
   $('#endModal').hidden=false; if(won) confetti($('#endModal .box')); setTimeout(()=>$('#endAgain').focus(),50);
 }
 let END=null;
+const BEST_KEY='quizfortress_best_v1';
+function bestAll(){ try{ return JSON.parse(localStorage.getItem(BEST_KEY)||'{}')||{}; }catch(e){ return {}; } }
+const bestOf=k=>+bestAll()[k]||0;
+function saveBest(k,v){ try{ localStorage.setItem(BEST_KEY,JSON.stringify({...bestAll(),[k]:v})); }catch(e){} }
+// 점수가 0에서 차오름
+function countUp(el){ const to=+el.dataset.to; if(calm()){ setNum(el,comma(to)); return; } const t0=performance.now(); (function go(){ const k=Math.min(1,(performance.now()-t0)/1100); setNum(el,comma(to*(1-Math.pow(1-k,3)))); if(k<1&&el.isConnected) requestAnimationFrame(go); })(); }
 function goHome(){ game=null; END=null; endTalk(); $('#quizModal').hidden=true; $('#endModal').hidden=true; $('#menuModal').hidden=true; $('#game').hidden=true; $('#setup').hidden=false; showTitle(); playMusic('lobby'); window.scrollTo({top:0}); }
 $('#endAgain').onclick=()=>shutter(()=>{ END=null; startGame(); });
 $('#endHome').onclick=()=>shutter(goHome);

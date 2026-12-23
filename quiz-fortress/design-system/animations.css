@@ -1,0 +1,16 @@
+@keyframes pop-in{from{transform:scale(.3)}}
+@keyframes combo-in{from{transform:scale(.2) rotate(14deg)}}
+@keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@keyframes pulse{to{transform:scale(1.14)}}
+@keyframes sink{from{transform:translateY(-34px);opacity:0}}
+@keyframes shine{50%{filter:brightness(1.35) drop-shadow(0 0 10px #ffe27a)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drop{from{transform:translateY(-22px) rotate(4deg);opacity:0}}
+@keyframes nudge{to{transform:translateY(6px)}}
+@keyframes fresh{to{transform:translateY(-5px);box-shadow:0 0 0 4px var(--gold)}}
+@keyframes hurt{20%{transform:translate(-9px,3px) rotate(-1.5deg)}45%{transform:translate(8px,-2px) rotate(1.2deg)}70%{transform:translateX(-4px)}}
+@keyframes pin{from{transform:translateY(-40px) rotate(-3deg)}}
+@keyframes unpack{from{transform:scale(.4) rotate(-10deg)}}
+@keyframes burst{from{transform:scale(.3) rotate(-30deg);opacity:1}to{transform:scale(1.15) rotate(12deg);opacity:.55}}
+@keyframes fall{to{transform:translateY(680px) rotate(560deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.confetti{display:none}}
