@@ -1,0 +1,218 @@
+<script>
+"use strict";
+/* ---------- 해양산업: 인명구조 반응 ---------- */
+G("rescue","ind","🛟","인명구조 반응","물에 빠진 사람을 보면 순서대로 알맞게 행동해요.",
+ ["3단계로 침착하게 골라요.","4단계예요. 시간이 조금 짧아요.","5단계예요. 마지막까지 침착하게!"],
+ ["물에 빠진 사람을 보면 먼저 어른과 구조대에 알리고 직접 뛰어들지 않아요.","구명환이나 튜브처럼 던질 수 있는 도구를 쓰면 구조하는 사람도 안전해요.","구조는 알리기, 던지기, 안전 확보, 응급처치 순서로 침착하게 해요."],
+ ctx=>{
+  const S=[
+   ["물에 빠진 친구를 발견했어요. 가장 먼저 할 일은?",["크게 소리쳐 어른과 구조대에 알리고 도움을 요청해요","바로 물에 뛰어들어요","사진을 찍어 둬요"]],
+   ["구조대가 오기 전에 도울 방법은?",["구명환이나 튜브, 긴 막대를 던져 줘요","같이 헤엄쳐 가요","그냥 지켜봐요"]],
+   ["친구가 물 위에 힘겹게 떠 있어요. 알려 줄 말은?",["힘을 빼고 등으로 누워 떠 있어!","빨리 힘껏 헤엄쳐 나와!","소리를 계속 질러!"]],
+   ["구조된 친구가 숨을 쉬지 않는 것 같아요.",["구조대에 도움을 요청하고 안내에 따라 응급처치를 해요","등을 세게 때려 물을 빼요","그냥 눕혀 두고 기다려요"]],
+   ["구조가 끝난 뒤에 할 일은?",["상황을 구조대에 알리고 몸을 따뜻하게 해 줘요","바로 다시 물에 들어가요","아무에게도 말하지 않아요"]]
+  ];
+  const n=[3,4,5][ctx.t],lim=[10,8,7][ctx.t];let i=0,ok=0,tl=lim,lock=false;
+  ctx.stage.innerHTML=`<div class="sea-scene"><div class="mbar"><i id="tb" style="width:100%"></i></div><p class="big-q" id="rq" style="min-height:3em"></p><div class="opt" id="ro" style="grid-template-columns:1fr"></div><div class="msg" id="rm"></div></div>`;
+  const rq=$("#rq",ctx.stage),ro=$("#ro",ctx.stage),rm=$("#rm",ctx.stage),tb=$("#tb",ctx.stage);
+  function show(){const s=S[i];rq.textContent=`${i+1}/${n}. ${s[0]}`;ro.innerHTML="";rm.innerHTML="";lock=false;tl=lim;
+    sh([0,1,2]).forEach(k=>{const b=E("button","btn");b.type="button";b.textContent=s[1][k];b.onclick=()=>pickA(k===0,b);ro.appendChild(b)});ctx.hud(`✔ ${ok}`)}
+  function pickA(good,b){if(lock)return;lock=true;if(good){ok++;if(b)b.style.background="#D7ECD9"}else if(b)b.style.background="#F6D9CE";
+    rm.innerHTML=good?'<span class="ok">좋아요!</span>':`<span class="no">${b?"다른 방법이 더 안전해요.":"시간이 지났어요."}</span> 정답: ${S[i][1][0]}`;ctx.hud(`✔ ${ok}`);i++;
+    ctx.after(()=>{if(i>=n)ctx.done(ok/n);else show()},1600)}
+  show();
+  ctx.every(()=>{if(lock)return;tl-=.25;tb.style.width=tl/lim*100+"%";if(tl<=0)pickA(false,null)},250);
+ });
+
+/* ---------- 해양문화: 항해일지 복원 ---------- */
+G("voyage","cul","📜","항해일지 복원","배와 항해의 역사를 오래된 것부터 차례로 눌러요.",
+ ["배 4가지를 순서대로 눌러요.","항해 도구를 포함해 6가지를 눌러요.","배와 상관없는 것은 누르지 않아요. 시간도 있어요."],
+ ["배는 통나무배에서 돛단배, 증기선, 컨테이너선으로 발전했어요.","나침반과 GPS 같은 도구가 먼 바다 항해를 더 안전하게 만들었어요.","항해 기술의 발전은 무역과 문화 교류를 넓혀 왔어요."],
+ ctx=>{
+  const ALL=[["🛶","통나무배"],["⛵","돛단배"],["🧭","나침반"],["♨️🚢","증기선"],["📦🚢","컨테이너선"],["🛰️","GPS 위성항법"]];
+  // order index follows chronological order within chosen list
+  const chosen=ctx.t===0?[0,1,3,4]:[0,1,2,3,4,5];
+  const base=chosen.map((k,idx)=>({e:ALL[k][0],n:ALL[k][1],o:idx,fake:false}));
+  const fakes=ctx.t===2?[{e:"🚗",n:"자동차",o:-1,fake:true},{e:"🚀",n:"우주 로켓",o:-1,fake:true}]:[];
+  const cards=sh(base.concat(fakes));let next=0,err=0,tl=45,fin=false;
+  ctx.stage.innerHTML=`<div class="sea-scene"><p class="qline" id="vq"></p><div class="tiles" id="vt"></div><div class="row" id="vs" style="min-height:42px"></div><div class="msg" id="vm"></div></div>`;
+  const grid=$("#vt",ctx.stage),vs=$("#vs",ctx.stage),vm=$("#vm",ctx.stage);
+  cards.forEach(c=>{const b=E("button","tile");b.type="button";b.innerHTML=`<span>${c.e}</span>${c.n}`;b.onclick=()=>click(c,b);grid.appendChild(b)});
+  const hud=()=>{$("#vq",ctx.stage).textContent=`가장 오래된 것부터 눌러요. (${next}/${base.length})`;ctx.hud(ctx.t===2?`⏱ ${Math.ceil(tl)} · ✘ ${err}`:`✘ ${err}`)};hud();
+  function end(){if(fin)return;fin=true;ctx.done(clamp(1-err/(base.length*.8))*(next>=base.length?1:next/base.length))}
+  function click(c,b){if(fin||b.dataset.d)return;
+    if(!c.fake&&c.o===next){next++;b.dataset.d="1";b.classList.add("good");vs.insertAdjacentHTML("beforeend",`<span class="tag">${c.e} ${c.n}</span>`);vm.innerHTML="";if(next>=base.length){hud();end();return}}
+    else{err++;b.classList.add("bad");setTimeout(()=>b.classList.remove("bad"),500);vm.innerHTML='<span class="no">그건 다음 차례가 아니에요.</span>'}
+    hud()}
+  if(ctx.t===2)ctx.every(()=>{tl-=.25;hud();if(tl<=0)end()},250);
+ });
+
+/* ---------- 해양문화: 유물 복원 ---------- */
+const SANDIMG=new Image();SANDIMG.src="art/mg2/sand.webp";
+G("relic","cul","🏺","유물 복원","솔질로 흙을 닦고, 깨진 조각을 맞춰 바닷속 유물을 복원해요.",
+ ["천천히 문질러 닦고, 2×2 조각을 맞춰요.","빠르게 문지르면 유물이 상해요. 3×3 조각이에요.","더 조심해야 해요. 3×3 조각이에요."],
+ ["바닷속 유물은 조심스럽게 다루어야 오래 보존할 수 있어요.","수중 고고학자는 유물이 있던 자리를 기록하며 조사해요.","물속 유물은 건져 낸 뒤에도 소금기를 빼는 등 보존 처리가 필요해요."],
+ ctx=>{
+  const t=ctx.t,N=[2,3,3][t],maxDmg=[7,5,3][t];
+  const art=document.createElement("canvas");art.width=art.height=360;
+  (function(){const g=art.getContext("2d");g.fillStyle="#E9D7A8";g.fillRect(0,0,360,360);if(SANDIMG.complete&&SANDIMG.naturalWidth)g.drawImage(SANDIMG,0,0,360,360);
+    g.fillStyle="#D9C289";for(let i=0;i<40;i++){g.fillRect(Math.random()*360,Math.random()*360,12,3)}
+    g.fillStyle="#B5653A";g.strokeStyle="#6B3A1E";g.lineWidth=5;g.beginPath();g.moveTo(140,40);g.lineTo(220,40);g.bezierCurveTo(225,80,300,100,290,190);g.bezierCurveTo(285,290,240,330,180,335);g.bezierCurveTo(120,330,75,290,70,190);g.bezierCurveTo(60,100,135,80,140,40);g.closePath();g.fill();g.stroke();
+    g.strokeStyle="#6B3A1E";g.lineWidth=7;g.beginPath();g.arc(100,90,38,Math.PI*.5,Math.PI*1.5);g.stroke();g.beginPath();g.arc(260,90,38,-Math.PI*.5,Math.PI*.5);g.stroke();
+    g.fillStyle="#F1DFB4";g.fillRect(85,150,190,30);g.fillRect(90,230,180,22);
+    g.fillStyle="#6B3A1E";for(let x=95;x<270;x+=22){g.fillRect(x,158,10,14);g.fillRect(x+4,236,8,10)}
+    g.fillStyle="#4F8A82";g.beginPath();g.arc(180,205,10,0,7);g.fill();g.fillStyle="#2F625B";g.fillRect(160,285,40,6);const cel=sprImg("celadon");if(cel&&cel.complete&&cel.naturalWidth){g.fillStyle="#E9D7A8";g.fillRect(0,0,360,360);g.fillStyle="#D9C289";for(let i=0;i<40;i++){g.fillRect(Math.random()*360,Math.random()*360,12,3)}const h=330,w=h*cel.naturalWidth/cel.naturalHeight;g.drawImage(cel,(360-w)/2,15,w,h)}})();
+  ctx.stage.innerHTML=`<div class="sea-scene"><p class="qline" id="rl"></p><div id="rw"><div class="relic" id="rr"></div></div><div class="msg" id="rmg"></div></div>`;
+  const rr=$("#rr",ctx.stage),rl=$("#rl",ctx.stage),rmg=$("#rmg",ctx.stage);
+  const base=document.createElement("canvas");base.width=base.height=360;rr.appendChild(base);
+  const bg=base.getContext("2d");bg.drawImage(art,0,0);
+  const dirt=document.createElement("canvas");dirt.width=dirt.height=360;rr.appendChild(dirt);
+  const mk=document.createElement("canvas");mk.width=mk.height=360;const mkg=mk.getContext("2d");mkg.fillStyle="#000";mkg.fillRect(0,0,360,360);const dg=dirt.getContext("2d");dg.fillStyle="#7A5A3A";dg.fillRect(0,0,360,360);{const mi=new Image();mi.onload=()=>{dg.save();dg.globalCompositeOperation="source-atop";dg.drawImage(mi,0,0,360,360);dg.restore()};mi.src="art/mg2/mud.webp"}
+  for(let i=0;i<500;i++){dg.fillStyle=`rgba(${70+Math.random()*50|0},${50+Math.random()*40|0},30,.6)`;dg.beginPath();dg.arc(Math.random()*360,Math.random()*360,4+Math.random()*10,0,7);dg.fill()}
+  let phase=1,dmg=0,last=null,lastT=0,cleaned=0,tl=40,cleanScore=0,fin=false;
+  const pt=e=>{const r=dirt.getBoundingClientRect();return{x:(e.clientX-r.left)*360/r.width,y:(e.clientY-r.top)*360/r.height}};
+  function measure(){const d=mkg.getImageData(0,0,360,360).data;let c=0,n=0;for(let y=0;y<360;y+=6)for(let x=0;x<360;x+=6){n++;if(d[(y*360+x)*4+3]<40)c++}cleaned=c/n}
+  function scrub(e){
+    if(phase!==1||!(e.buttons||e.pointerType==="touch"))return;const p=pt(e);
+    if(last){const dist=Math.hypot(p.x-last.x,p.y-last.y);
+      if(dist>38&&performance.now()-lastT>250){dmg++;lastT=performance.now();rmg.innerHTML='<span class="no">너무 빨라요! 유물에 금이 가요.</span>';bg.strokeStyle="#3A2410";bg.lineWidth=2;bg.beginPath();bg.moveTo(p.x,p.y);bg.lineTo(p.x+(Math.random()*40-20),p.y+(Math.random()*40-20));bg.stroke()}
+      for(const cx of [dg,mkg]){cx.globalCompositeOperation="destination-out";cx.lineWidth=34;cx.lineCap="round";cx.beginPath();cx.moveTo(last.x,last.y);cx.lineTo(p.x,p.y);cx.stroke();cx.globalCompositeOperation="source-over"}}
+    last=p;hud()}
+  dirt.addEventListener("pointerdown",e=>{last=pt(e);scrub(e)});dirt.addEventListener("pointermove",scrub);
+  ctx.listen(window,"pointerup",()=>{last=null;if(phase===1)measure()});
+  const hud=()=>{if(phase===1){rl.textContent=`1단계: 천천히 문질러 흙을 닦아요. 닦음 ${Math.round(clamp(cleaned/.9)*100)}% · 금 ${dmg}/${maxDmg}`;ctx.hud(`⏱ ${Math.ceil(tl)}`)}};
+  function toPuzzle(){
+    if(phase!==1)return;measure();phase=2;tl=40;
+    cleanScore=clamp(cleaned/.9)*(1-.5*Math.min(1,dmg/maxDmg));
+    const url=base.toDataURL("image/png");
+    $("#rw",ctx.stage).innerHTML=`<div class="pz" id="pz" style="grid-template-columns:repeat(${N},1fr)"></div>`;rmg.innerHTML="";
+    const order=[...Array(N*N).keys()];let sw=0;
+    do{const o=sh(order);order.splice(0,order.length,...o)}while(order.every((v,i)=>v===i));
+    const pz=$("#pz",ctx.stage);let sel=-1,moves=0;
+    const draw=()=>{pz.innerHTML="";order.forEach((v,i)=>{const b=E("button");b.type="button";b.style.backgroundImage=`url(${url})`;b.style.backgroundSize=`${N*100}% ${N*100}%`;b.style.backgroundPosition=`${N>1?(v%N)/(N-1)*100:0}% ${N>1?Math.floor(v/N)/(N-1)*100:0}%`;if(i===sel)b.className="pick";b.setAttribute("aria-label","조각 "+(i+1));b.onclick=()=>{if(fin)return;
+      if(sel<0){sel=i;draw();return}
+      if(sel!==i){[order[sel],order[i]]=[order[i],order[sel]];moves++}
+      sel=-1;draw();if(order.every((v,k)=>v===k))solved()};pz.appendChild(b)});
+      rl.textContent=`2단계: 조각 두 개를 눌러 자리를 바꿔요. 바꾼 횟수 ${moves}`};
+    function solved(){const cells=N*N,ps=Math.max(.4,1-Math.max(0,moves-2*cells)/(6*cells));finish(.5*cleanScore+.5*ps)}
+    pz.dataset.k="1";draw();
+    phase2=()=>{let right=0;order.forEach((v,i)=>{if(v===i)right++});finish(.5*cleanScore+.5*.5*right/(N*N))};
+  }
+  let phase2=null;
+  function finish(s){if(fin)return;fin=true;ctx.done(s)}
+  hud();
+  ctx.every(()=>{tl-=.5;if(phase===1){hud();if(cleaned>=.9||tl<=0){if(cleaned>=.9||tl<=0)toPuzzle()}}else if(phase===2){ctx.hud(`⏱ ${Math.ceil(tl)}`);if(tl<=0&&phase2)phase2()}},500);
+ });
+
+/* ---------- 해양문화: 다이빙 코스 ---------- */
+G("dive","cul","🤿","다이빙 코스","누르고 있으면 내려가고 떼면 올라가요. 물고기는 찍고 산호는 피해요.",
+ ["산소가 넉넉해요. 사진 8장이 목표예요.","산소가 빨리 줄어요. 사진 10장이 목표예요.","시야가 좁아요. 사진 12장이 목표예요."],
+ ["스쿠버다이빙은 공기통을 메고 물속을 탐험하는 활동이에요.","다이빙에서는 공기가 얼마나 남았는지 자주 확인하고, 혼자 다니지 않아요.","실제 다이빙에서는 천천히 올라오는 것이 안전해요."],
+ ctx=>{
+  const t=ctx.t,{c,g,pt}=mkCanvas(ctx);
+  const drain=[1.6,2.2,2.6][t],target=[8,10,12][t],dur=40;
+  let y=150,vy=0,hold=false,ox=100,items=[],sp=0,tm=0,ph=0,hz=0,fl=0;
+  const dn=()=>{hold=true},up=()=>{hold=false};
+  ctx.listen(c,"pointerdown",dn);ctx.listen(window,"pointerup",up);ctx.listen(c,"pointerleave",up);
+  ctx.listen(document,"keydown",e=>{if(e.code==="Space"||e.key==="ArrowDown"){e.preventDefault();hold=true}});
+  ctx.listen(document,"keyup",e=>{if(e.code==="Space"||e.key==="ArrowDown")hold=false});
+  const FISH=["🐠","🐟","🐡"],HAZ=["🪸","🪼"];
+  ctx.loop(dt=>{
+    tm+=dt;sp-=dt;ox-=drain*dt;fl=Math.max(0,fl-dt);
+    vy+=((hold?120:-95)-vy)*Math.min(1,dt*5);y=clamp(y+vy*dt,24,330);
+    if(sp<=0){sp=.55;const r=Math.random();items.push(r<.5?{k:"f",e:pick(FISH),x:680,y:30+Math.random()*300}:r<.65?{k:"o",e:"🫧",x:680,y:30+Math.random()*300}:{k:"h",e:pick(HAZ),x:680,y:30+Math.random()*300})}
+    items.forEach(o=>o.x-=170*dt);
+    items=items.filter(o=>{if(Math.abs(o.x-90)<32&&Math.abs(o.y-y)<30){if(o.k==="f")ph++;else if(o.k==="o")ox=Math.min(100,ox+14);else{hz++;ox-=10;fl=.25}return false}return o.x>-40});
+    const gr=g.createLinearGradient(0,0,0,360);gr.addColorStop(0,"#9FD3D6");gr.addColorStop(1,"#2F5E78");g.fillStyle=gr;g.fillRect(0,0,640,360);
+    items.forEach(o=>emoji(g,o.e,o.x,o.y,o.k==="o"?26:34));
+    emoji(g,"🤿",90,y,38);
+    if(t===2){const rg=g.createRadialGradient(90,y,40,90,y,150);rg.addColorStop(0,"rgba(10,30,50,0)");rg.addColorStop(1,"rgba(10,30,50,.93)");g.fillStyle=rg;g.fillRect(0,0,640,360)}
+    if(fl>0){g.fillStyle="rgba(179,71,47,.3)";g.fillRect(0,0,640,360)}
+    g.fillStyle="rgba(250,243,227,.9)";g.fillRect(10,10,150,14);g.fillStyle=ox>30?"#4F8A82":"#B3472F";g.fillRect(10,10,150*clamp(ox/100),14);g.strokeStyle="#4A3520";g.strokeRect(10,10,150,14);
+    ctx.hud(`⏱ ${Math.max(0,Math.ceil(dur-tm))} · 📷 ${ph}/${target}`);
+    if(tm>=dur||ox<=0)ctx.done(clamp(ph/target-.05*hz));
+  });
+ });
+
+/* ---------- 해양문화: 관광 코스 기획 ---------- */
+G("tour","cul","🧳","관광 코스 기획","손님이 원하는 것을 보고 최대 3곳을 골라 코스를 짜요.",
+ ["손님 3팀이에요. 원하는 것을 모두 채워 봐요.","손님 4팀이에요. 싫어하는 것도 피해요.","손님 5팀이에요. 싫어하는 것도 피해요."],
+ ["바다 관광은 체험, 경치, 먹거리 같은 여러 매력으로 이루어져요.","관광객마다 원하는 것이 달라서 코스는 사람에 맞춰 기획해요.","좋은 해양 관광은 환경을 지키면서 지역 주민에게도 도움이 돼요."],
+ ctx=>{
+  const SP=[["갯벌 체험","🦀",["체험","가족"],1,2],["요트 타기","🛥️",["레저","경치"],3,2],["해양박물관","🏛️",["교육","실내"],1,2],["등대 전망대","🗼",["경치"],0,1],["스노클링","🤿",["레저","체험"],2,2],["해변 산책","🏖️",["휴식","경치"],0,1],["어촌 시장","🍤",["먹거리","체험"],2,1],["수족관","🐠",["교육","가족"],2,2]];
+  const CU=[["아이와 함께 온 가족",["체험","교육"],4,5,"레저"],["조용히 쉬고 싶은 부부",["휴식","경치"],2,3,"레저"],["활동적인 친구들",["레저","체험"],6,6,""],["맛집을 찾는 가족",["먹거리","가족"],4,5,"교육"],["공부하러 온 학생",["교육","경치"],3,4,"먹거리"],["바다가 처음인 어린이 단체",["체험","교육"],3,4,"레저"]];
+  const R=[3,4,5][ctx.t],list=sh(CU).slice(0,R);let r=0,sc=[],sel=new Set(),lock=false;
+  ctx.stage.innerHTML=`<div class="sea-scene"><div class="cust" id="cu"></div><div class="tiles" id="sp" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))"></div><div class="msg" id="tm"></div><div class="row"><button class="btn big" id="tg" type="button">코스 확정</button></div></div>`;
+  const grid=$("#sp",ctx.stage),cu=$("#cu",ctx.stage),tm=$("#tm",ctx.stage);
+  function render(){
+    sel=new Set();lock=false;tm.innerHTML="";const c=list[r];
+    cu.innerHTML=`<b>${c[0]}</b><br>원하는 것: ${c[1].map(x=>`<span class="tag">${x}</span>`).join("")} · 💰 ${c[2]}까지 · ⏰ ${c[3]}시간까지${ctx.t>=1&&c[4]?` · 싫어하는 것: <span class="tag">${c[4]}</span>`:""}`;
+    grid.innerHTML="";SP.forEach((s,i)=>{const b=E("button","spot");b.type="button";b.innerHTML=`<span>${s[1]}</span><b>${s[0]}</b><br>${s[2].map(x=>`<span class="tag">${x}</span>`).join("")}<br>💰${s[3]} ⏰${s[4]}`;b.onclick=()=>{if(lock)return;if(sel.has(i)){sel.delete(i);b.classList.remove("sel")}else if(sel.size<3){sel.add(i);b.classList.add("sel")}};grid.appendChild(b)});
+    ctx.hud(`${r+1}/${R}`)}
+  render();
+  $("#tg",ctx.stage).onclick=()=>{
+    if(lock)return;lock=true;const c=list[r],picks=[...sel].map(i=>SP[i]);
+    const tags=new Set(picks.flatMap(p=>p[2])),cost=picks.reduce((a,p)=>a+p[3],0),time=picks.reduce((a,p)=>a+p[4],0);
+    let s=c[1].filter(x=>tags.has(x)).length/c[1].length;
+    const lim=cost<=c[2]&&time<=c[3];if(!lim)s*=.5;
+    if(ctx.t>=1&&c[4]&&tags.has(c[4]))s*=.5;
+    if(!picks.length)s=0;
+    sc.push(s);
+    tm.innerHTML=s>=.99?'<span class="ok">손님이 아주 만족했어요!</span>':`<span class="no">${!lim?"예산이나 시간이 넘었어요. ":""}${s<1?"원하는 것을 다 채우지 못했어요.":""}</span>`;
+    r++;ctx.after(()=>{if(r>=R)ctx.done(sc.reduce((a,b)=>a+b,0)/R);else render()},1500)};
+ });
+
+/* ---------- 해양과학: 해류 퍼즐 ---------- */
+G("current","sci","🌀","해류 퍼즐","칸을 눌러 화살표를 돌려, 🐢가 도착점까지 흘러가게 해요.",
+ ["4×4 바다예요.","5×5 바다예요.","6×6 바다예요. 시간이 짧아요."],
+ ["바닷물은 일정한 길로 흐르고, 이를 해류라고 해요.","해류는 따뜻한 물이나 찬물을 멀리 옮겨서 기후와 어장에 영향을 줘요.","플라스틱 같은 쓰레기도 해류를 타고 멀리까지 이동할 수 있어요."],
+ ctx=>{
+  const N=[4,5,6][ctx.t],lim=[60,60,70][ctx.t],AR=["↑","→","↓","←"],DX=[0,1,0,-1],DY=[-1,0,1,0];
+  const g2=[];for(let i=0;i<N*N;i++)g2.push(Math.random()*4|0);
+  // monotone path from (0,0) to (N-1,N-1)
+  let x=0,y=0;const path=[[0,0]];const want={};
+  while(x<N-1||y<N-1){let d;if(x===N-1)d=2;else if(y===N-1)d=1;else d=Math.random()<.5?1:2;want[y*N+x]=d;x+=DX[d];y+=DY[d];path.push([x,y])}
+  let minRot=0;
+  path.slice(0,-1).forEach(([px,py])=>{const k=py*N+px;let cur=(want[k]+1+(Math.random()*3|0))%4;if(cur===want[k])cur=(cur+1)%4;g2[k]=cur;minRot+=(want[k]-cur+4)%4});
+  // fix non-path cells random but avoid accidental shortcuts is not required
+  ctx.stage.innerHTML=`<div class="sea-scene"><div class="msg" id="cm">🐢는 왼쪽 위에서 출발해요. 🏁에 닿으면 성공!</div><div class="cg" id="cg" style="grid-template-columns:repeat(${N},1fr);width:min(100%,${N*64}px)"></div></div>`;
+  const cg=$("#cg",ctx.stage);let clicks=0,tl=lim,fin=false,reached=false;
+  function trace(){const seen=new Set();let cx=0,cy=0,len=0;
+    while(true){const k=cy*N+cx;if(cx===N-1&&cy===N-1)return{ok:true,seen,len};if(seen.has(k))return{ok:false,seen,len};seen.add(k);len++;const d=g2[k];cx+=DX[d];cy+=DY[d];if(cx<0||cy<0||cx>=N||cy>=N)return{ok:false,seen,len}}}
+  function draw(){const tr=trace();cg.innerHTML="";
+    for(let i=0;i<N*N;i++){const b=E("button","cell"+(tr.seen.has(i)?" tr":""));b.type="button";const goal=i===N*N-1;b.textContent=goal?"🏁":(i===0?"🐢":AR[g2[i]]);if(goal)b.innerHTML=ico("🏁");if(i===0){b.innerHTML=`${ico("🐢","tt")}<span style="position:absolute;right:4px;bottom:0;font-size:18px">${AR[g2[i]]}</span>`;b.style.position="relative"}
+      b.setAttribute("aria-label","칸 "+(i+1));if(!goal)b.onclick=()=>{if(fin)return;g2[i]=(g2[i]+1)%4;clicks++;ctx.hud(`⏱ ${Math.ceil(tl)} · 누름 ${clicks}`);const t2=trace();if(t2.ok){reached=true;draw();ctx.after(()=>finish(),600)}else draw()};cg.appendChild(b)}
+    ctx.hud(`⏱ ${Math.ceil(tl)} · 누름 ${clicks}`)}
+  function finish(){if(fin)return;fin=true;
+    if(reached)ctx.done(clamp(1-Math.max(0,clicks-minRot)/(2*minRot+4)));
+    else{const tr=trace();ctx.done(.2*clamp(tr.len/path.length))}}
+  draw();
+  ctx.every(()=>{tl-=.5;ctx.hud(`⏱ ${Math.ceil(tl)} · 누름 ${clicks}`);if(tl<=0&&!reached)finish()},500);
+ });
+
+/* ---------- 해양과학: 해양생물 채집 ---------- */
+G("collect","sci","🪸","해양생물 채집","지금 말하는 곳에 사는 생물만 눌러서 채집해요. 바다거북은 보호해요.",
+ ["갯벌·얕은 바다 생물만 잡아요.","잡을 곳이 가끔 바뀌어요.","세 곳이 바뀌어요. 빠르게 판단해요."],
+ ["갯벌과 얕은 바다에는 게, 조개, 새우처럼 바닥이나 가까운 곳에 사는 생물이 많아요.","바다 생물은 사는 곳에 따라 먹이와 빛, 수압이 달라서 사는 모습도 달라요.","바다거북처럼 멸종 위기에 있는 생물은 잡지 않고 보호해야 해요."],
+ ctx=>{
+  const t=ctx.t,{c,g,pt}=mkCanvas(ctx);
+  const H=[{n:"갯벌·얕은 바다",l:[["🦀","게"],["🐚","조개"],["🦐","새우"],["🐠","산호초 물고기"]]},{n:"탁 트인 먼바다",l:[["🐟","물고기 떼"],["🦈","상어"],["🐬","돌고래"],["🐋","고래"]]},{n:"깊은 바다",l:[["🦑","심해 오징어"],["🐙","심해 문어"]]}];
+  const nh=[1,2,3][t],dur=30,need=[8,10,10][t];
+  let hi=0,sw=0,tm=0,sp=0,ok=0,bad=0,obj=[],msg="",mt=0;
+  ctx.listen(c,"pointerdown",e=>{const p=pt(e);let best=null,bd=1e9;obj.forEach(o=>{const d=Math.hypot(o.x-p.x,o.y-p.y);if(d<bd){bd=d;best=o}});
+    if(best&&bd<34){obj=obj.filter(o=>o!==best);if(best.prot){bad+=2;msg="바다거북은 보호해요!"}else if(best.h===hi){ok++;msg="채집!"}else{bad++;msg="여기 사는 생물이 아니에요"}mt=.8}});
+  ctx.loop(dt=>{
+    tm+=dt;sp-=dt;mt=Math.max(0,mt-dt);
+    if(nh>1){sw+=dt;if(sw>=10){sw=0;hi=(hi+1)%nh;msg="";}}
+    if(sp<=0){sp=.62;const r=Math.random();if(r<.12)obj.push({e:"🐢",prot:true,x:-30,y:60+Math.random()*250,v:60+Math.random()*50,h:-1});
+      else{const h=Math.random()<.5?hi:(Math.random()*nh|0);const L=H[h].l;obj.push({e:pick(L)[0],h,x:-30,y:60+Math.random()*250,v:70+Math.random()*60})}}
+    obj.forEach(o=>o.x+=o.v*dt);obj=obj.filter(o=>o.x<680);
+    const gr=g.createLinearGradient(0,0,0,360);gr.addColorStop(0,"#BFE0DA");gr.addColorStop(1,"#5F90A6");g.fillStyle=gr;g.fillRect(0,0,640,360);
+    obj.forEach(o=>emoji(g,o.e,o.x,o.y,38));
+    g.fillStyle="rgba(250,243,227,.92)";g.fillRect(0,0,640,34);g.fillStyle="#4A3520";g.font="bold 16px sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText("지금 잡을 곳: "+H[hi].n,320,17);
+    if(mt>0){g.fillStyle="#B3472F";g.font="bold 18px sans-serif";g.fillText(msg,320,330)}
+    ctx.hud(`⏱ ${Math.max(0,Math.ceil(dur-tm))} · ✔ ${ok} · ✘ ${bad}`);
+    if(tm>=dur)ctx.done((ok-1.2*bad)/need);
+  });
+ });
+</script>

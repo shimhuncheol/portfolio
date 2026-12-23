@@ -1,0 +1,88 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "clock": {
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.val() === now"
+      }
+    },
+    "keys": {
+      "$code": {
+        ".write": "(auth != null && root.child('keys/' + $code).exists() && root.child('owners/' + $code + '/' + auth.uid).val() === root.child('keys/' + $code).val() && !newData.exists()) || (auth != null && !data.exists() && newData.exists())",
+        ".validate": "$code.matches(/^[A-HJ-NP-Z2-9]{5}$/) && newData.isString() && newData.val().length === 16"
+      }
+    },
+    "owners": {
+      "$code": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid && (!newData.exists() || newData.val() === root.child('keys/' + $code).val())"
+        }
+      }
+    },
+    "rooms": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && root.child('keys/' + $code).exists() && root.child('owners/' + $code + '/' + auth.uid).val() === root.child('keys/' + $code).val()",
+        ".validate": "newData.val() === true"
+      }
+    },
+    "info": {
+      "$code": {
+        ".read": "auth != null && root.child('keys/' + $code).exists() && root.child('owners/' + $code + '/' + auth.uid).val() === root.child('keys/' + $code).val()",
+        ".write": "auth != null && root.child('keys/' + $code).exists() && root.child('owners/' + $code + '/' + auth.uid).val() === root.child('keys/' + $code).val()",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 20"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "progress": {
+      "$code": {
+        ".read": "auth != null && root.child('keys/' + $code).exists() && root.child('owners/' + $code + '/' + auth.uid).val() === root.child('keys/' + $code).val()",
+        ".write": "auth != null && root.child('keys/' + $code).exists() && root.child('owners/' + $code + '/' + auth.uid).val() === root.child('keys/' + $code).val() && !newData.exists()",
+        "$sid": {
+          ".write": "auth != null && $sid.beginsWith(auth.uid + '_') && $sid.length <= 80 && root.child('rooms/' + $code).exists() && newData.exists()",
+          ".validate": "newData.hasChildren(['n','a','s','t','u'])",
+          "n": {
+            ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 8 && !newData.val().matches(/[@.<>]/)"
+          },
+          "a": {
+            ".validate": "newData.isNumber() && newData.val() <= now"
+          },
+          "s": {
+            ".validate": "newData.val() === now"
+          },
+          "t": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9999999"
+          },
+          "u": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10"
+          },
+          "e": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 22"
+          },
+          "c": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 52"
+          },
+          "d": {
+            ".validate": "newData.isString() && newData.val().length <= 24"
+          },
+          "l": {
+            ".validate": "newData.isString() && newData.val().length <= 420"
+          },
+          "w": {
+            ".validate": "newData.isString() && newData.val().length <= 16"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}

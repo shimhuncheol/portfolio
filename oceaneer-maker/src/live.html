@@ -1,0 +1,61 @@
+<script src="config.js"></script>
+<script>
+/* ============ 실시간 학급 연결 (Firebase Realtime Database, REST) ============
+   config.js 가 비어 있으면 LIVE.on=false 이고 게임은 결과 코드 방식으로만 동작해요.
+   학생이 보내는 값: n 별명 · a 처음 접속 · s 마지막 접속 · t 플레이 초 · u 턴 · e 엔딩 · d 영역 점수 · c 도감 · l 플레이 기록 · w 지금 하는 일 */
+const LIVE=(()=>{
+  const C=window.OM_FIREBASE||{},base=String(C.databaseURL||"").trim().replace(/\/+$/,""),key=String(C.apiKey||"").trim(),on=!!(key&&/^https?:\/\//.test(base));
+  const idURL=C.idURL||"https://identitytoolkit.googleapis.com/v1",tkURL=C.tokenURL||"https://securetoken.googleapis.com/v1",AK="om-auth-v1";
+  let tok=null,authing=null,off=0;
+  try{tok=JSON.parse(localStorage.getItem(AK)||"null")}catch(e){}
+  const keep=t=>{tok=t;try{localStorage.setItem(AK,JSON.stringify(t))}catch(e){}};
+  const post=async(u,body,form)=>{const r=await fetch(u+"?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":form?"application/x-www-form-urlencoded":"application/json"},body:form?new URLSearchParams(body).toString():JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error("auth");e.status=r.status;throw e}return j};
+  const signUp=async()=>{const j=await post(idURL+"/accounts:signUp",{returnSecureToken:true});keep({id:j.idToken,rt:j.refreshToken,uid:j.localId,exp:Date.now()+(+j.expiresIn||3600)*1000})};
+  async function auth(){
+    if(tok&&tok.id&&tok.exp-Date.now()>120000)return tok;
+    if(!authing)authing=(async()=>{
+      if(tok&&tok.rt){try{const j=await post(tkURL+"/token",{grant_type:"refresh_token",refresh_token:tok.rt},true);keep({id:j.id_token,rt:j.refresh_token,uid:j.user_id,exp:Date.now()+(+j.expires_in||3600)*1000});return}catch(e){if(e.status!==400)throw e}}
+      await signUp()})().finally(()=>{authing=null});
+    await authing;return tok}
+  async function req(method,path,body,extra){
+    const t=await auth();const ac=new AbortController(),to=setTimeout(()=>ac.abort(),12000);
+    try{const r=await fetch(`${base}/${path}.json?auth=${encodeURIComponent(t.id)}`,{method,body:body===undefined?undefined:JSON.stringify(body),signal:ac.signal,cache:"no-store",...(extra||{})});
+      if(!r.ok){const e=new Error("db");e.status=r.status;throw e}return await r.json()}finally{clearTimeout(to)}}
+  const TS={".sv":"timestamp"};
+  /* ----- 학생 ----- */
+  let st="",timer=null,sig="",lastBeat=0,busy=false,gen=0;
+  const chipTxt=()=>({ok:["on","선생님과 연결됨"],wait:["","연결 중"],closed:["bad","닫힌 학급"],err:["bad","연결 안 됨"]})[st]||["",""];
+  const chip=()=>on?`<span class="chip lv ${chipTxt()[0]}" id="lvc">${chipTxt()[1]}</span>`:"";
+  const setSt=s=>{st=s;const c=$("#lvc");if(c){c.className="chip lv "+chipTxt()[0];c.textContent=chipTxt()[1]}};
+  const doing=()=>{const m=document.querySelector(".mgf[data-g]");if(m)return "g:"+m.dataset.g;if(document.querySelector(".end-stage"))return "end";if(document.querySelector(".menu-g"))return "room";if(document.querySelector("#msg .plan"))return "plan";if(document.querySelector(".game-v,.gstage"))return "story";return "etc"};
+  function pack(w){const G=SAVE.game;return{n:SESS.nick,a:SAVE.live.a||TS,s:TS,t:Math.min(9999999,SAVE.sec|0),u:G?Math.min(10,G.turn|0):0,e:G&&G.ending||0,c:cardCount(),d:domScores().join("-"),l:logStr(G).slice(0,420),w}}
+  const live=S=>S&&S.live&&S.live.sid;
+  async function beat(w){
+    if(!on||!SESS||SESS.mode!=="student"||!KEY||busy)return;busy=true;const g=gen;lastBeat=Date.now();
+    try{const t=await auth();if(g!==gen)return;if(!live(SAVE)||!SAVE.live.sid.startsWith(t.uid+"_"))SAVE.live={sid:t.uid+"_"+Math.random().toString(36).slice(2,8)};
+      const L=SAVE.live,r=await req("PUT",`progress/${SESS.room}/${L.sid}`,pack(w));if(g!==gen)return;if(r&&r.a&&!L.a){L.a=r.a;persist()}setSt("ok")}
+    catch(e){if(g===gen)setSt(e.status===401||e.status===403?"closed":"err")}finally{if(g===gen)busy=false}}
+  /* 나갈 때: 화면이 바뀌기 전에 값을 먼저 만들어 보냄 */
+  function bye(){if(st!=="ok"||!live(SAVE))return;req("PUT",`progress/${SESS.room}/${SAVE.live.sid}`,pack("out"),{keepalive:true}).catch(()=>{})}
+  function studentStart(){clearInterval(timer);gen++;busy=false;sig="";if(!on||SESS.mode!=="student")return;st="wait";
+    timer=setInterval(()=>{if(!SESS||SESS.mode!=="student"){clearInterval(timer);return}
+      if(document.visibilityState!=="visible"||Date.now()-lastInput>180000)return;
+      const G=SAVE.game,s=[G?G.turn:0,G&&G.ending||0,doing(),G?logStr(G):""].join("/");
+      if(s!==sig&&Date.now()-lastBeat>4000||Date.now()-lastBeat>30000){sig=s;beat(doing())}},2000);
+    lastBeat=0;beat("room")}
+  function leave(){if(SESS&&SESS.mode==="student")bye();st="";clearInterval(timer);gen++}
+  document.addEventListener("visibilitychange",()=>{if(!SESS||SESS.mode!=="student"||!on)return;if(document.visibilityState==="hidden")bye();else{sig="";lastBeat=0}});
+  async function roomExists(c){try{return (await req("GET","rooms/"+c))===true}catch(e){return null}}
+  /* ----- 선생님 ----- */
+  const newKey=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(x=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x%32]).join("");
+  async function claim(R){const t=await auth();await req("PUT",`owners/${R.code}/${t.uid}`,R.key)}
+  async function openRoom(R){ /* 여러 번 불러도 안전 */
+    if(!R.key){R.key=newKey();tsave()}
+    try{await claim(R)}catch(e){if(e.status!==401&&e.status!==403)throw e;await req("PUT","keys/"+R.code,R.key);await claim(R)}
+    await req("PUT","rooms/"+R.code,true);await req("PUT","info/"+R.code,{name:R.name});R.live=true;tsave()}
+  async function joinRoom(code,k){const R={code,key:k,name:code,created:Date.now(),entries:{},live:true};await claim(R);const i=await req("GET","info/"+code);if(i&&i.name)R.name=String(i.name).slice(0,20);return R}
+  async function closeRoom(R){const t=await auth();for(const p of ["progress/","rooms/","info/","keys/"])await req("DELETE",p+R.code);await req("DELETE",`owners/${R.code}/${t.uid}`)}
+  async function sync(){const t=await auth(),v=await req("PUT","clock/"+t.uid,TS);if(typeof v==="number")off=v-Date.now()}
+  return{on,chip,studentStart,leave,roomExists,openRoom,joinRoom,closeRoom,sync,claim,now:()=>Date.now()+off,list:c=>req("GET","progress/"+c),drop:(c,sid)=>req("DELETE",`progress/${c}/${sid}`)};
+})();
+</script>

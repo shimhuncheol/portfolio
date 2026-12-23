@@ -1,0 +1,149 @@
+<style>
+/* 선생님 학급 관리 */
+.lms{--ln:#4a42a8;color:#fff}
+.lms>.pmwin{padding:10px 14px;margin-bottom:14px;text-shadow:none}
+.lms h2,.lms h3{color:#fff1b8;margin:0}.lms h2{font-size:22px}.lms h3{font-size:16px}
+.lms p{margin:6px 0;line-height:1.55}.lms .dim{color:#c9c3ff;font-size:13px}
+.lms .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.lms .row{justify-content:flex-start;gap:8px}
+.lms label{display:block;font-size:14px;color:#c9c3ff;margin-bottom:4px}
+.lms input[type=text],.lms select{font:inherit;color:#fff;background:#0b0920;border:2px solid #e0b04a;border-radius:0;padding:8px 10px;min-width:0;max-width:100%}
+.lms textarea.code{background:#0b0920;color:#fff;border:2px solid var(--ln);border-radius:0;width:100%;box-sizing:border-box}
+.lms .err{color:#ffb3a6;min-height:0}.lms .err:not(:empty){margin:6px 0}
+.rooms{list-style:none;padding:0;margin:8px 0}
+.rooms button{width:100%;display:flex;gap:6px 16px;align-items:baseline;flex-wrap:wrap;text-align:left;font:inherit;color:#fff;background:none;border:0;border-bottom:1px solid var(--ln);padding:11px 8px;cursor:pointer}
+.rooms button:hover,.rooms button:focus-visible{background:linear-gradient(90deg,rgba(255,215,90,.32),rgba(255,215,90,.04));outline:none}
+.rooms b{font-family:var(--f-title);font-size:17px}.rooms .cd0{color:#ffd75a;letter-spacing:.1em}
+.codebar{display:grid;grid-template-columns:auto 1fr;gap:12px 22px;align-items:center;margin-top:10px}
+.codebar .c{font:700 clamp(34px,6vw,54px)/1 ui-monospace,Consolas,"Courier New",monospace;letter-spacing:.12em;color:#ffe27a;background:#0b0920;border:2px solid #e0b04a;padding:12px 10px 12px 18px}
+.lsum{display:flex;flex-wrap:wrap;gap:6px 30px;margin:10px 0 12px}.lsum div{font-size:13px;color:#c9c3ff}.lsum b{display:block;font-family:var(--f-title);font-size:24px;color:#fff;font-variant-numeric:tabular-nums}
+.lt{width:100%;border-collapse:collapse;font-size:14px}
+.lt th{text-align:left;font-weight:400;font-size:12px;color:#c9c3ff;padding:6px 8px;border-bottom:2px solid #e0b04a;white-space:nowrap}
+.lt td{padding:9px 8px;border-bottom:1px solid var(--ln);vertical-align:middle;font-variant-numeric:tabular-nums}
+.lt td:nth-child(2),.lt .pg span,.lt .tb2,.lt td:nth-child(5){white-space:nowrap}
+.lt .nn{font-family:var(--f-title);font-size:16px}
+.dot{display:inline-block;width:10px;height:10px;margin-right:7px;background:#5a5490;border:1px solid #000}
+.dot.on{background:#7be08d}.dot.idle{background:#ffd75a}
+.pg{display:flex;align-items:center;gap:8px}.pg i{display:flex;gap:2px}.pg u{width:11px;height:13px;background:#0b0920;box-shadow:inset 0 0 0 1px var(--ln)}.pg u.f{background:linear-gradient(#a8f0ff,#3aa8e0 50%,#1a68a8)}.pg.fin u.f{background:linear-gradient(#fff3c0,#e0b04a 50%,#8a5a14)}
+.lt .more td{background:rgba(0,0,0,.28);padding:10px 14px}.lt .plog,.lt .plog b{color:#fff}.lt .plog b{color:#ffd75a}
+.lms .tb2{padding:3px 10px;font-size:13px}
+.lms details{margin-top:12px}.lms summary{cursor:pointer;color:#ffd75a}
+.lms .empty{padding:18px 4px;color:#c9c3ff}
+.chip.lv{font-size:12px}.chip.lv.on{color:#9be7a8!important}.chip.lv.bad{color:#ffb3a6!important}
+.lms .avg{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;max-width:460px;font-size:14px;margin-top:8px}.lms .avg i{height:12px;background:linear-gradient(90deg,#3aa8e0 var(--w),#0b0920 0);box-shadow:inset 0 0 0 1px var(--ln)}
+/* 학생 입장 */
+.door{border-top:1px solid #4a42a8;padding:10px 0}.door h3{font-size:16px;margin:0 0 8px;color:#fff1b8}
+.nkrow{display:flex;gap:8px}.nkrow input{flex:1;width:0}.nkrow .btn{white-space:nowrap}#rc{text-transform:uppercase}
+.used{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}.used .btn{padding:3px 10px}
+.priv{font-size:13px;margin:4px 0 10px}.priv summary{cursor:pointer;color:#ffd75a}.priv p{line-height:1.55}
+@media (max-width:760px){
+ .codebar{grid-template-columns:1fr}.codebar .c{text-align:center}
+ .lt thead{display:none}.lt,.lt tbody{display:block}.lt tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--ln)}.lt tr[hidden]{display:none}
+ .lt td{border:0;padding:0;font-size:13px}.lt td[data-l]::before{content:attr(data-l) " ";color:#c9c3ff}.lt .wide,.lt .more td{grid-column:1/-1}.lt .more td{padding:8px 10px}
+}
+</style>
+<script>
+/* ============ 선생님 학급 관리 ============ */
+const TKEY="om-teacher-v1";
+let TD={rooms:[]};
+try{const r=localStorage.getItem(TKEY);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.rooms))TD=o}}catch(e){}
+const tsave=()=>{try{localStorage.setItem(TKEY,JSON.stringify(TD))}catch(e){}};
+const DN5=["해양과학","해양영토","해양산업","해양문화","해양진로"];
+const fmtMin=m=>m>=60?Math.floor(m/60)+"시간 "+(m%60)+"분":m+"분";
+function parseCode(line){
+  const m=line.match(/OM3-([A-Z2-9]{5})-(\d{4})-(\d{2})-(\d{2})-(\d{3})-(\d{3})-(\d{3})-(\d{3})-(\d{3})-(\d{3})-(\d{3})-(\d{3})-(\d{3})-(\d{3})-(\d{3})-(\d{2})-(\d{2})\|([가-힣A-Za-z0-9_]{2,8})/);
+  if(!m)return{ok:false,err:"코드 형식이 맞지 않아요. OM3-로 시작하는 한 줄을 그대로 붙여 넣어 주세요.",raw:line.slice(0,30)};
+  const n=m.slice(2,17).map(Number),cs=+m[17],nick=m[18];
+  const cks=n.reduce((a,v,i)=>a+(i+1)*v,0)%97;
+  const o={room:m[1],min:n[0],turn:n[1],ending:n[2],st:n.slice(3,9),dom:n.slice(9,14),cards:n[14],nick,log:""};
+  const lm=line.match(/\|L([0-9A-Za-z.]{1,600})~([0-9a-z])/);if(lm&&logCk(lm[1])===lm[2])o.log=lm[1];
+  if(cks!==cs)return{ok:false,err:"검사값이 맞지 않아요. 복사 중 글자가 빠졌거나 바뀐 것 같아요.",raw:nick,...o};
+  if(o.st.some(v=>v>100)||o.dom.some(v=>v>100)||o.cards>52||o.turn>10||(o.ending>22))return{ok:false,err:"값이 범위를 벗어났어요.",raw:nick,...o};
+  return{ok:true,...o}}
+function teacherHome(msg){
+  SESS={mode:"teacher"};KEY=null;renderNav();mood("room");
+  const v=setView(`<div class="lms"><div class="pmwin"><h2>우리 학급</h2>
+   ${TD.rooms.length?`<ul class="rooms" id="rl">${TD.rooms.map(r=>`<li><button data-c="${r.code}" type="button"><b>${esc(r.name)}</b><span class="cd0">${r.code}</span><span class="dim">${new Date(r.created).toLocaleDateString("ko-KR")} 만듦</span></button></li>`).join("")}</ul>`:'<p class="empty">아직 학급이 없어요. 아래에서 학급 코드를 발급받아 보세요.</p>'}</div>
+   <div class="pmwin"><h3>학급 코드 발급받기</h3><p class="dim">학생 명단은 필요 없어요. 학급 이름은 선생님만 봐요.</p><label for="rn">학급 이름</label><div class="row"><input type="text" id="rn" maxlength="20" autocomplete="off" placeholder="예) 4학년 1반"><button class="btn big" id="mk" type="button">코드 발급</button></div><div class="err" id="er" role="alert">${typeof msg==="string"?esc(msg):""}</div>
+   ${LIVE.on?`<details><summary>다른 기기에서 만든 학급 불러오기</summary><p class="dim">처음 만든 기기의 학급 화면에서 ‘선생님 열쇠’를 확인해 주세요. 학급 코드는 학생도 알고 있어서, 기록을 보려면 열쇠가 함께 필요해요.</p><div class="row"><input type="text" id="jc" maxlength="5" size="7" autocomplete="off" aria-label="학급 코드" placeholder="학급 코드"><input type="text" id="jk" maxlength="24" size="20" autocomplete="off" aria-label="선생님 열쇠" placeholder="선생님 열쇠 16글자"><button class="btn" id="jn" type="button">불러오기</button></div><div class="err" id="je" role="alert"></div></details>`:""}</div>
+   <button class="btn ghost" id="bk" type="button">← 처음으로</button></div>`);
+  $("#bk").onclick=home;
+  const make=()=>{const n=$("#rn").value.trim();if(!n){$("#er").textContent="학급 이름을 입력해 주세요.";return}
+    let c;do{c=mkRoom()}while(TD.rooms.some(r=>r.code===c));TD.rooms.push({code:c,name:n,created:Date.now(),entries:{}});tsave();teacherRoom(c)};
+  $("#mk").onclick=make;$("#rn").onkeydown=e=>{if(e.key==="Enter")make()};
+  const rl=$("#rl");if(rl)rl.onclick=e=>{const b=e.target.closest("[data-c]");if(b)teacherRoom(b.dataset.c)};
+  const jn=$("#jn");if(jn)jn.onclick=async()=>{const c=cleanCode($("#jc").value),k=cleanCode($("#jk").value),je=$("#je");
+    if(!validRoom(c)||k.length!==16){je.textContent="학급 코드 5글자와 열쇠 16글자를 확인해 주세요.";return}
+    if(TD.rooms.some(r=>r.code===c)){teacherRoom(c);return}
+    jn.disabled=true;je.textContent="불러오고 있어요…";
+    try{const R=await LIVE.joinRoom(c,k);TD.rooms.push(R);tsave();if(jn.isConnected)teacherRoom(c)}catch(e){if(jn.isConnected){jn.disabled=false;je.textContent=e.status?"코드와 열쇠가 맞지 않아요.":"인터넷 연결을 확인하고 다시 눌러 주세요."}}};
+}
+let LT=null;
+function teacherRoom(code,msg){
+  const R=TD.rooms.find(r=>r.code===code);if(!R){teacherHome();return}
+  SESS={mode:"teacher"};KEY=null;
+  const link=/^https?:/.test(location.protocol)&&/github\.io$|^localhost$|^127\./.test(location.hostname)?location.origin+location.pathname+"#r-"+code:"";
+  const v=setView(`<div class="lms"><div class="pmwin"><div class="hd"><h2>${esc(R.name)}</h2><button class="btn" id="bk" type="button">← 학급 목록</button></div>
+   <div class="codebar"><div class="c" id="bc" aria-label="학급 코드">${R.code}</div><div><p>학생은 첫 화면에서 <b>학생</b>을 누르고 이 코드를 입력해요.</p><div class="row"><button class="btn big" id="zm" type="button">코드 크게 보여 주기</button>${link?'<button class="btn" id="lk" type="button">학생용 주소 복사</button>':""}<span class="dim" id="lm"></span></div></div></div></div>
+   <div class="pmwin"><div class="hd"><h3>학생 현황</h3><div class="row"><span class="dim" id="upd" role="status"></span><label for="so" style="margin:0">정렬</label><select id="so"><option value="on">접속 중 먼저</option><option value="lo">진행 느린 순</option><option value="hi">진행 빠른 순</option><option value="nm">별명 순</option></select></div></div><div id="live"></div></div>
+   <div class="pmwin"><details ${LIVE.on&&!msg?"":"open"}><summary>결과 코드로 직접 추가하기</summary><p class="dim">인터넷 연결이 끊긴 학생은 ‘선생님께 낼 코드’를 복사해 보내면 여기에 넣을 수 있어요.</p><textarea class="code" id="pt" aria-label="학생 결과 코드" placeholder="한 줄에 하나씩 붙여 넣어요"></textarea><div class="err" id="er" role="alert">${msg?esc(msg):""}</div><div class="row"><button class="btn big" id="ad" type="button">확인해서 추가</button><button class="btn" id="sm" type="button">예시 코드 넣기</button></div></details>
+   ${LIVE.on?`<details><summary>다른 기기에서 보기 (선생님 열쇠)</summary><p class="dim">이 열쇠가 있으면 학급 기록을 모두 볼 수 있어요. 학생에게 보여 주지 말고 따로 적어 두세요. 이 브라우저의 기록을 지우면 열쇠로만 다시 열 수 있어요.</p><p id="tk" style="letter-spacing:.08em;overflow-wrap:anywhere"></p><button class="btn" id="tks" type="button">열쇠 보기</button></details>`:""}
+   <details><summary>학급 지우기</summary><p class="dim">학생들의 별명과 기록이 모두 지워지고 되돌릴 수 없어요. 학기가 끝나면 지워 주세요.</p><button class="btn" id="dl" type="button">이 학급 지우기</button><div class="err" id="de" role="alert"></div></details></div></div>`);
+  let live=null,sort="on",open=new Set(),state=LIVE.on?"wait":"off";
+  const G2=id=>v.querySelector(id),alive=()=>v.querySelector("#live")&&v.querySelector("#bc")&&v.querySelector("#bc").textContent===code;
+  const rowsOf=()=>{const out=[];
+    if(live)for(const [sid,x] of Object.entries(live)){if(!x||typeof x!=="object")continue;out.push({id:"s"+sid,sid,nick:String(x.n||"?"),first:+x.a||0,seen:+x.s||0,min:Math.floor((+x.t||0)/60),turn:Math.min(10,+x.u||0),ending:+x.e||0,dom:String(x.d||"").split("-").map(z=>Math.min(100,+z||0)).concat(0,0,0,0,0).slice(0,5),cards:+x.c||0,log:/^[0-9A-Za-z.]*$/.test(x.l||"")?x.l||"":"",w:String(x.w||"")})}
+    const names=new Set(out.map(o=>o.nick));Object.values(R.entries).forEach(e=>{if(!names.has(e.nick))out.push({id:"c"+e.nick,nick:e.nick,first:0,seen:e.at,min:e.min,turn:e.turn,ending:e.ending,dom:e.dom,cards:e.cards,log:e.log||"",w:"code"})});return out};
+  const stat=r=>{if(!r.sid)return["","결과 코드"];const ago=LIVE.now()-r.seen;if(r.w!=="out"&&ago<80000)return["on","접속 중"];if(r.w!=="out"&&ago<240000)return["idle","잠시 멈춤"];return["","나감"]};
+  const WN={room:"내 방",plan:"학기 계획 고르는 중",story:"이야기 보는 중",end:"엔딩 보는 중",etc:"둘러보는 중"};
+  const doing=r=>{const s=stat(r);if(!s[0])return"-";if(r.w.startsWith("g:")){const g=GAMES.find(x=>x.id===r.w.slice(2));return g?"미니게임 · "+g.name:"미니게임"}return WN[r.w]||"-"};
+  const tm=t=>{if(!t)return"-";const d=new Date(t),n=new Date(LIVE.now()),hm=d.toLocaleTimeString("ko-KR",{hour:"numeric",minute:"2-digit"});return d.toDateString()===n.toDateString()?"오늘 "+hm:(d.getMonth()+1)+"/"+d.getDate()+" "+hm};
+  const done=r=>r.ending?10:r.turn;
+  let last=[];
+  function draw(){if(!alive())return;const box=G2("#live"),L=rowsOf();last=L;const rk=r=>({on:0,idle:1})[stat(r)[0]]??2,nm=(a,b)=>a.nick.localeCompare(b.nick,"ko");
+    L.sort(({on:(a,b)=>rk(a)-rk(b)||nm(a,b),lo:(a,b)=>done(a)-done(b)||a.min-b.min||nm(a,b),hi:(a,b)=>done(b)-done(a)||nm(a,b),nm})[sort]);
+    G2("#upd").textContent={off:"",wait:"연결하고 있어요…",ok:"10초마다 새로 고쳐요",err:"연결이 끊겨 다시 시도하고 있어요",deny:"이 학급의 기록을 볼 권한이 없어요"}[state];
+    const n=L.length,avg=f=>n?L.reduce((a,r)=>a+f(r),0)/n:0,cnt={};L.forEach(r=>cnt[r.nick]=(cnt[r.nick]||0)+1);
+    if(!n){box.innerHTML=`<p class="empty">${LIVE.on?"아직 들어온 학생이 없어요. 학생이 코드를 입력하면 여기에 바로 나타나요.":"실시간 연결이 아직 설정되지 않았어요. 지금은 학생이 낸 결과 코드를 아래에 붙여 넣어 확인해요."}</p>`;return}
+    const f=document.activeElement&&box.contains(document.activeElement)?document.activeElement.dataset:null,fk=f&&(f.m?["m",f.m]:f.x?["x",f.x]:null);
+    box.innerHTML=`<div class="lsum">${LIVE.on?`<div><b>${L.filter(r=>stat(r)[0]==="on").length}명</b>지금 접속</div>`:""}<div><b>${n}명</b>참여한 학생</div><div><b>${fmtMin(Math.round(avg(r=>r.min)))}</b>평균 플레이 시간</div><div><b>${avg(done).toFixed(1)} / 10턴</b>평균 진행</div><div><b>${L.filter(r=>r.ending).length}명</b>엔딩 도착</div></div>
+     <table class="lt"><thead><tr><th>별명</th><th>상태</th><th>진행도</th><th>지금 하는 일</th><th>플레이 시간</th><th>처음 접속</th><th>마지막 접속</th><th>엔딩</th><th></th></tr></thead><tbody>${L.map(r=>{const s=stat(r),en=r.ending?ENDS.find(x=>x.id===r.ending):null,op=open.has(r.id);
+      return `<tr><td class="nn">${esc(r.nick)}${cnt[r.nick]>1?' <span class="dim">(같은 별명)</span>':""}</td><td><span class="dot ${s[0]}"></span>${s[1]}</td><td class="wide"><div class="pg ${r.ending?"fin":""}"><i aria-hidden="true">${Array.from({length:10},(_,i)=>`<u class="${i<done(r)?"f":""}"></u>`).join("")}</i><span>${done(r)}/10턴</span></div></td><td class="wide" data-l="지금">${esc(doing(r))}</td><td data-l="플레이">${fmtMin(r.min)}</td><td data-l="처음">${tm(r.first)}</td><td data-l="${r.sid?"마지막":"낸 시각"}">${tm(r.seen)}</td><td data-l="엔딩">${en?esc(en.n):"-"}</td><td class="wide"><button class="btn tb2" data-m="${esc(r.id)}" type="button" aria-expanded="${op}">${op?"접기":"자세히"}</button></td></tr>
+      <tr class="more" ${op?"":"hidden"}><td colspan="9"><p>도감 카드 ${r.cards}/52장 · ${DN5.map((d,i)=>`${d} ${r.dom[i]}`).join(" · ")}</p>${r.log?`<ol class="plog">${logRead(r.log).map(x=>`<li><b>${x.t+1}턴</b> ${x.items.map(esc).join(" · ")||"-"}</li>`).join("")}</ol>`:'<p class="dim">아직 턴 기록이 없어요.</p>'}<button class="btn tb2" data-x="${esc(r.id)}" type="button">이 학생 기록 지우기</button></td></tr>`}).join("")}</tbody></table>
+     <details ${box.querySelector("#av")&&box.querySelector("#av").open?"open":""} id="av"><summary>영역별 학급 평균 (참고용)</summary><div class="avg">${DN5.map((d,i)=>{const a=Math.round(avg(r=>r.dom[i]));return `<span>${d}</span><i style="--w:${a}%"></i><b>${a}</b>`}).join("")}</div></details>
+     <div class="row" style="margin-top:12px"><button class="btn" id="csv" type="button">표를 CSV로 복사</button><span class="dim" id="cm"></span></div><p class="dim">게임 점수는 수업 참고용이며 평가의 근거로는 부족해요.</p>`;
+    if(fk){const b=[...box.querySelectorAll("[data-"+fk[0]+"]")].find(z=>z.dataset[fk[0]]===fk[1]);if(b)b.focus({preventScroll:true})}}
+  async function pull(){if(!alive()){clearInterval(LT);return}if(document.visibilityState!=="visible")return;
+    try{const d=await LIVE.list(code);live=d||{};state="ok"}catch(e){if(e.status===401||e.status===403){try{await LIVE.claim(R);live=await LIVE.list(code)||{};state="ok"}catch(e2){state=e2.status?"deny":"err"}}else state="err"}
+    if(!alive())return;const cm=G2("#cm");if(cm&&cm.dataset.t&&Date.now()-cm.dataset.t<4000)return;draw()}
+  clearInterval(LT);draw();
+  if(LIVE.on)(async()=>{let ready=false;const go=async()=>{try{await LIVE.openRoom(R);await LIVE.sync();ready=true;await pull()}catch(e){if(alive()){state=e.status?"deny":"err";draw()}}};
+    LT=setInterval(()=>{if(!alive()){clearInterval(LT);return}ready?pull():go()},10000);await go()})();
+  G2("#bk").onclick=()=>teacherHome();G2("#so").onchange=e=>{sort=e.target.value;draw()};
+  G2("#zm").onclick=()=>showCode(R);
+  const lk=G2("#lk");if(lk)lk.onclick=()=>{const ta=document.createElement("textarea");ta.value=link;document.body.appendChild(ta);copyText(link,G2("#lm"),ta);setTimeout(()=>ta.remove(),500)};
+  const ks=G2("#tks");if(ks)ks.onclick=()=>{const p=G2("#tk"),s=!p.textContent;p.textContent=s?(R.key||"").replace(/(.{4})(?=.)/g,"$1-"):"";ks.textContent=s?"열쇠 가리기":"열쇠 보기"};
+  G2("#live").onclick=async e=>{const m=e.target.closest("[data-m]"),x=e.target.closest("[data-x]");
+    if(m){const id=m.dataset.m;open.has(id)?open.delete(id):open.add(id);draw();return}
+    if(x){if(x.dataset.s!=="1"){x.dataset.s="1";x.textContent="정말 지울까요? 한 번 더 눌러요";return}
+      const r=last.find(z=>z.id===x.dataset.x);if(!r)return;if(r.sid){x.disabled=true;try{await LIVE.drop(code,r.sid);if(live)delete live[r.sid]}catch(e2){x.disabled=false;x.textContent="지우지 못했어요. 다시 눌러 주세요";return}}
+      delete R.entries[r.nick];tsave();draw();return}
+    if(e.target.closest("#csv")){const q=z=>{z=String(z);if(/^[=+\-@]/.test(z)&&z!=="-")z="'"+z;return '"'+z.replace(/"/g,'""')+'"'};
+      const t=[["별명","상태","진행 턴","플레이 분","처음 접속","마지막 접속","엔딩",...DN5,"도감"].map(q).join(",")].concat(last.map(r=>[r.nick,stat(r)[1],done(r),r.min,tm(r.first),tm(r.seen),r.ending?ENDS.find(z=>z.id===r.ending).n:"",...r.dom,r.cards].map(q).join(","))).join("\n");
+      const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);G2("#cm").dataset.t=Date.now();copyText(t,G2("#cm"),ta);setTimeout(()=>ta.remove(),500)}};
+  G2("#ad").onclick=()=>{const lines=G2("#pt").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);if(!lines.length){G2("#er").textContent="붙여 넣은 코드가 없어요.";return}
+    let ok=0,bad=[];lines.forEach(l=>{const o=parseCode(l);if(!o.ok){bad.push(o.err+(o.raw?" ("+o.raw+")":""));return}
+      if(o.room!==R.code){bad.push("다른 학급의 코드예요 ("+o.nick+")");return}
+      const old=R.entries[o.nick];if(!old||o.min>=old.min||o.turn>=old.turn)R.entries[o.nick]={nick:o.nick,min:o.min,turn:o.turn,ending:o.ending,st:o.st,dom:o.dom,cards:o.cards,log:o.log||(old&&old.log)||"",at:Date.now()};ok++});
+    tsave();G2("#er").textContent=(ok?ok+"줄을 추가했어요. ":"")+(bad.length?"확인 필요: "+bad.join(" / "):"");if(ok&&!bad.length)G2("#pt").value="";draw()};
+  G2("#sm").onclick=()=>{const mk=(nick,min,turn,ending,st,dom,cards)=>{const nums=[min,turn,ending,...st,...dom,cards],cs=nums.reduce((a,x,i)=>a+(i+1)*x,0)%97;return `OM3-${R.code}-${p4(min)}-${p2(turn)}-${p2(ending)}-${st.map(p3).join("-")}-${dom.map(p3).join("-")}-${p2(cards)}-${p2(cs)}|${nick}`};
+    G2("#pt").value=[mk("예시가",34,10,12,[22,48,45,36,24,30],[52,30,41,28,66],14),mk("예시나",21,6,0,[40,20,25,30,45,28],[60,35,20,44,35],9),mk("예시다",48,10,4,[62,28,30,35,50,34],[70,40,32,51,72],22)].join("\n")};
+  G2("#dl").onclick=async function(){const de=G2("#de");if(this.dataset.s!=="1"){this.dataset.s="1";this.textContent="정말 지울까요? 한 번 더 누르면 지워져요";return}
+    if(LIVE.on&&R.live){this.disabled=true;de.textContent="지우고 있어요…";try{await LIVE.closeRoom(R)}catch(e){this.disabled=false;de.textContent="서버의 기록을 지우지 못해 학급을 남겨 두었어요. 인터넷 연결을 확인하고 다시 눌러 주세요.";return}}
+    TD.rooms=TD.rooms.filter(r=>r.code!==code);tsave();clearInterval(LT);teacherHome()};
+}
+function showCode(R){const ov=E("div","bigcode");ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","학급 코드 크게 보기");
+  ov.innerHTML=`<div class="bc-in"><p class="bc-h">${esc(R.name)} 학급 코드</p><div class="bc-g"><span style="font-size:clamp(56px,15vw,170px);letter-spacing:.12em">${R.code}</span></div><p class="bc-n">첫 화면에서 <b>학생</b>을 누르고 코드를 입력해요</p><button class="btn big" type="button" id="bcx">닫기</button></div>`;
+  document.body.appendChild(ov);const close=()=>{ov.remove();document.removeEventListener("keydown",k);const z=$("#zm");if(z)z.focus()},k=e=>{if(e.key==="Escape")close()};
+  $("#bcx",ov).onclick=close;ov.onclick=e=>{if(e.target===ov)close()};document.addEventListener("keydown",k);$("#bcx",ov).focus()}
+</script>

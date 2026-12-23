@@ -1,0 +1,255 @@
+<style>
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.role{border:2px solid var(--edge);border-radius:6px;background:#FFFAEC;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.role:hover{background:#F3E4C0}
+.role span{font-size:34px}
+.role b{font-family:var(--f-title);font-weight:400;font-size:20px}
+.role small{color:var(--muted);font-size:13px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.field label{font-weight:700;font-size:14px}
+.field input[type=text]{font:inherit;padding:9px 10px;border:2px solid var(--edge2);border-radius:6px;background:#FFFDF6;color:var(--ink);min-width:0}
+.hint{font-size:12px;color:var(--muted)}
+.err{color:var(--bad);font-weight:700;min-height:22px;font-size:14px}
+.big-code{font-family:var(--f-title);font-size:40px;letter-spacing:.14em;text-align:center;background:#F3E4C0;border-radius:6px;padding:8px}
+.sbars{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 16px}
+.sb{display:grid;grid-template-columns:6.6em 1fr 2.2em;gap:6px;align-items:center;font-size:13px}
+.sb .tr{height:10px;background:var(--track);border-radius:5px;overflow:hidden}.sb .tr i{display:block;height:100%;background:var(--teal);width:var(--w)}
+.sb b{text-align:right;font-variant-numeric:tabular-nums}
+.chap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.dots{display:flex;gap:3px}.dots i{width:14px;height:6px;border-radius:3px;background:var(--track)}.dots i.on{background:var(--teal)}
+.diary{background:#FFFDF6;border:2px solid var(--edge2);border-radius:6px;padding:12px 14px;font-size:15px;line-height:1.7}
+.bubble{border-left:5px solid var(--coral);background:#FFF6D8;border-radius:0 6px 6px 0;padding:8px 12px;margin:8px 0}
+.bubble b{display:block;font-size:13px;color:var(--bad)}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.act{border:2px solid var(--edge);border-radius:6px;background:#FFFAEC;padding:10px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.act:hover{background:#F3E4C0}
+.act span.i{font-size:28px}
+.act b{font-size:15px}
+.gain{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.gain .tag{background:#D7ECD9;font-weight:700}
+.endbig{font-size:64px;text-align:center;line-height:1.1}
+.tw{overflow-x:auto;border:2px solid var(--edge2);border-radius:6px;background:#FFFDF6}
+.tw table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}
+.tw th,.tw td{padding:7px 8px;text-align:left;border-top:1px solid var(--track);white-space:nowrap}
+.tw th{font-weight:500;color:var(--muted);font-size:12px;border-top:0}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.sum div{border:2px solid var(--edge2);border-radius:6px;background:#FFFAEC;padding:8px 10px}
+.sum b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.sum span{font-size:12px;color:var(--muted)}
+textarea.code{width:100%;min-height:120px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;border:2px solid var(--edge2);border-radius:6px;padding:8px;background:#FFFDF6;color:var(--ink)}
+.slot{border:2px solid var(--edge2);border-radius:6px;padding:10px;background:#FFFAEC;text-align:center;font-size:13px}
+.slot span{font-size:30px;display:block}
+.slot.lock{opacity:.5;border-style:dashed}
+.notice{background:#F3E4C0;border-radius:6px;padding:8px 12px;font-size:13px}
+@media (max-width:520px){.big-code{font-size:30px}}
+</style>
+<script>
+"use strict";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const p2=n=>String(Math.max(0,Math.min(99,Math.round(n)))).padStart(2,"0"),p3=n=>String(Math.max(0,Math.min(999,Math.round(n)))).padStart(3,"0"),p4=n=>String(Math.max(0,Math.min(9999,Math.round(n)))).padStart(4,"0");
+const STATK=["K","P","C","S","E","T"],STATN={K:"해양지식",P:"체력",C:"위기대응력",S:"사회성",E:"환경감수성",T:"기술창작력"};
+const CHN=["초등","초등","초등","중고등","중고등","중고등","대학·훈련","대학·훈련","취업","취업"];
+const tierOf=turn=>turn<3?0:turn<6?1:2;
+const ALPH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const chk=s=>[...s].reduce((a,c,i)=>a+(i+1)*ALPH.indexOf(c),0)%32;
+const mkRoom=()=>{let s="";for(let i=0;i<4;i++)s+=ALPH[Math.random()*32|0];return s+ALPH[chk(s)]};
+const validRoom=c=>/^[A-HJ-NP-Z2-9]{5}$/.test(c)&&ALPH[chk(c.slice(0,4))]===c[4];
+const validNick=n=>/^[가-힣A-Za-z0-9_]{2,8}$/.test(n);
+
+/* ---------- 콘텐츠: 엔딩, 멘토, 활동 ---------- */
+const CATS=["해양역사·문화 콘텐츠","해양과학·연구","해양산업","해양환경·보전","해양안전·구조","해양레저·관광","해양법·정책·영토"];
+const ENDS=[
+ [1,"해양사 박물관 큐레이터","🏛️",0,[5,1,1,3,2,2],"오늘도 전시실 불을 켠다. 바다에서 건져 올린 이야기를 누군가에게 건네는 일이 내 일이 되었다."],
+ [2,"해양 다큐 콘텐츠 기획자","🎬",0,[3,2,2,4,3,5],"카메라 속 바다는 어릴 적 보던 바다처럼 빛났다. 이제는 내가 그 바다를 사람들에게 보여 준다."],
+ [3,"수중고고학자","🏺",0,[4,4,3,2,2,4],"물속에서 오래된 도자기를 발견한 날, 심장이 크게 뛰었다. 바다는 역사를 품고 있었다."],
+ [4,"해양생물학자","🔬",1,[5,2,2,2,4,3],"현미경 아래의 작은 생물이 바다 전체의 이야기를 들려준다. 나는 그 이야기를 받아 적는 사람이 되었다."],
+ [5,"해양기후 연구원","🌡️",1,[5,1,2,2,5,2],"바닷물의 온도 그래프가 내 일터의 풍경이다. 바다의 변화를 읽는 일이 곧 우리의 내일을 읽는 일이다."],
+ [6,"수산과학연구원","🐟",1,[5,2,2,3,3,3],"어민과 연구실을 오가며 물고기가 오래 머무는 바다를 연구한다. 지켜야 오래 쓸 수 있다."],
+ [7,"원양어업 선장·수산업 경영자","🎣",2,[3,4,4,4,2,3],"먼 바다로 떠나는 배의 키를 잡는다. 선원들의 안전과 바다의 자원, 두 가지를 모두 지키는 것이 내 책임이다."],
+ [8,"조선·해양플랜트 엔지니어","🛠️",2,[3,3,3,2,2,5],"도면 위의 선이 거대한 배가 되어 물에 뜨는 날, 나는 한참을 바라보았다."],
+ [9,"항해사","🧭",2,[3,4,4,3,2,4],"당직 시간, 밤바다의 별을 보며 항로를 확인한다. 어릴 적 상상하던 바로 그 일이다."],
+ [10,"해양환경보호 활동가","🌱",3,[3,2,2,4,5,2],"해변에서 시작한 작은 모임이 이제 많은 사람의 약속이 되었다. 바다가 조금씩 깨끗해지고 있다."],
+ [11,"해양생태 복원 전문가","🪸",3,[4,3,2,2,5,3],"이식한 산호가 새싹처럼 자라는 것을 보았다. 되살아나는 바다를 지켜보는 것이 내 일이다."],
+ [12,"해양경찰","🚓",4,[2,5,5,4,2,3],"파도가 거친 날에도 출동 명령이 떨어지면 침착하게 움직인다. 누군가의 안전을 지킨다는 자부심이 있다."],
+ [13,"산업잠수사","🤿",4,[2,5,4,2,2,4],"깊은 물속에서 구조물을 점검한다. 보이지 않는 곳을 지키는 일이 나의 일이다."],
+ [14,"인명구조대원","🛟",4,[2,5,5,3,2,2],"구조 현장에서는 1초가 길다. 배운 순서를 몸이 먼저 기억해 낸다."],
+ [15,"다이빙 강사","🐠",5,[2,4,3,4,3,3],"처음 물속에 들어온 사람의 눈이 동그래지는 순간이 나는 아직도 좋다."],
+ [16,"요트 스키퍼·보트 조종사","⛵",5,[2,4,3,3,2,4],"바람을 읽고 돛을 조정한다. 승객이 웃으면 오늘의 항해는 성공이다."],
+ [17,"해양관광 기획자","🧳",5,[3,2,2,5,3,4],"갯벌, 등대, 어촌 시장을 엮어 새로운 코스를 만들었다. 사람들이 바다를 더 좋아하게 되길 바란다."],
+ [18,"해양경계·영토 연구원","🗺️",6,[5,1,3,3,2,2],"지도와 조약문 사이에서 우리 바다를 지키는 근거를 정리한다. 차분한 연구가 큰 힘이 된다."],
+ [19,"해양수산 정책공무원","🏢",6,[4,1,3,5,3,2],"정책 하나가 어민과 바다를 함께 바꾼다. 여러 사람의 이야기를 듣는 일이 가장 중요한 업무다."]
+].map(a=>({id:a[0],n:a[1],ic:a[2],cat:a[3],w:a[4],txt:a[5]}));
+const MENT=[
+ {n:"다은 언니",ic:"🧢",role:"해변정화 동아리 선배",turn:1,lines:["안녕! 나는 다은이야. 해변 정화 동아리를 하고 있어.","어제 파도에 떠밀려 온 쓰레기가 이만큼이나 쌓였더라.","같이 주워 볼래?"],q:"어떻게 할까?",o:[["같이 주울래요!","좋아! 장갑부터 끼자. 바다는 같이 치우면 금방 깨끗해져.",{E:6,S:3}],["저는 구경만 할래요","괜찮아, 다음엔 같이 하자. 지켜보는 것도 배우는 거니까.",{E:2}]]},
+ {n:"해양생물학자 이모",ic:"🧪",role:"바다 생물을 연구해요",turn:2,lines:["이모는 바다 생물을 연구해. 오늘은 갯벌 조사를 하는 날이야.","이 작은 게도 갯벌에서는 중요한 역할을 한단다.","궁금한 걸 마음껏 물어보렴."],q:"무엇을 물어볼까?",o:[["갯벌에는 왜 이렇게 생물이 많아요?","좋은 질문이야. 먹이가 풍부하고 숨을 곳이 많거든. 관찰해 보자.",{K:6,E:2}],["이 게를 집에서 키워도 돼요?","야생 생물은 사는 곳에서 지켜보는 게 좋아. 잘 생각했어.",{E:5,K:2}]]},
+ {n:"김선장님",ic:"⚓",role:"동해호 선장, 조선소 출신",turn:3,lines:["……배 만드는 데 관심 있냐.","말은 필요 없다. 손으로 해 봐.","이 볼트부터 조여 봐라."],q:"어떻게 할까?",o:[["네! 해 볼게요","음. 손이 야무지구나.",{T:6,P:2}],["무서워서 못 하겠어요","처음엔 다 그렇다. 지켜보기라도 해라.",{K:3}]]},
+ {n:"PD 선배",ic:"🎥",role:"바다 다큐멘터리 PD",turn:4,lines:["나는 바다 다큐를 만드는 PD야.","같은 바다도 어떻게 찍느냐에 따라 사람들 마음에 남는 게 달라져.","네가 찍는다면 뭘 보여 주고 싶어?"],q:"무엇을 보여 주고 싶어?",o:[["사라져 가는 어촌 이야기요","좋아. 사람의 이야기는 오래 남지.",{S:4,K:3,T:2}],["바닷속 신비한 생물이요","멋진데? 그건 기술도 중요하니 같이 연습해 보자.",{T:4,E:3,K:2}]]},
+ {n:"해양경찰 삼촌",ic:"🚓",role:"해양경찰 출신 삼촌",turn:5,lines:["바다에서는 작은 방심이 큰 사고가 돼.","현장에 나가면 제일 먼저 하는 일이 뭔지 아니?","침착하게 상황을 보는 거야."],q:"무엇을 배우고 싶어?",o:[["안전 수칙을 같이 외워 볼래요","좋아. 순서를 아는 사람이 침착할 수 있단다.",{C:6,P:2}],["체력 훈련을 하고 싶어요","그래, 내일부터 아침 달리기다!",{P:6,C:2}]]},
+ {n:"재민 삼촌",ic:"🤿",role:"다이빙샵 사장",turn:6,lines:["바다는 책으로만 배우면 반쪽이야. 몸으로 느껴 봐!","물속에선 천천히, 서로 확인하는 게 제일 중요해.","오늘은 체험 다이빙 어때?"],q:"어떻게 할까?",o:[["좋아요, 해 볼게요!","그래! 숨은 천천히, 나만 따라와.",{P:5,S:3,E:2}],["먼저 장비 점검부터 배울래요","꼼꼼하구나. 그게 오래 사는 다이버의 습관이야.",{C:4,T:3,K:2}]]},
+ {n:"이모부",ic:"🏢",role:"외교부에서 일하셔요",turn:7,lines:["바다에도 나라 사이의 약속이 있단다.","같은 바다를 쓰는 이웃 나라와 어떻게 나눌지 이야기하는 게 내 일이야.","힘이 아니라 대화로 푸는 게 중요하지."],q:"무엇이 궁금하니?",o:[["어떤 약속이 있는지 알려 주세요","좋아, 천천히 설명해 줄게. 바다에도 규칙이 있단다.",{K:6,S:2}],["협상은 어떻게 하는 거예요?","상대의 사정을 듣는 것부터 시작해.",{S:6,K:2}]]}
+];
+const TURNTXT=["오늘부터 바다 일기를 쓰기로 했다. 아직 뭘 좋아하는지도 잘 모르지만, 바다는 늘 궁금했다.","바닷가에 쓰레기가 많은 날이었다. 누군가 열심히 줍고 있었다.","이모가 갯벌에 데려가 주었다. 신발이 진흙투성이가 되었다.","중학생이 되었다. 교복을 입고 맞는 첫 여름, 항구에 놀러 갔다.","고등학교 진로 시간이다. 바다 이야기를 영상으로 만드는 선배가 학교에 왔다.","삼촌이 우리 학교 안전 교육에 오셨다. 이제 진로를 정해야 할 때다.","대학과 훈련을 고민하는 시기가 왔다. 바다를 직접 만나는 일을 해 보고 싶다.","이모부가 오랜만에 집에 오셨다. 이야기가 길어질 것 같다.","취업 준비가 시작되었다. 지금까지 쌓은 것이 나를 말해 줄 것이다.","마지막 학기. 이제 정말 바다로 나갈 시간이다."];
+const ACTS=[
+ ["collect","갯벌 탐사",["K","E"]],["current","해류 관측",["K","T"]],["trash","바다 청소",["E","S"]],["eco","바다 지킴이",["K","E"]],
+ ["map","우리 바다 탐구",["K","S"]],["nego","바다 협상 놀이",["S","K"]],["law","해양법 토론",["K","S"]],
+ ["fish","어선 체험",["P","T"]],["ship","배 만들기",["T","K"]],["safe","안전 점검",["C","T"]],["rescue","구조 훈련",["C","P"]],
+ ["voyage","항해 역사 공부",["K","S"]],["relic","유물 복원 체험",["T","K"]],["dive","스쿠버 체험",["P","S"]],["tour","관광 코스 짜기",["S","T"]]
+];
+const CLOSE=["잘 안 되었지만, 내일은 다를 거다.","아쉽지만 배운 것이 있었다.","만족스러운 하루였다.","오늘은 정말 잘 풀렸다!"];
+
+/* ---------- 세션, 저장, 시간 ---------- */
+let SESS=null,lastInput=Date.now(),clockOn=false;
+const profKey=(room,nick)=>"om-prof-"+room+"-"+nick;
+function loadProfile(room,nick){
+  KEY=profKey(room,nick);SAVE={best:{},cards:{},game:null,sec:0,endings:{}};
+  try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.best&&o.cards){SAVE=o;SAVE.sec=SAVE.sec||0;SAVE.endings=SAVE.endings||{}}}}catch(e){}
+}
+function startClock(){
+  if(clockOn)return;clockOn=true;
+  ["pointerdown","keydown","touchstart"].forEach(e=>window.addEventListener(e,()=>{lastInput=Date.now()},{passive:true}));
+  let n=0;setInterval(()=>{if(!SESS||SESS.mode==="teacher"||!KEY)return;
+    if(document.visibilityState==="visible"&&Date.now()-lastInput<60000){SAVE.sec++;n++;const c=$("#clk");if(c)c.textContent="⏱ "+Math.floor(SAVE.sec/60)+"분";if(n%15===0)persist()}},1000);
+}
+function renderNav(){
+  const nav=$("#nav");if(!nav)return;
+  if(!SESS){nav.innerHTML="";return}
+  const who=SESS.mode==="teacher"?`<span class="chip">선생님</span>`:`<span class="chip">${esc(SESS.nick)} · ${SESS.room==="GUEST"?"게스트":esc(SESS.room)}</span><span class="hud" id="clk" style="margin:0">⏱ ${Math.floor(SAVE.sec/60)}분</span>`;
+  nav.innerHTML=`${who}<button class="btn ghost" id="nv-home" type="button">${SESS.mode==="teacher"?"방 목록":"로비"}</button><button class="btn ghost" id="nv-out" type="button">나가기</button>`;
+  $("#nv-home").onclick=()=>{stopCur();SESS.mode==="teacher"?teacherHome():lobby()};
+  $("#nv-out").onclick=()=>{stopCur();persist();SESS=null;KEY=null;renderNav();home()};
+}
+function setView(html){stopCur();const v=$("#view");v.onclick=null;v.innerHTML=html;window.scrollTo(0,0);return v}
+
+function enter(mode,room,nick){SESS={mode,room,nick};loadProfile(room,nick);persist();startClock();LIVE.studentStart();renderNav();lobby()}
+
+/* ---------- 로비 ---------- */
+const hasGame=()=>SAVE.game&&!SAVE.game.finished;
+function lobby(){
+  renderNav();const G=SAVE.game;
+  const v=setView(`<div class="frame"><h2>${esc(SESS.nick)}의 바다 일기</h2><p class="hint" style="margin:4px 0 14px">${SESS.room==="GUEST"?"게스트로 플레이 중이에요.":"학급 방 "+esc(SESS.room)+"에 들어와 있어요."} 플레이 시간은 화면을 보고 있을 때만 쌓여요.</p>
+   <div class="roles">
+   <button class="role" data-a="play" type="button"><span>📖</span><b>${hasGame()?"이어하기 ("+G.turn+"/10턴)":G&&G.finished?"엔딩 다시 보기":"새로 시작"}</b><small>${hasGame()?"지난번 이어서 계속해요":G&&G.finished?"마지막 엔딩 화면을 봐요":"10턴으로 줄인 맛보기 이야기"}</small></button>
+   ${G?`<button class="role" data-a="new" type="button"><span>🔁</span><b>처음부터 다시</b><small>이야기만 새로 시작해요. 미니게임 기록은 남아요</small></button>`:""}
+   <button class="role" data-a="mini" type="button"><span>🎮</span><b>미니게임 연습</b><small>15종을 마음대로 해 봐요</small></button>
+   <button class="role" data-a="gal" type="button"><span>🖼️</span><b>엔딩 갤러리</b><small>${Object.keys(SAVE.endings).length}/19 만난 엔딩</small></button>
+   <button class="role" data-a="rec" type="button"><span>📒</span><b>내 기록</b><small>영역 점수와 도감 카드</small></button>
+   <button class="role" data-a="code" type="button"><span>📨</span><b>${SESS.room==="GUEST"?"결과 코드":"선생님께 낼 코드"}</b><small>${SESS.room==="GUEST"?"내 결과를 코드로 저장해요":"플레이 시간과 결과가 들어 있어요"}</small></button></div></div>`);
+  v.onclick=e=>{const b=e.target.closest(".role");if(!b)return;({play:()=>{if(G&&G.finished)endScreen();else{if(!G)newGame();renderTurn()}},new:()=>{newGame();renderTurn()},mini:()=>showMenu(lobby),gal:gallery,rec:()=>showRec(lobby),code:codeScreen})[b.dataset.a]()};
+}
+
+/* ---------- 본 게임 ---------- */
+function newGame(){SAVE.game={turn:0,step:0,stats:{K:10,P:10,C:10,S:10,E:10,T:10},met:[],read:[],hope:-1,opts:null,last:null,ending:0,finished:false};persist()}
+function statBars(st){return `<div class="sbars">${STATK.map(k=>`<div class="sb"><span>${STATN[k]}</span><span class="tr" style="--w:${st[k]}%"><i></i></span><b>${Math.round(st[k])}</b></div>`).join("")}</div>`}
+function head(){const G=SAVE.game;return `<div class="chap"><span class="chip">${CHN[Math.min(9,G.turn)]}</span><b>${Math.min(10,G.turn+1)} / 10턴</b><span class="dots">${Array.from({length:10},(_,i)=>`<i class="${i<=G.turn?"on":""}"></i>`).join("")}</span></div>${statBars(G.stats)}`}
+function renderTurn(){
+  const G=SAVE.game;renderNav();
+  if(G.turn>=10){finish();return}
+  if(G.step===0)stepIntro();else if(G.step===1)stepAct();else if(G.step===2)stepGain();else stepCareer();
+}
+function stepIntro(){
+  const G=SAVE.game,m=MENT.find(x=>x.turn===G.turn);
+  const v=setView(`<div class="frame">${head()}<div class="diary" style="margin-top:12px"><p style="margin:0">${TURNTXT[G.turn]}</p>
+   ${m?`<div class="bubble"><b>${m.ic} ${m.n} · ${m.role}</b>${m.lines.map(l=>`<div>${esc(l)}</div>`).join("")}</div><p style="margin:8px 0 6px;font-weight:700">${m.q}</p><div class="opt" id="mo">${m.o.map((o,i)=>`<button class="btn" data-i="${i}" type="button">${o[0]}</button>`).join("")}</div>`:`<div class="row" style="margin-top:10px"><button class="btn big" id="nx" type="button">다음</button></div>`}</div></div>`);
+  if(m)$("#mo").onclick=e=>{const b=e.target.closest("button");if(!b)return;const o=m.o[+b.dataset.i];
+    if(!G.met.includes(m.n))G.met.push(m.n);
+    const r=[];Object.entries(o[2]).forEach(([k,d])=>{G.stats[k]=Math.min(100,G.stats[k]+d);r.push(`${STATN[k]} +${d}`)});
+    $("#mo").outerHTML=`<div class="bubble"><b>${m.ic} ${m.n}</b>${esc(o[1])}</div><div class="gain">${r.map(x=>`<span class="tag">${x}</span>`).join("")}</div><div class="row" style="margin-top:10px"><button class="btn big" id="nx" type="button">다음</button></div>`;
+    $("#nx").onclick=()=>{G.step=1;persist();renderTurn()};persist()};
+  else $("#nx").onclick=()=>{G.step=1;persist();renderTurn()};
+}
+function stepAct(){
+  const G=SAVE.game;if(!G.opts)G.opts=sh(ACTS.map((_,i)=>i)).slice(0,5);persist();
+  const t=tierOf(G.turn);
+  const v=setView(`<div class="frame">${head()}<p class="big-q" style="margin-top:14px">이번 학기에는 무엇을 할까?</p><div class="acts" id="ac">${G.opts.map(i=>{const a=ACTS[i],g=GAMES.find(x=>x.id===a[0]);return `<button class="act" data-i="${i}" type="button"><span class="i">${g.icon}</span><b>${a[1]}</b><span class="hint">${a[2].map(k=>STATN[k]).join(" · ")} 성장</span><span class="hint">${WV(t,"inl")} ${DOM.find(d=>d.k===g.dom).n}</span></button>`}).join("")}
+   <button class="act" data-i="rest" type="button"><span class="i">🛌</span><b>푹 쉬기</b><span class="hint">체력, 사회성이 조금 자라요</span><span class="hint">미니게임 없음</span></button></div></div>`);
+  $("#ac").onclick=e=>{const b=e.target.closest(".act");if(!b)return;
+    if(b.dataset.i==="rest"){G.stats.P=Math.min(100,G.stats.P+4);G.stats.S=Math.min(100,G.stats.S+3);G.last={name:"푹 쉬기",grade:2,gains:{P:4,S:3},rest:true};G.step=2;persist();renderTurn();return}
+    const a=ACTS[+b.dataset.i],g=GAMES.find(x=>x.id===a[0]);
+    play(g,t,{main:true,onEnd:r=>{
+      const mult=[.2,.6,1,1.5][r.grade],gains={};
+      [[a[2][0],10],[a[2][1],5]].forEach(([k,base])=>{const cur=G.stats[k],d=Math.max(0,Math.round(base*mult*(1-cur/120)));G.stats[k]=Math.min(100,cur+d);gains[k]=d});
+      G.last={name:a[1],grade:r.grade,gains};G.step=2;persist();renderTurn()}})};
+}
+function stepGain(){
+  const G=SAVE.game,L=G.last;
+  const v=setView(`<div class="frame">${head()}<div class="diary" style="margin-top:12px"><p style="margin:0 0 8px"><b>${esc(L.name)}</b> ${L.rest?"":"— "+GRADES[L.grade].n}</p><p style="margin:0 0 10px">${CLOSE[L.grade]}</p><div class="gain">${Object.entries(L.gains).map(([k,d])=>`<span class="tag">${STATN[k]} +${d}</span>`).join("")}</div></div><div class="row" style="margin-top:12px"><button class="btn big" id="nx" type="button">다음 턴으로</button></div></div>`);
+  $("#nx").onclick=()=>{if(G.turn===5&&G.hope===-1&&G.step===2){G.step=3}else{G.turn++;G.step=0;G.opts=null;G.last=null}persist();renderTurn()};
+}
+function stepCareer(){
+  const G=SAVE.game;
+  const v=setView(`<div class="frame">${head()}<h2 style="margin:14px 0 4px">진로 상담</h2><p class="hint" style="margin:0 0 10px">직군 카드를 읽어 보고, 마음이 가는 곳을 희망 직군으로 골라 봐요. 정답은 없고, 나중에 바꿔도 돼요. 읽은 카드가 많을수록 진로 탐색 점수가 올라가요.</p><div class="acts" id="jb">${JOBS.map((j,i)=>`<div class="act"><span class="i">${j[1]}</span><b>${j[0]}</b><span class="hint" id="d${i}">${G.read.includes(i)?esc(j[2]):"카드를 눌러 읽어요"}</span><div class="row" style="justify-content:flex-start"><button class="btn" data-r="${i}" type="button">읽기</button><button class="btn ${G.hope===i?"on":""}" data-h="${i}" type="button">${G.hope===i?"희망 직군 ✔":"희망 직군으로"}</button></div></div>`).join("")}</div><div class="row" style="margin-top:12px"><button class="btn big" id="nx" type="button">다음 턴으로</button></div></div>`);
+  $("#jb").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.r!==undefined){const i=+b.dataset.r;if(!G.read.includes(i))G.read.push(i);$("#d"+i).textContent=JOBS[i][2];persist()}
+    if(b.dataset.h!==undefined){G.hope=+b.dataset.h;if(!G.read.includes(G.hope))G.read.push(G.hope);persist();stepCareer()}};
+  $("#nx").onclick=()=>{G.turn++;G.step=0;G.opts=null;G.last=null;persist();renderTurn()};
+}
+function matchScores(st){return ENDS.map(e=>({e,s:STATK.reduce((a,k,i)=>a+st[k]/100*e.w[i],0)/e.w.reduce((a,b)=>a+b,0)})).sort((a,b)=>b.s-a.s)}
+function finish(){
+  const G=SAVE.game,sc=matchScores(G.stats);
+  if((sc[0].s-sc[1].s)/sc[0].s<=.03){
+    const v=setView(`<div class="frame"><h2>면접</h2><div class="diary" style="margin-top:8px">두 곳에서 합격 통보가 왔다. 면접관이 묻는다.<div class="bubble"><b>면접관</b>"두 자리 모두 자네에게 잘 어울립니다. 어느 쪽에서 일하고 싶습니까?"</div></div><div class="opt" id="iv" style="margin-top:10px">${[sc[0],sc[1]].map(x=>`<button class="btn" data-id="${x.e.id}" type="button">${x.e.ic} ${x.e.n}</button>`).join("")}</div></div>`);
+    $("#iv").onclick=e=>{const b=e.target.closest("button");if(!b)return;setEnding(+b.dataset.id)};return}
+  setEnding(sc[0].e.id);
+}
+function setEnding(id){const G=SAVE.game;G.ending=id;G.finished=true;G.turn=10;SAVE.endings[id]=(SAVE.endings[id]||0)+1;persist();endScreen()}
+function careerScores(){
+  const G=SAVE.game||{met:[],read:[],hope:-1},e=ENDS.find(x=>x.id===(G.ending||0));
+  const explore=60*Math.min(14,(G.met||[]).length+(G.read||[]).length)/14;
+  const design=G.hope<0?0:(e&&e.cat===G.hope?40:(G.ending?20:0));
+  return Math.round(explore+design)}
+function domScores(){
+  const d=["sci","ter","ind","cul"].map(k=>{const gs=GAMES.filter(g=>g.dom===k);let s=0,n=0;gs.forEach(g=>[0,1,2].forEach(t=>{s+=SAVE.best[g.id+"-"+t]||0;n++}));return Math.round(s/n)});
+  d.push(careerScores?careerScores():0);return d}
+function cardCount(){return Object.keys(SAVE.cards).filter(k=>GAMES.some(g=>k.startsWith(g.id+"-"))).length+JOBS.filter(jobHave).length}
+function makeCode(){
+  const G=SAVE.game||{stats:{K:0,P:0,C:0,S:0,E:0,T:0},turn:0,ending:0};
+  const st=STATK.map(k=>Math.round(G.stats[k])),ds=domScores(),cards=cardCount();
+  const nums=[Math.min(9999,Math.floor(SAVE.sec/60)),Math.min(10,G.turn),G.ending||0,...st,...ds,cards];
+  const cs=nums.reduce((a,v,i)=>a+(i+1)*v,0)%97;
+  const lg=logStr(G);
+  return `OM3-${SESS.room}-${p4(nums[0])}-${p2(nums[1])}-${p2(nums[2])}-${st.map(p3).join("-")}-${ds.map(p3).join("-")}-${p2(cards)}-${p2(cs)}|${SESS.nick}`+(lg?`|L${lg}~${logCk(lg)}`:"")}
+/* 플레이 기록 문자열: 턴 번호 + 기호(M 멘토, Q 다시 만난 멘토, E 이벤트, A 활동·미니게임 단계·등급, R 쉬기, H 희망 직군) */
+function logStr(G){if(!G||!G.log)return"";const p=[];for(let t=0;t<10;t++)if(G.log[t])p.push(t+G.log[t]);return p.join(".")}
+function logCk(s){let a=0;for(let i=0;i<s.length;i++)a=(a*31+s.charCodeAt(i))%36;return a.toString(36)}
+function logRead(s){const out=[];if(!s)return out;s.split(".").forEach(seg=>{const t=+seg[0];if(isNaN(t))return;const items=[];let i=1;
+  while(i<seg.length){const c=seg[i];
+   if(c==="M"){const mi=+seg[i+1],k=+seg[i+2],m=MENT[mi];items.push(`멘토 ${m?m.n:"?"}: ${m&&m.o[k]?m.o[k][0]:"?"}`);i+=3}
+   else if(c==="Q"){const k=+seg[i+1];items.push(`다시 만난 멘토: ${k+1}번 선택`);i+=2}
+   else if(c==="E"){const ei=parseInt(seg[i+1],36),k=+seg[i+2],e=EVT[ei];items.push(`이벤트 ${e?e.ic:""} ${e&&e.o[k]?e.o[k][0]:"?"}`);i+=3}
+   else if(c==="A"){const ai=parseInt(seg[i+1],36),tr=+seg[i+2],gr=+seg[i+3],a=ACTS[ai],g=a?GAMES.find(x=>x.id===a[0]):null;items.push(`활동 ${a?a[1]:"?"} → ${g?g.name:"?"} ${TIERS[tr]||""} ${GRADES[gr]?GRADES[gr].n:""}`);i+=4}
+   else if(c==="R"){items.push("푹 쉬기");i+=1}
+   else if(c==="H"){const h=+seg[i+1];items.push(`희망 직군: ${JOBS[h]?JOBS[h][0]:"?"}`);i+=2}
+   else i++}
+  out.push({t,items})});return out}
+function endScreen(){
+  const G=SAVE.game,e=ENDS.find(x=>x.id===G.ending),ds=domScores();renderNav();
+  const v=setView(`<div class="frame"><div class="endbig">${e.ic}</div><h2 style="text-align:center;font-size:26px;margin:6px 0">${esc(e.n)}</h2><p class="hint" style="text-align:center;margin:0 0 10px">${CATS[e.cat]} · 엔딩 ${e.id}/19</p>
+   <div class="diary">${esc(e.txt)}</div>
+   <h3 style="margin:14px 0 6px">나의 능력치</h3>${statBars(G.stats)}
+   <h3 style="margin:14px 0 6px">해양 영역 점수 (참고용)</h3><div class="sbars">${["해양과학","해양영토","해양산업","해양문화","해양진로"].map((n,i)=>`<div class="sb"><span>${n}</span><span class="tr" style="--w:${ds[i]}%"><i></i></span><b>${ds[i]}</b></div>`).join("")}</div>
+   <p class="hint">플레이 시간 ${Math.floor(SAVE.sec/60)}분 · 도감 카드 ${cardCount()}/52장</p>
+   <div class="row" style="margin-top:12px"><button class="btn big" data-a="code" type="button">결과 코드 보기</button><button class="btn" data-a="gal" type="button">엔딩 갤러리</button><button class="btn" data-a="new" type="button">처음부터 다시</button><button class="btn ghost" data-a="lob" type="button">로비</button></div></div>`);
+  v.onclick=e2=>{const b=e2.target.closest("button");if(!b||!b.dataset.a||!b.isConnected)return;({code:codeScreen,gal:gallery,new:()=>{newGame();renderTurn()},lob:lobby})[b.dataset.a]()};
+}
+function gallery(){
+  const v=setView(`<div class="frame"><h2>엔딩 갤러리 ${Object.keys(SAVE.endings).length}/19</h2><p class="hint" style="margin:4px 0 12px">만난 엔딩이 나타나요. 능력치를 다르게 키우면 다른 엔딩을 만나요.</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${ENDS.map(e=>SAVE.endings[e.id]?`<div class="slot"><span>${e.ic}</span><b>${esc(e.n)}</b><br>${CATS[e.cat]}</div>`:`<div class="slot lock"><span>❔</span>?</div>`).join("")}</div><div class="row" style="margin-top:12px"><button class="btn ghost" id="bk" type="button">← 로비</button></div></div>`);
+  $("#bk").onclick=lobby;
+}
+function copyText(text,msgEl,ta){
+  const fb=()=>{ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}msgEl.textContent=ok?"복사했어요.":"복사하지 못했어요. 글자를 직접 선택해 복사해 주세요."};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>{msgEl.textContent="복사했어요."},fb);return}}catch(e){}fb()}
+/* 코드 크게 보기: 선생님이 학생 화면을 보고 받아 적을 수 있게 */
+function bigCode(code){
+  const [core,nick]=code.split("|"),parts=core.split("-"),hasLog=code.includes("|L");
+  const ov=E("div","bigcode");ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","결과 코드 크게 보기");
+  ov.innerHTML=`<div class="bc-in"><p class="bc-h">선생님께 낼 코드</p><div class="bc-g">${parts.map(x=>`<span>${esc(x)}</span>`).join("")}</div><p class="bc-n">별명 <b>${esc(nick||"")}</b></p>${hasLog?'<p class="bc-s">플레이 기록은 <b>코드 복사</b>로만 함께 전달돼요.</p>':""}<button class="btn big" type="button" id="bcx">닫기</button></div>`;
+  document.body.appendChild(ov);const x=$("#bcx",ov);const close=()=>{ov.remove();document.removeEventListener("keydown",k);const z=$("#zm");if(z)z.focus()};const k=e=>{if(e.key==="Escape")close()};
+  x.onclick=close;ov.onclick=e=>{if(e.target===ov)close()};document.addEventListener("keydown",k);x.focus();
+}
+function codeScreen(){
+  persist();const code=makeCode();
+  const v=setView(`<div class="frame"><h2>${SESS.room==="GUEST"?"결과 코드":"선생님께 낼 코드"}</h2><p class="hint" style="margin:4px 0 10px">${SESS.room==="GUEST"?"게스트 코드는 내 기록을 확인하는 용도예요.":""+(LIVE.on?"학급에 연결되어 있으면 기록이 선생님께 저절로 전해져요. 연결이 안 될 때만 이 코드를 내면 돼요. ":"복사해서 선생님께 보내요. ")+"지금까지의 플레이 시간과 결과가 들어 있어요. 별명 말고 개인정보는 들어 있지 않아요."} 게임을 더 하고 나서 새로 복사하면 최신 기록이 돼요.</p><textarea class="code" id="cd" readonly>${esc(code)}</textarea><div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn big" id="cp" type="button">코드 복사</button><button class="btn" id="zm" type="button">🔍 크게 보기</button><button class="btn ghost" id="bk" type="button">← 로비</button><span class="hint" id="cm"></span></div></div>`);
+  $("#bk").onclick=lobby;$("#cp").onclick=()=>copyText(code,$("#cm"),$("#cd"));$("#zm").onclick=()=>bigCode(code);
+}
+
+</script>

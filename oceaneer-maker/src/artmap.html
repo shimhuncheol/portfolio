@@ -1,0 +1,6 @@
+<script>
+"use strict";
+/* ChatGPT로 만든 그림 (art/ 폴더). 없는 열쇠는 코드 그림을 그대로 써요. */
+["scene-title","scene-room","scene-beach","scene-harbor","scene-ship","scene-city","mentor-0","mentor-1","mentor-2","mentor-3","mentor-4","mentor-5","mentor-6","mentor-7","end-0","end-1","end-2","end-3","end-4","end-5","end-6",...["A","B"].flatMap(c=>["kid"+c+"-0","kid"+c+"-1","kid"+c+"-2",...[0,1,2,3,4,5,6].map(j=>"kid"+c+"-3-"+j)])].forEach(k=>{ART[k]="art/"+k+".webp"});
+(function(){const pre=()=>Object.entries(ART).filter(([k])=>/^scene|^mentor|^kid[AB]-0/.test(k)).forEach(([,src])=>{const i=new Image();i.src=src});if(document.readyState==="complete")setTimeout(pre,2500);else addEventListener("load",()=>setTimeout(pre,2500))})();
+</script>

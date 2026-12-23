@@ -1,0 +1,13 @@
+{
+  "name": "oceaneer-maker",
+  "private": true,
+  "description": "오셔니어 메이커: 해양 직업 육성 시뮬레이션 (빌드와 시험 도구)",
+  "scripts": {
+    "build": "python3 build.py",
+    "test": "npm run build && npm run test:lms && node tools/offline.test.js && npm run test:play && npm run test:mini",
+    "test:lms": "node tools/lms.test.js",
+    "test:play": "node tools/play.js",
+    "test:mini": "node -e \"const f=require('fs');f.writeFileSync('.test-mini.html',f.readFileSync('minigames.html','utf8').replace(/<\\/body>\\s*<\\/html>\\s*$/,'')+f.readFileSync('tools/e4.html','utf8'))\" && node tools/runmini.js"
+  },
+  "devDependencies": { "playwright": "^1.56.0", "targaryen": "^3.1.0" }
+}

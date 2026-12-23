@@ -1,0 +1,32 @@
+<script>
+(async function(){
+  const log=[],errs=[];
+  window.addEventListener("error",e=>errs.push("ERR "+e.message+" @"+(e.lineno||"")));
+  const origErr=console.error;
+  function wait(ms){return new Promise(r=>setTimeout(r,ms))}
+  function rnd(a){return a[Math.random()*a.length|0]}
+  for(const g of GAMES){for(let t=0;t<3;t++){
+    const before=errs.length;
+    try{
+      play(g,t);await wait(20);
+      const go=document.getElementById("go");if(!go)throw new Error("no start");go.click();await wait(2600);
+      for(let k=0;k<60;k++){
+        const st=document.getElementById("stage");if(!st)break;
+        if(st.querySelector(".res"))break;
+        const cv=st.querySelector("canvas");
+        const els=[...st.querySelectorAll("button,[data-z],circle,polygon,rect")];
+        if(cv&&Math.random()<.7){const r=cv.getBoundingClientRect();const o={clientX:r.left+Math.random()*r.width,clientY:r.top+Math.random()*r.height,bubbles:true,buttons:1,pointerType:"mouse"};cv.dispatchEvent(new PointerEvent("pointerdown",o));cv.dispatchEvent(new PointerEvent("pointermove",o));window.dispatchEvent(new PointerEvent("pointerup",o))}
+        else if(els.length){const e=rnd(els);const r=e.getBoundingClientRect();const o={clientX:r.left+r.width/2,clientY:r.top+r.height/2,bubbles:true};e.dispatchEvent(new MouseEvent("click",o))}
+        await wait(30);
+      }
+      // force an end if still running
+      if(CUR&&CUR.ctx&&!document.querySelector(".res")){CUR.ctx.done(Math.random())}
+      await wait(30);
+      if(!document.querySelector(".res"))errs.push("NO RESULT "+g.id+"/"+t);
+    }catch(e){errs.push("EXC "+g.id+"/"+t+" "+e.message)}
+    log.push(g.id+"/"+t+(errs.length>before?" FAIL":" ok"));
+  }}
+  showRec();await wait(20);
+  const out=document.createElement("pre");out.id="selftest";out.textContent=JSON.stringify({log,errs,cards:Object.keys(SAVE.cards).length});document.body.appendChild(out);
+})();
+</script>

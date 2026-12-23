@@ -1,0 +1,280 @@
+<title>오셔니어 메이커</title>
+<meta name="claude:search" content="오셔니어 메이커는 브라우저에서 바로 하는 해양 직업 육성 시뮬레이션입니다. 바다 옆 마을의 아이가 되어 10턴 동안 활동과 미니게임으로 능력치를 키우고 해양 직업 엔딩 19가지 중 하나를 만납니다. 선생님은 학급 방을 만들고 학생의 플레이 시간과 결과 코드를 확인하며, 학생은 방 코드와 별명으로 입장하거나 게스트로 시작합니다. 남색 바다 바탕에 황동 테두리 창, 대화창과 능력치 패널이 있는 고전 육성 시뮬레이션 화면이고, 캐릭터와 배경은 코드로 그린 그림입니다.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: one centered column on cream paper. Menu = four domain sections of game cards; game view = one framed stage; result = stamps, one fact line, card. */
+:root{
+  color-scheme:light;
+  --paper:#F3E9D2; --panel:#FAF3E3; --edge:#8B5A2B; --edge2:#C9A66B; --ink:#4A3520; --muted:#7C6646;
+  --teal:#4F8A82; --coral:#C97D60; --gold:#C99A2E; --sea:#CFE3DF; --good:#3E7D4F; --bad:#B3472F;
+  --sci:#4F8A82; --ter:#7B6AA0; --ind:#C97D60; --cul:#B58A2E; --track:#E5D8B8;
+  --f-title:"Jua","Noto Sans KR",sans-serif;
+  --f-body:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--f-body);
+  padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--f-title);font-weight:400;margin:0;text-wrap:balance}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;justify-content:space-between}
+.eyebrow{margin:0;font-size:12px;letter-spacing:.08em;color:var(--teal);font-weight:700}
+h1{font-size:28px;line-height:1.2}
+.lead{margin:2px 0 0;color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:6px}
+.frame{background:var(--panel);border:3px solid var(--edge);border-radius:6px;box-shadow:inset 0 0 0 4px var(--panel),inset 0 0 0 6px var(--edge2);padding:18px;min-width:0}
+.btn{background:var(--panel);border:2px solid var(--edge);border-radius:6px;padding:7px 14px;font-weight:500;color:var(--ink)}
+.btn:hover{background:#F3E4C0}
+.btn.on{background:var(--edge);color:#FBF3DF}
+.btn.big{font-family:var(--f-title);font-size:20px;padding:10px 26px;background:var(--teal);border-color:#2F625B;color:#fff}
+.btn.big:hover{background:#43786F}
+.btn.alt{background:var(--coral);border-color:#8E4B34;color:#fff}
+.btn.ghost{border-color:var(--edge2)}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #2F625B;outline-offset:2px}
+.sec h2{font-size:20px;display:flex;align-items:center;gap:8px;margin:0 0 4px}
+.sec .sub{margin:0 0 12px;color:var(--muted);font-size:13px}
+.sec{--c:var(--teal)}
+.sec h2 i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{border:2px solid var(--edge2);border-radius:6px;background:#FFFAEC;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{font-size:17px;display:flex;gap:8px;align-items:center}
+.card h3 span{font-size:22px}
+.card p{margin:0;font-size:13px;color:var(--muted)}
+.tierrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto}
+.tb{background:var(--panel);border:2px solid var(--edge);border-radius:6px;padding:6px 4px;text-align:center;font-size:13px;font-weight:500}
+.tb:hover{background:#F3E4C0}
+.tb small{display:block;letter-spacing:.12em;font-size:11px;color:var(--gold);min-height:15px}
+.gh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}
+.gt{display:flex;align-items:center;gap:8px;font-size:16px;flex:1;min-width:0}
+.gi{font-size:24px}
+.chip{background:var(--edge);color:#FBF3DF;border-radius:99px;padding:1px 10px;font-size:12px}
+.hud{font-weight:700;font-variant-numeric:tabular-nums;color:var(--teal);margin-left:auto}
+.stage{position:relative;min-height:300px}
+.intro{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:24px 8px}
+.intro .rule{font-family:var(--f-title);font-size:22px;line-height:1.4;max-width:30ch;margin:0;text-wrap:balance}
+.intro .tn{margin:0;color:var(--muted)}
+.cv{width:100%;height:auto;display:block;border-radius:6px;border:2px solid var(--edge2);touch-action:none;background:var(--sea);user-select:none}
+.msg{min-height:24px;text-align:center;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.qline{font-weight:700;text-align:center;margin:0 0 8px;min-height:24px}
+.meter{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.mbar{flex:1;height:10px;background:var(--track);border-radius:5px;overflow:hidden}
+.mbar i{display:block;height:100%;background:var(--teal);width:0}
+/* result */
+.res{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:8px 0}
+.stamps{display:flex;gap:14px;margin:4px 0}
+.stamp{width:64px;height:64px;border-radius:50%;border:3px dashed var(--edge2);display:grid;place-items:center;font-family:var(--f-title);font-size:15px;color:var(--edge2)}
+.stamp.on{border:4px solid #B3472F;color:#B3472F;background:#FBEDE6;transform:rotate(-8deg);animation:pop .45s both}
+.stamp.on:nth-child(2){animation-delay:.25s}.stamp.on:nth-child(3){animation-delay:.5s}
+@keyframes pop{0%{transform:scale(2.2) rotate(-20deg);opacity:0}70%{transform:scale(.92) rotate(-8deg);opacity:1}100%{transform:scale(1) rotate(-8deg)}}
+.grade{font-family:var(--f-title);font-size:30px;margin:0}
+.fact{max-width:42ch;margin:0;background:#F3E4C0;border-left:4px solid var(--teal);padding:8px 12px;text-align:left;border-radius:0 6px 6px 0}
+.newcard{border:2px solid var(--gold);background:#FFF6D8;border-radius:6px;padding:8px 14px;font-weight:700}
+.draft{font-size:12px;color:var(--muted)}
+/* records */
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:5.5em 1fr 3.2em;gap:10px;align-items:center}
+.bar .tr{height:12px;background:var(--track);border-radius:6px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--c);width:var(--w)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.cd{border:2px solid var(--edge2);border-radius:6px;padding:8px 10px;background:#FFFAEC;font-size:13px}
+.cd b{display:block;font-size:13px}
+.cd.lock{opacity:.55;background:transparent;border-style:dashed}
+/* games */
+.fbar{position:relative;height:46px;background:#BBD6D4;border:2px solid var(--edge);border-radius:6px;overflow:hidden;margin:14px 0}
+.fbar .zone{position:absolute;top:0;bottom:0;background:#6BB27A;opacity:.85}
+.fbar .mk{position:absolute;top:0;bottom:0;width:8px;margin-left:-4px;background:var(--ink);border-radius:3px}
+.sea-scene{display:flex;flex-direction:column;gap:10px;padding:8px 0}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.opt .btn{padding:10px 8px}
+.big-q{font-size:17px;font-weight:700;text-align:center;margin:6px 0;text-wrap:balance}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.tile{border:2px solid var(--edge2);background:#FFFAEC;border-radius:6px;padding:8px 4px;text-align:center;font-size:12px}
+.tile span{display:block;font-size:30px;line-height:1.2}
+.tile.bad{background:#F6D9CE;border-color:var(--bad)}
+.tile.good{background:#D7ECD9;border-color:var(--good)}
+.tile.miss{background:#F6D9CE}
+.sl{width:100%;accent-color:var(--teal)}
+.slrow{display:grid;grid-template-columns:7.5em 1fr 2.4em;gap:8px;align-items:center;font-size:13px}
+.ebar{position:relative;height:18px;background:var(--track);border-radius:4px;overflow:hidden}
+.ebar .band{position:absolute;left:30%;width:40%;top:0;bottom:0;background:rgba(79,138,130,.25)}
+.ebar i{position:absolute;left:0;top:3px;bottom:3px;background:var(--teal);border-radius:3px;width:0}
+.seabed{position:relative;height:84px;background:linear-gradient(#CFE3DF,#9DBFD0);border:2px solid var(--edge);border-radius:6px;overflow:hidden}
+.seabed .it{position:absolute;top:10px;transform:translateX(-50%);text-align:center;font-size:11px;line-height:1.15;white-space:nowrap}
+.seabed .it span{display:block;font-size:24px}
+.seabed .ln{position:absolute;top:0;bottom:0;width:3px;background:var(--bad)}
+.seabed .la,.seabed .lb{position:absolute;bottom:4px;font-weight:700;font-size:12px}
+.seabed .la{left:8px}.seabed .lb{right:8px}
+.it.must{outline:2px dashed var(--bad);outline-offset:2px;border-radius:4px}
+.parts{display:flex;flex-direction:column;gap:6px}
+.part{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;border:2px solid var(--edge2);border-radius:6px;padding:4px 8px;background:#FFFAEC;font-size:13px}
+.part .pl{display:flex;gap:6px;align-items:center}
+.part .pl span{font-size:22px}
+.part .btn{padding:3px 10px}
+.tag{display:inline-block;background:#F3E4C0;border-radius:99px;padding:0 8px;font-size:12px;margin-right:4px}
+.spot{border:2px solid var(--edge2);border-radius:6px;background:#FFFAEC;padding:8px;text-align:left;font-size:12px}
+.spot span{font-size:26px;display:block}
+.spot b{font-size:14px}
+.spot.sel{background:#D7ECD9;border-color:var(--good)}
+.cust{background:#F3E4C0;border-radius:6px;padding:10px 12px;font-size:14px}
+.cg{display:grid;gap:4px;margin:0 auto}
+.cell{aspect-ratio:1;border:2px solid var(--edge2);border-radius:6px;background:#FFFAEC;font-size:26px;display:grid;place-items:center;font-weight:700;color:var(--ink);padding:0}
+.cell.tr{background:#BFE0DA}
+.cell.fix{background:#F6E6B5}
+.relic{position:relative;width:min(100%,360px);margin:0 auto}
+.relic canvas{display:block;width:100%;height:auto;border-radius:6px;border:2px solid var(--edge2);touch-action:none}
+.relic canvas+canvas{position:absolute;left:0;top:0;border-color:transparent}
+.pz{display:grid;gap:3px;width:min(100%,360px);margin:0 auto;aspect-ratio:1}
+.pz button{border:2px solid var(--edge);padding:0;background-size:cover;border-radius:3px}
+.pz button.pick{outline:4px solid var(--gold);outline-offset:-4px}
+.scene{display:block;width:100%;height:auto;border-radius:6px;border:2px solid var(--edge2);background:#9DBFD0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.foot{font-size:12px;color:var(--muted);text-align:center}
+@media (max-width:520px){h1{font-size:23px}.frame{padding:12px}.intro .rule{font-size:19px}.slrow{grid-template-columns:6em 1fr 2em}}
+@media (prefers-reduced-motion:reduce){.stamp.on{animation:none}}
+</style>
+
+<main>
+  <header class="top">
+    <div class="brand"><span class="logo-s">오셔니어 메이커</span></div>
+    <nav class="tabs" id="nav" aria-label="내 정보" style="flex-wrap:wrap;align-items:center"></nav>
+  </header>
+  <section id="view" aria-live="polite"></section>
+  <p class="foot">게임 점수는 수업 중 참고 지표예요.</p>
+</main>
+
+<script>
+"use strict";
+const $=(s,r)=>(r||document).querySelector(s);
+const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const TIERS=["파도 1m","파도 2m","파도 3m"];
+const DOM=[
+ {k:"sci",n:"해양과학",c:"var(--sci)",i:"🔬",d:"생물, 해류, 환경을 살펴요"},
+ {k:"ter",n:"해양영토",c:"var(--ter)",i:"🗺️",d:"우리 바다와 국제 약속을 알아봐요"},
+ {k:"ind",n:"해양산업",c:"var(--ind)",i:"⚓",d:"배, 어업, 안전과 구조를 다뤄요"},
+ {k:"cul",n:"해양문화",c:"var(--cul)",i:"🏺",d:"역사, 유물, 여가와 관광을 즐겨요"}];
+const GRADES=[{n:"실패",pts:20,st:0},{n:"보통",pts:50,st:1},{n:"성공",pts:80,st:2},{n:"대성공",pts:100,st:3}];
+const gradeOf=s=>s>=.9?3:s>=.7?2:s>=.4?1:0;
+
+let KEY=null;
+let SAVE={best:{},cards:{},game:null,sec:0,endings:{}};
+const persist=()=>{if(!KEY)return;try{localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}};
+const slot=(g,t)=>g.id+"-"+t;
+const stampsOf=pts=>pts>=100?3:pts>=80?2:pts>=50?1:0;
+
+const JOBS=[
+ ["해양역사·문화 콘텐츠","📚","바다의 역사와 이야기를 모아 전하는 일이에요. 박물관 큐레이터, 다큐 기획자, 수중고고학자가 있어요.",["voyage","relic"]],
+ ["해양과학·연구","🔬","바다의 생물과 흐름을 연구하는 일이에요. 해양생물학자, 해양기후 연구원, 수산과학연구원이 있어요.",["collect","current"]],
+ ["해양산업","🚢","배와 바다 자원으로 산업을 일으키는 일이에요. 선장, 항해사, 조선·해양플랜트 엔지니어가 있어요.",["fish","ship"]],
+ ["해양환경·보전","🌱","바다를 깨끗하게 지키고 되살리는 일이에요. 해양환경 활동가, 생태 복원 전문가가 있어요.",["trash","eco"]],
+ ["해양안전·구조","🛟","바다에서 사람을 지키고 구하는 일이에요. 해양경찰, 산업잠수사, 인명구조대원이 있어요.",["safe","rescue"]],
+ ["해양레저·관광","🤿","바다의 즐거움을 안내하고 기획하는 일이에요. 다이빙 강사, 요트 스키퍼, 관광 기획자가 있어요.",["dive","tour"]],
+ ["해양법·정책·영토","⚖️","우리 바다를 지키는 규칙과 정책을 만드는 일이에요. 해양경계 연구원, 해양수산 정책공무원이 있어요.",["map","nego","law"]]];
+const jobCount=j=>{let n=0;j[3].forEach(id=>[0,1,2].forEach(t=>{if((SAVE.best[id+"-"+t]||0)>=80)n++}));return n};
+const jobHave=j=>jobCount(j)>=3;
+const GAMES=[];
+function G(id,dom,icon,name,rule,tn,facts,start){GAMES.push({id,dom,icon,name,rule,tn,facts,start})}
+
+function mkCanvas(ctx,w,h){w=w||640;h=h||360;const c=E("canvas","cv");c.width=w;c.height=h;ctx.stage.appendChild(c);
+  const g=c.getContext("2d");const pt=ev=>{const r=c.getBoundingClientRect();return{x:(ev.clientX-r.left)*w/r.width,y:(ev.clientY-r.top)*h/r.height}};
+  return{c,g,pt,w,h}}
+function emoji(g,s,x,y,size){g.font=(size||34)+"px serif";g.textAlign="center";g.textBaseline="middle";g.fillText(s,x,y)}
+
+let CUR=null;
+function stopCur(){if(CUR){CUR.cleanup();CUR=null}}
+
+function play(g,t,opts){
+  opts=opts||{};
+  stopCur();
+  const view=$("#view");view.innerHTML="";
+  const box=E("div","frame");
+  box.innerHTML=`<div class="gh"><button class="btn ghost" id="back" type="button">← 목록</button><div class="gt"><span class="gi">${g.icon}</span><b>${g.name}</b>${WV(t,"chip")}</div><div class="hud" id="hud"></div></div><div class="stage" id="stage"></div>`;
+  if(opts.main){if(typeof mood==="function")mood("mini");box.classList.add("mg-main");if(opts.label)box.insertAdjacentHTML("afterbegin",`<div class="mg-rib">📅 이번 학기 활동 · ${opts.label} · ${"🌊".repeat(t+1)} ${TIERS[t]}</div>`)}
+  view.appendChild(box);
+  const stage=$("#stage",box);
+  const cl=[];let ended=false;
+  const cleanup=()=>{while(cl.length){try{cl.pop()()}catch(e){}}};
+  const ctx={t,stage,g,
+    hud:s=>{$("#hud",box).innerHTML=s},
+    on:f=>cl.push(f),
+    every:(f,ms)=>{const id=setInterval(f,ms);cl.push(()=>clearInterval(id));return id},
+    after:(f,ms)=>{const id=setTimeout(f,ms);cl.push(()=>clearTimeout(id));return id},
+    loop:f=>{let last=performance.now(),id;const step=now=>{const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;id=requestAnimationFrame(step);f(dt)};id=requestAnimationFrame(step);cl.push(()=>cancelAnimationFrame(id))},
+    listen:(tg,ev,f,o)=>{tg.addEventListener(ev,f,o);cl.push(()=>tg.removeEventListener(ev,f,o))},
+    done:score=>{if(ended)return;ended=true;cleanup();result(g,t,clamp(Number.isFinite(score)?score:0),box,opts)}
+  };
+  CUR={cleanup,ctx};
+  const bk=$("#back",box);if(opts.main){bk.textContent="포기하기";bk.onclick=()=>{stopCur();opts.onEnd({grade:0,score:0,quit:true})}}else bk.onclick=()=>{stopCur();(opts.back||showMenu)()};
+  stage.innerHTML=`<div class="intro"><p class="rule">${g.rule}</p><p class="tn">🌊 ${TIERS[t]}: ${g.tn[t]}</p><button class="btn big" id="go" type="button">시작!</button></div>`;
+  $("#go",stage).onclick=()=>{stage.innerHTML="";ctx.hud("");g.start(ctx)};
+  if(opts.main)CUR.opts=opts;
+}
+
+function result(g,t,score,box,opts){
+  opts=opts||{};
+  const gr=gradeOf(score),k=slot(g,t),pts=GRADES[gr].pts;
+  const jb=JOBS.map(jobHave);const prev=SAVE.best[k]||0;if(pts>prev)SAVE.best[k]=pts;
+  const nj=JOBS.find((j,i)=>!jb[i]&&jobHave(j));
+  let isNew=false;
+  if(gr>=2&&!SAVE.cards[k]){SAVE.cards[k]=1;isNew=true}
+  persist();
+  const stage=$("#stage",box);$("#hud",box).innerHTML="";
+  const st=[1,2,3].map(i=>`<div class="stamp ${i<=GRADES[gr].st?"on":""}">${i<=GRADES[gr].st?"도장":""}</div>`).join("");
+  const have=!!SAVE.cards[k];
+  const kidFace=(opts.main&&typeof kidSVG==="function"&&SAVE.game)?`<div class="res-kid ${gr>=2?"yay":gr===0?"sad":""}">${kidSVG({stage:SAVE.game.turn<3?0:SAVE.game.turn<6?1:2,look:look(),exp:gr>=2?"h":gr===0?"s":"n"})}</div>`:"";
+  stage.innerHTML=`<div class="res">${kidFace}<div class="stamps">${st}</div><p class="grade">${GRADES[gr].n}</p><div class="draft">점수 ${Math.round(score*100)}점</div>
+  <p class="fact">💡 ${g.facts[t]}</p>
+  ${isNew?`<div class="newcard">🎴 도감 카드를 얻었어요! ${g.name} · ${TIERS[t]}</div>`:have?`<div class="draft">도감 카드는 이미 가지고 있어요.</div>`:`<div class="draft">성공 이상이면 도감 카드를 받아요.</div>`}
+  ${nj?`<div class="newcard">🧭 직군 카드를 얻었어요! ${nj[1]} ${nj[0]}</div>`:""}
+  <div class="row">${opts.main?`<button class="btn big" id="cont" type="button">계속 ▶</button>`:`<button class="btn big" id="again" type="button">한 번 더</button>${t<2&&gr>=2?`<button class="btn alt" id="next" type="button" style="font-size:16px">다음 단계 ▶</button>`:""}<button class="btn" id="list" type="button">목록</button>`}</div></div>`;
+  if(opts.main){const bk=$("#back",box);if(bk)bk.hidden=true;$("#cont",stage).onclick=()=>opts.onEnd({grade:gr,score});CUR={cleanup(){},ctx:null};return}
+  $("#again",stage).onclick=()=>play(g,t,opts);
+  const nx=$("#next",stage);if(nx)nx.onclick=()=>play(g,t+1,opts);
+  $("#list",stage).onclick=()=>{stopCur();(opts.back||showMenu)()};
+  CUR={cleanup(){},ctx:null};
+}
+
+function tabs(a){}
+function showMenu(back){
+  if(typeof back!=="function")back=null;
+  stopCur();tabs("menu");const view=$("#view");view.innerHTML="";
+  const wrap=E("div");wrap.style.cssText="display:flex;flex-direction:column;gap:16px";
+  if(back){const bb=E("div","row");bb.style.justifyContent="flex-start";bb.innerHTML='<button class="btn ghost" id="tolobby" type="button">← 로비</button><span class="draft">파도가 높을수록 어려워요. 한 판은 30~60초예요.</span>';wrap.appendChild(bb);bb.firstChild.onclick=back}
+  DOM.forEach(d=>{
+    const sec=E("section","frame sec");sec.style.setProperty("--c",d.c);
+    sec.innerHTML=`<h2><i>${d.i}</i>${d.n}</h2><p class="sub">${d.d}</p>`;
+    const grid=E("div","grid");
+    GAMES.filter(g=>g.dom===d.k).forEach(g=>{
+      const c=E("div","card");
+      const tb=[0,1,2].map(t=>{const p=SAVE.best[slot(g,t)];const s=p?"●".repeat(stampsOf(p))+"○".repeat(3-stampsOf(p)):"　";return `<button class="tb" type="button" data-g="${g.id}" data-t="${t}" aria-label="${g.name} ${TIERS[t]}"><span class="tbw tw${t+1}" aria-hidden="true"></span><small>${s}</small></button>`}).join("");
+      c.innerHTML=`<h3><span>${g.icon}</span>${g.name}</h3><p>${g.rule}</p><div class="tierrow">${tb}</div>`;
+      grid.appendChild(c)});
+    sec.appendChild(grid);wrap.appendChild(sec)});
+  view.appendChild(wrap);
+  view.onclick=e=>{const b=e.target.closest(".tb");if(!b)return;play(GAMES.find(x=>x.id===b.dataset.g),+b.dataset.t,{back:()=>showMenu(back)})};
+}
+function showRec(back){
+  if(typeof back!=="function")back=null;
+  stopCur();tabs("rec");const view=$("#view");view.innerHTML="";view.onclick=null;
+  const bars=DOM.map(d=>{const gs=GAMES.filter(g=>g.dom===d.k);let sum=0,n=0;gs.forEach(g=>[0,1,2].forEach(t=>{sum+=SAVE.best[slot(g,t)]||0;n++}));const v=n?Math.round(sum/n):0;
+    return `<div class="bar" style="--c:${d.c};--w:${v}%"><span>${d.i} ${d.n}</span><span class="tr"><i></i></span><b>${v}</b></div>`}).join("");
+  const total=Object.keys(SAVE.cards).filter(k=>GAMES.some(g=>k.startsWith(g.id+"-"))).length,jobN=JOBS.filter(jobHave).length;
+  const cds=GAMES.map(g=>[0,1,2].map(t=>{const has=SAVE.cards[slot(g,t)];return has?`<div class="cd"><b>${g.icon} ${g.name} ${WV(t,"inl")}</b>${g.facts[t]}</div>`:`<div class="cd lock"><b>${g.icon} ${g.name} ${WV(t,"inl")}</b>성공 이상으로 얻어요</div>`}).join("")).join("");
+  const jcs=JOBS.map(j=>jobHave(j)?`<div class="cd"><b>${j[1]} ${j[0]}</b>${j[2]}</div>`:`<div class="cd lock"><b>${j[1]} ${j[0]}</b>성공 이상 ${Math.min(3,jobCount(j))} / 3칸 (${j[3].map(id=>GAMES.find(g=>g.id===id).name).join(", ")})</div>`).join("");
+  view.innerHTML=`<div class="frame"><h2>해양 영역 점수</h2><p class="sub" style="color:var(--muted);font-size:13px;margin:4px 0 12px">각 영역 12칸(게임 4개 × 3단계)의 최고 성적 평균이에요. 참고용 점수예요.</p><div class="bars">${bars}</div></div>
+  <div class="frame" style="margin-top:16px"><h2>직군 카드 ${jobN} / ${JOBS.length}</h2><p class="sub" style="color:var(--muted);font-size:13px;margin:4px 0 12px">관련 게임에서 성공 이상을 3칸 모으면 얻어요.</p><div class="cards">${jcs}</div></div>
+  <div class="frame" style="margin-top:16px"><h2>게임 도감 카드 ${total} / ${GAMES.length*3}</h2><p class="sub" style="color:var(--muted);font-size:13px;margin:4px 0 12px">모은 카드는 합쳐서 ${total+jobN} / ${GAMES.length*3+JOBS.length}장이에요.</p><div class="cards">${cds}</div></div>
+  <div class="row" style="margin-top:16px">${back?'<button class="btn ghost" id="tolobby" type="button">← 로비</button>':""}<button class="btn ghost" id="reset" type="button">미니게임 기록 지우기</button><span class="draft" id="rmsg"></span></div>`;
+  if(back)$("#tolobby").onclick=back;
+  $("#reset").onclick=function(){if(this.dataset.s!=="1"){this.dataset.s="1";this.textContent="정말 지울까요? 한 번 더 누르면 지워져요";return}SAVE.best={};SAVE.cards={};persist();showRec(back)};
+}
+
+</script>
