@@ -186,6 +186,8 @@ textarea{width:100%;min-height:150px;padding:12px;font:500 15px/1.6 var(--body);
 
 @media (min-width:761px){.items{flex-wrap:nowrap;gap:7px;min-height:54px}.item{flex:0 1 92px;min-width:0;flex-direction:column;gap:0;font-size:14px;line-height:18px;padding:3px 4px 2px;white-space:nowrap}.item .ico{width:28px;height:28px}}
 @media (min-width:761px) and (max-width:980px){.console{gap:8px 16px;padding-inline:14px}#dial{width:140px}.pad{gap:12px}.firebtn{width:100px;height:96px}.fl{font-size:28px}.pbtn{width:46px;height:46px}}
+/* 세로로 세운 태블릿: 파워 막대를 한 줄 가득 */
+@media (min-width:761px) and (max-width:980px) and (orientation:portrait){.console{grid-template-columns:auto 1fr auto;row-gap:16px}.cmain{grid-column:1/-1;order:-1}.pad{justify-content:center;gap:26px}#dial{width:170px}.firebtn{width:118px;height:112px}.pbtn{width:54px;height:54px}}
 @media (max-width:760px){
   .sign{flex-direction:column;align-items:center;gap:0;font-size:clamp(52px,17vw,84px);top:78px}.corner,#backBtn{top:24px}
   #titleMenu #openEditor{position:static}#titleMenu{gap:20px;bottom:44px}
