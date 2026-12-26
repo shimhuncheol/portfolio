@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>최근 연수 · 심훈철 작품집</title>
+<meta name="description" content="초등교사, 개발자 심훈철이 진행한 AI·디지털 연수 목록. 연수 페이지와 발표 교안으로 바로 갑니다.">
+<meta property="og:title" content="최근 연수 · 심훈철 작품집">
+<meta property="og:description" content="AI·디지털 연수의 실습 페이지와 발표 교안을 한 줄씩 모았습니다.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0E0F12">
+<link rel="canonical" href="https://shimhuncheol.github.io/portfolio/training/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230E0F12%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22%23FFB892%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* 작품집(src/template.html)과 같은 색·글꼴을 씁니다. 목록 내용은 ../trainings.json 에서 읽습니다 */
+:root{color-scheme:dark;--bg:#0E0F12;--s1:#16181D;--s2:#1D2026;--line:#2A2E37;--ink:#F3F2EF;--mute:#A9ACB5;--acc:#9DB1FF;--acc2:#FFB892}
+*{box-sizing:border-box;min-width:0}
+html{scrollbar-gutter:stable}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+h1,h2{margin:0;letter-spacing:-.03em}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font:700 16px "Space Grotesk","Noto Sans KR",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 4px rgba(255,184,146,.18)}
+.nav{display:flex;gap:4px}.nav a{text-decoration:none;font-size:15px;padding:10px 14px;border-radius:99px;color:var(--mute);white-space:nowrap}.nav a:hover{color:var(--ink);background:var(--s2)}
+.nav a[aria-current]{color:var(--ink)}.nav a.office{color:var(--ink);border:1px solid var(--line)}
+main{flex:1}
+.head{padding-block:clamp(28px,5vw,64px) clamp(28px,4vw,48px)}
+.head h1{font-weight:900;font-size:clamp(44px,7vw,92px);line-height:1;letter-spacing:-.05em}
+.head h1 span{font:700 .42em/1 "Space Grotesk",sans-serif;letter-spacing:0;color:var(--acc);margin-left:.4em}
+.head p{margin:18px 0 0;max-width:40em;font-size:clamp(16px,1.5vw,18px);color:#C9CBD2;text-wrap:balance}
+.list{list-style:none;margin:0;padding:0 0 clamp(56px,7vw,104px)}
+.list li{border-top:1px solid var(--line)}.list li:last-child{border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 7em 44px;align-items:center;gap:8px 24px;padding:22px 12px;text-decoration:none;border-radius:14px;transition:background .25s}
+.row:hover{background:var(--s1)}
+.when{font:500 16px "Space Grotesk","Noto Sans KR",sans-serif;color:var(--acc)}
+.row h2{font-size:clamp(19px,1.8vw,23px);font-weight:700;line-height:1.35}
+.row p{margin:4px 0 0;font-size:15.5px;color:#C9CBD2}
+.row .by{font-size:14px;color:var(--mute)}
+.kind{justify-self:start;font-size:13.5px;line-height:1.5;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--s2);color:var(--mute);white-space:nowrap}
+.kind.live{background:var(--acc2);border-color:var(--acc2);color:#1A120D;font-weight:700}
+.go{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .25s,color .25s}
+.row:hover .go{background:var(--ink);color:var(--bg)}
+.go svg{width:16px;height:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.err{padding:0 0 80px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:760px){
+.row{grid-template-columns:minmax(0,1fr) auto 44px;gap:8px 12px;padding:18px 4px}
+.when{grid-column:1;grid-row:1}.kind{grid-column:2;grid-row:1}.go{grid-column:3;grid-row:1}
+.tx{grid-column:1/-1;grid-row:2}
+}
+@media(max-width:640px){.nav{gap:0}.nav a{padding:10px 9px;font-size:14px}}
+@media(max-width:480px){.brand span{display:none}}
+@media(prefers-reduced-motion:reduce){.row,.go{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../" aria-label="심훈철 작품집 첫 화면"><i></i><span>SHIM HUNCHEOL</span></a><nav class="nav" aria-label="주요 메뉴"><a href="../#works">작품</a><a href="./" aria-current="page">연수</a><a href="../#about">소개</a><a class="office" href="https://shimhuncheol.github.io/ai-office/">AI 오피스 ↗</a></nav></div></header>
+<main class="wrap">
+<div class="head"><h1>최근 연수<span id="n"></span></h1><p>누르면 그 연수의 페이지나 교안이 열립니다. 날짜는 연수한 날 또는 자료를 고친 때입니다.</p></div>
+<ol class="list" id="list"></ol>
+</main>
+<footer><div class="wrap"><span>© 2026 심훈철</span><span>각 자료의 저작권은 제작자에게 있습니다.</span></div></footer>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=document.getElementById('list');
+const row=x=>{
+  const out=/^https?:/.test(x.url);
+  return `<li><a class="row" href="${esc(x.url)}"${out?' target="_blank" rel="noopener"':''}><span class="when">${esc(x.when)}</span><div class="tx"><h2>${esc(x.t)}</h2><p>${esc(x.d)}</p><p class="by">${esc([x.aud,...(x.tools||[])].join(' · '))}</p></div><span class="kind${x.when==='운영 중'?' live':''}">${esc(x.kind)}</span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="${out?'M5 11L11 5M6 5h5v5':'M3 8h10M9 4l4 4-4 4'}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${out?'<span class="sr">(새 창)</span>':''}</a></li>`};
+fetch('../trainings.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(a=>{
+  list.innerHTML=a.map(row).join('');
+  document.getElementById('n').innerHTML=`${a.length}<span class="sr">개</span>`;
+}).catch(e=>{console.error(e);list.outerHTML='<p class="err">연수 목록을 불러오지 못했어요. 잠시 뒤 새로 고침해 주세요.</p>'});
+}
+</script>
+</body>
+</html>
