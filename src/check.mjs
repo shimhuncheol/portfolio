@@ -85,23 +85,28 @@ if (works) {
   }
 }
 
-/* 1-2. 최근 연수 목록 (trainings.json → training/index.html) */
+/* 1-2. 연수 이력 (trainings.json → training/index.html) */
 try {
   const list = JSON.parse(fs.readFileSync(path.join(ROOT, 'trainings.json'), 'utf8').replace(/^\uFEFF/, ''));
   if (!Array.isArray(list)) throw new Error('전체가 [ ] 로 감싼 목록이 아님');
-  const T = { t: '제목', when: '때', kind: '종류', aud: '대상', d: '한 줄 소개', url: '주소' }, nFix = fix.length;
+  const nFix = fix.length, seen = new Set(), now = new Date(), thisMonth = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}`;
+  let last = '9999.99', total = 0;
   list.forEach((x, i) => {
-    const name = `연수 「${isText(x?.t) ? x.t : `${i + 1}번째`}」`;
-    const missing = Object.keys(T).filter(k => !isText(x?.[k]));
-    if (missing.length) fix.push(`${name} 필수 칸이 비었습니다: ${missing.map(k => `${k}(${T[k]})`).join(', ')}`);
-    if (!isText(x?.url)) return;
-    const id = /^\.\.\/#w=(.+)$/.exec(x.url)?.[1];
-    if (id) { if (works && !works.some(w => w?.id === id)) fix.push(`${name} 작품집에 없는 작품으로 이어집니다: ${id}`); }
-    else if (!isUrl(x.url)) fix.push(`${name} 주소 형식이 잘못됐습니다: ${x.url}`);
-    else targets.push({ name, url: x.url, what: '주소' });
+    const name = `연수 ${i + 1}번째 줄「${isText(x?.t) ? x.t : '제목 없음'}」`;
+    if (!isText(x?.t)) fix.push(`${name} 제목(t)이 비었습니다.`);
+    if (!/^\d{4}\.(0[1-9]|1[0-2])$/.test(x?.m ?? '')) { fix.push(`${name} 월(m)은 2026.12 처럼 적습니다. (지금: ${x?.m})`); return; }
+    if (x.m > last) fix.push(`${name} 순서가 어긋났습니다. 최근 연수가 위에 오게 적으세요.`);
+    last = x.m;
+    if (x.m > thisMonth) fix.push(`${name} 아직 하지 않은 연수입니다. 끝난 뒤에 넣으세요. (${x.m})`);
+    for (const k of ['aud', 'at']) if (x[k] !== undefined && !isText(x[k])) fix.push(`${name} ${k === 'aud' ? '대상(aud)' : '장소(at)'}: 모르면 칸을 지우세요.`);
+    if (x.n !== undefined && !(Number.isInteger(x.n) && x.n > 1)) fix.push(`${name} 횟수(n)는 2 이상일 때만 숫자로 적습니다. (지금: ${x.n})`);
+    if (/01[016-9][\s.-]?\d{3,4}[\s.-]?\d{4}|\d{2,3}-\d{3,4}-\d{4}|[\w.+-]+@[\w-]+\.\w/.test(JSON.stringify(x))) fix.push(`${name} 전화번호나 메일 주소가 들어 있습니다. 지우세요.`);
+    const key = [x.m, x.t, x.at].join('|');
+    if (seen.has(key)) look.push(`${name} 같은 달·제목·장소가 두 번 있습니다. 한 줄로 합치고 횟수(n)를 적으세요.`);
+    seen.add(key); total += x.n || 1;
   });
-  if (!exists('training/index.html')) fix.push('연수 목록 페이지 training/index.html 이 없습니다.');
-  if (fix.length === nFix) good.push(`연수 목록 ${list.length}개의 형식이 모두 맞습니다.`);
+  if (!exists('training/index.html')) fix.push('연수 페이지 training/index.html 이 없습니다.');
+  if (fix.length === nFix) good.push(`연수 이력 ${list.length}줄, 모두 ${total}회의 형식이 맞습니다.`);
 } catch (e) { fix.push(`trainings.json 을 읽을 수 없습니다. 쉼표나 따옴표를 확인하세요. (${e.message})`); }
 
 /* 2. 배치: 카드를 실제로 놓아 보고 빈칸을 셉니다 */
