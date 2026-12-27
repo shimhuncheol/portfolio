@@ -31,6 +31,17 @@ const cvFrog=(c,k=0)=>cvE(0,0,12,4.5,'sh')+cvR(-7,-6,5,6,'gd',2)+cvR(2,-6,5,6,'g
 
 // ---------- 표지 ----------
 const COVERS={
+'robodog':()=>{const H=[0,0x18,0x3C,0x66,0xC3,0x81,0,0],Z=[0,0,0,0,0x7E,0x7E,0,0]; // LED 눈: 웃는 눈, 조는 눈
+ const eye=(x,a,c)=>{let o='';for(let r=0;r<8;r++)for(let q=0;q<8;q++)if(a[r]>>(7-q)&1)o+=cvC(x+q*8.4,69+r*8.4,c=='n2'?2.9:4,c);return o},two=(a,c)=>eye(171,a,c)+eye(276,a,c);
+ const blk=(y,c,t,n)=>{const d=`M46 ${y}h112a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H86l-5 6H67l-5-6H46a6 6 0 0 1-6-6v-20a6 6 0 0 1 6-6z`;return cvG(cvP(d,c+'d'),'vb','transform="translate(0 4)"')+cvP(d,c)+(n?cvR(52,y+6,38,20,'w',10)+cvT(71,y+22,15,n,'k')+cvT(126,y+22.5,17,t,'k'):cvT(102,y+22.5,17,t,'k'))};
+ return cvE(200,300,300,64,'n1')+cvE(254,257,92,8,'sh')+cvE(104,257,72,6,'sh')
+ +cvG(cvL('M222 178L192 206L207 246M286 178L316 206L301 246','sn3',15)+cvC(207,247,10,'n4')+cvC(301,247,10,'n4')
+ +cvR(232,142,44,24,'n3',6)+cvB(210,158,88,42,'n2',14,6,'n1')+cvR(238,172,32,12,'b',6)
+ +cvC(219,180,10,'p')+cvC(289,180,10,'p')+cvC(192,206,8,'p')+cvC(316,206,8,'p')
+ +cvB(148,46,212,106,'n4',44,6,'n3')+cvR(157,55,194,88,'k',36)+two(Array(8).fill(255),'n2')+cvC(253,88,7,'n3')+cvC(253,88,3,'b')+cvR(247,104,12,10,'n2',3)
+ +cvG(two(H,'y'),'an cv-robodog-on')+cvG(two(Z,'n4'),'an cv-robodog-off','opacity="0"'),'an cv-robodog-hop')
+ +blk(154,'g','앞으로','50')+blk(186,'y','초','2')+cvG(blk(218,'g','준비'),'an cv-robodog-blk')},
+
 'rush':()=>{const X=60,Y=42,at=(c,r)=>[X+c*36,Y+r*36];let o=cvR(270,107,140,50,'n1')+cvL('M298 132H400','sn3',3,'stroke-dasharray="10 12"')+cvR(52,40,232,234,'sh',18)+cvB(52,34,232,232,'n3',18,6,'n2')+cvR(X-1,Y-1,218,218,'n1',10)+cvR(274,107,12,50,'n1');
  for(let r=0;r<6;r++)for(let c=0;c<6;c++)o+=cvR(X+c*36+2,Y+r*36+2,32,32,'n2',6);
  return o+cvR(X+4*36+2,Y+74,84,32,'r',6,'opacity=".28"')
