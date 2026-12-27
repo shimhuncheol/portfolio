@@ -105,6 +105,30 @@ const COVERS={
  +cvC(182,164,20,'pd')+cvP('M162 164a20 20 0 0 1 40 0q2 14-3 21q-17 6-34 0q-5-7-3-21z','pd')+cvP('M182 144a20 20 0 0 1 20 20q2 14-3 21q-6 2-11 2.500q8-20-6-43.500z','n1','opacity=".28"')+cvC(182,148,7,'r')+cvR(174,142,16,6,'r',3)
  +cvR(42,44,316,205,'sy',5,'stroke-width="12"')+cvR(49,51,302,191,'syd',2,'stroke-width="3"')+[[42,44],[358,44],[42,249],[358,249]].map(p=>cvM(p[0],p[1],cvR(-5,-5,10,10,'pd',2),'rotate(45)')).join('')},
 
+'powerwash':()=>{const X=190,Y=48,H=192,e=y=>{const t=Math.max(0,Math.min(1,(y-Y)/H));return 82*Math.pow(1-Math.pow(t,2.6),.72)},lift=(x,y)=>(1-(y-Y)/H)*9*(1-Math.pow((x-X)/82,2)); // 아래에서 올려다본 토기: 반지름과 둥근 테
+ const pot=[];for(let i=0;i<=16;i++){const x=X-82+i*10.25;pot.push([x,Y-lift(x,Y)])}for(let i=1;i<=20;i++){const y=Y+H*(1-Math.pow(1-i/20,1.5));pot.push([X+e(y),y])}for(let i=19;i>0;i--){const y=Y+H*(1-Math.pow(1-i/20,1.5));pot.push([X-e(y),y])}
+ const ys=[...Array(15)].map((_,i)=>Y+H*(1-Math.pow(1-i/14,1.5)));ys[0]=Y-3;
+ // 씻긴 자리 셋: [가운데 x, y, 가로, 세로, 물결]
+ const S=[[150,92,58,32,1],[166,140,62,36,3],[186,184,40,30,5]],rr=(s,a)=>1+.07*Math.sin(3*a+s[4])+.05*Math.sin(5*a+s[4]*2),has=(s,p,m=.95)=>{const u=(p[0]-s[0])/s[2],v=(p[1]-s[1])/s[3];return Math.hypot(u,v)<rr(s,Math.atan2(v,u))*m&&Math.abs(p[0]-X)<e(p[1])-3};
+ const st=[];for(let r=0;r<12;r++)for(let c=-7;c<8;c++){const x=X+c*13,y=66+r*14.5,k=r%2?1:-1,a=[x-4.5*k,y-5],b=[x+4.5*k,y+5];st.push([a,b].map(p=>[p[0],p[1]-lift(p[0],p[1])]))}
+ const wash=S.map((s,k)=>{const o=[];for(let i=0;i<44;i++){const a=i*Math.PI/22,q=rr(s,a),y=s[1]+q*s[3]*Math.sin(a),m=e(y);o.push([Math.max(X-m,Math.min(X+m,s[0]+q*s[2]*Math.cos(a))),y])}
+  const d=st.filter(l=>l.some(p=>has(s,p,1.05))&&l.every(p=>S.slice(0,k+1).some(z=>has(z,p)))).map(l=>'M'+l.map(p=>cvN(p[0])+' '+cvN(p[1])).join('L')).join('');
+  return cvG(cvPg(o,'p')+cvL(d,'spd',4),'an cv-powerwash-w'+(k+1))}).join('');
+ const tw=(x,y,w,h,c)=>cvR(x-w/2,y-h,w,h,c),kid=cvE(0,1,15,4,'sh')+cvR(-8,-8,6.5,9,'gd',2)+cvR(1.5,-8,6.5,9,'gd',2)+cvP('M-7-42h14l5 36h-24z','y')+cvP('M2-42h5l5 36h-9z','yd','opacity=".7"')+cvC(0,-49,9.5,'y')+cvC(2,-48,6.5,'p');
+ return [[92,34],[80,22],[68,20],[56,18],[44,16]].map(([w,h],i)=>tw(338,(i?226:240)-i*27,w*.7,h,'n2')+tw(338,207-i*27,w+10,7,'n3')).join('')+cvR(334,68,8,24,'n3',3)
+ +cvE(200,306,430,80,'n1')+cvE(200,306,430,80,'gd','opacity=".6"')
+ +cvE(196,250,166,24,'n1')+cvE(196,246,166,24,'n3')+cvE(196,246,112,15,'sn4','stroke-width="2.5" opacity=".5"')+cvE(200,248,64,9,'sh')
+ +cvR(48,72,5,170,'n4',2)+cvR(53,80,42,98,'gd',2)+cvR(53,80,42,6,'y')+cvR(53,172,42,6,'y')+cvT(74,121,31,'모','y')+cvT(74,157,31,'형','y')
+ +cvL('M190 206V250','sn3',7)
+ +cvPg(pot,'pd')+cvPg(pot,'sh')+cvPg([...ys.map(y=>[X+e(y),y]),...ys.map(y=>[X+e(y)*.62,y]).reverse()],'sh','opacity=".75"')
+ +[[216,70,9,6],[248,92,7,9],[236,112,5,5],[240,176,6,8],[224,206,7,5]].map(a=>cvE(...a,'pd','opacity=".75"')).join('')+[[126,62,10,5],[196,64,13,6],[258,132,6,10]].map(a=>cvE(...a,'sh')).join('')
+ +wash
+ +cvL('M136 205L125 252M244 205L255 252','sn4',7)+cvL('M136 205Q190 226 244 205','sn4',8)
+ +cvM(100,252,kid+cvL('M-9-34L-14-22','sy',6)+cvL('M9-35L20-50','sy',6)+cvC(21,-52,3.5,'p'))
+ +`<g class="an vb cv-powerwash-jet" style="transform-origin:346px 262px">${cvP('M322 236L212 122Q196 142 206 168Z','b','opacity=".5"')+cvL('M318 232L216 138M318 234L220 152','sw',3.5,'opacity=".75"')
+ +cvG([[212,126,9],[203,138,10],[202,152,10],[210,164,8],[214,146,12]].map(a=>cvC(...a,'w')).join('')+cvL('M206 118L200 106M192 132L180 126M190 154L178 158M202 172L196 184','sw',4.5)+cvC(222,104,4.5,'b')+cvC(172,140,4,'b')+cvC(182,176,4.5,'b')+cvC(216,184,4,'b'),'an cv-powerwash-spl')
+ +cvM(346,262,cvR(-38,-13,200,26,'yd',8)+cvR(-38,-13,200,12,'y',6)+cvR(-52,-10,20,20,'yd',6)+cvR(-52,-10,20,9,'y',5)+cvR(-8,-17,14,34,'yd',5)+cvR(-8,-17,14,15,'w',5),'rotate(47)')}</g>`},
+
 'quiz-fortress':()=>{const bl=(x,y,t,c)=>cvR(x,y+3,44,41,'pd',6)+cvR(x,y,44,41,'p',6)+cvR(x+5,y+5,34,31,'y',4,'opacity=".6"')+cvT(x+22,y+29,24,t,c),st=(x,y,r,c)=>{let d='';for(let i=0;i<10;i++){const a=i*Math.PI/5,q=i%2?r*.48:r;d+=(i?'L':'M')+cvN(x+q*Math.sin(a))+' '+cvN(y-q*Math.cos(a))}return cvP(d+'Z',c)};
  return cvP('M0 178L58 118L104 158L160 104L236 170L300 112L400 186V300H0Z','n1')+cvP('M0 236Q200 204 400 236V300H0Z','gd')+cvE(200,236,176,18,'g','opacity=".55"')
  +bl(138,180,'산','bd')+bl(182,180,'5','rd')+bl(226,180,'A','gd')+bl(160,136,'가','rd')+bl(204,136,'2','bd')+bl(182,92,'?','gd')
