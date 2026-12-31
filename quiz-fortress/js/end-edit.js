@@ -11,7 +11,7 @@ function endGame(winner){
   const star=won?winner:game.players[0];
   END={key:star.key,won,t:0};
   const rate=star.asked?star.correct/star.asked:0, medals=(won?1:0)+(rate>=.5?1:0)+(rate>=.8?1:0);
-  $('#endMedals').innerHTML=[0,1,2].map(i=>`<img src="assets/ui/medal-${i<medals?'on':'off'}.svg" alt="" class="${i<medals?'on':''}" style="animation-delay:${.35+i*.3}s">`).join('');
+  $('#endMedals').innerHTML=[0,1,2].map(i=>`<img src="assets/ui/medal-${i<medals?'on':'off'}.webp" alt="" class="${i<medals?'on':''}" style="animation-delay:${.35+i*.3}s">`).join('');
   $('#endMedals').setAttribute('aria-label',`메달 3개 중 ${medals}개`);
   for(let i=0;i<medals;i++) setTimeout(()=>sfx('medal'),500+i*300);
   const mine=game.players.filter(p=>!p.ai), key=S.mode==='ai'?S.diff:'pvp', top=Math.max(...mine.map(p=>p.score)), old=bestOf(key);

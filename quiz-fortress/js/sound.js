@@ -73,7 +73,7 @@ document.addEventListener('pointerdown',()=>{ ac(); if(wantTune&&!bgm) playMusic
 document.addEventListener('keydown',()=>{ ac(); if(wantTune&&!bgm) playMusic(wantTune); },true);
 function paintSound(){
   document.querySelectorAll('[data-toggle]').forEach(b=>{ const k=b.dataset.toggle, on=S[k], n=k==='sound'?'효과음':'배경음악';
-    b.innerHTML=`<img src="assets/ui/${k}-${on?'on':'off'}.svg" alt="">`; b.setAttribute('aria-pressed',String(on)); b.setAttribute('aria-label',`${n} ${on?'끄기':'켜기'}`); b.title=`${n} ${on?'켜짐':'꺼짐'}`; });
+    b.innerHTML=`<img src="assets/ui/${k}-${on?'on':'off'}.webp" alt="">`; b.setAttribute('aria-pressed',String(on)); b.setAttribute('aria-label',`${n} ${on?'끄기':'켜기'}`); b.title=`${n} ${on?'켜짐':'꺼짐'}`; });
 }
 document.querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{
   const k=b.dataset.toggle; S[k]=!S[k]; saveOpt(); paintSound(); ac();

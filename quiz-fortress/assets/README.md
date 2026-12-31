@@ -1,56 +1,40 @@
-# 퀴즈 포트리스 그래픽·소리 리소스
+# 퀴즈 포트리스 그림·소리 리소스
 
-세계관: **나무 장난감 상자 속 숫자·글자 블록 요새.** 재료는 민트·노랑·빨강으로 칠한 나무, 자작나무 판자, 종이, 쇠못.
-외곽선 색은 모두 `#33241c` 하나로 통일.
+세계관: **장난감 요새 앞 놀이터.** 색칠한 나무와 비닐 장난감처럼 보이는 입체 그림, 짙은 갈색 테두리(`#33241c`), 왼쪽 위에서 비추는 빛.
 
-**바꾸는 방법:** 같은 이름, 같은 형식의 파일로 덮어쓰면 게임 전체에 적용돼요. PNG로 바꾸려면 파일을 넣고 `js/toys.js`(보상)나 `index.html`·`design-system/`(화면 부품)의 확장자를 `.png`로 고쳐요.
+그림은 2026-12-31에 **ChatGPT(GPT-6.3 Astra)** 로 만든 원본 11장을 잘라 썼어요. 글자가 들어간 로고(`ui/logo.svg`)만 카페24 써라운드로 따로 만든 것이라 그대로예요.
 
-## 1. 보상 아이템 `assets/items/` — 정사각형, 투명 배경, 512×512 이상 권장
-| 파일 | 그림 | 쓰는 곳 | 상태 |
+**바꾸는 방법:** 같은 이름의 `.webp` 파일로 덮어쓰면 게임 전체에 적용돼요. 탱크 그림의 모양이 달라지면 `js/art.js`의 `SPR`에서 포신이 달리는 자리(`px`, `py`)만 맞춰 주세요.
+
+| 폴더 | 파일 | 규격 | 쓰는 곳 |
 |---|---|---|---|
-| aim.svg | 놋쇠 망원경 | 조준선 | 완성 |
-| double.svg | 심지 달린 포탄 두 개 | 더블샷 | 완성 |
-| power.svg | 번개 무늬 빨간 포탄 | 파워업 | 완성 |
-| shield.svg | 쇠 장식 나무 방패 | 방어막 | 완성 |
-| teleport.svg | 소용돌이가 보이는 나무문 | 순간이동 | 완성 |
-| wind.svg | 바람개비 | 바람 뒤집기, 바람 표시 | 완성 |
-| special.svg | 별 박힌 포탄 | 필살탄, 탭 아이콘 | 완성 |
+| `tanks/` | turtle, rabbit, cloud / 각각 `-gun`(포신) | 투명 배경, 오른쪽 보기 | 시작 장면, 전투, 결과 |
+| `scenes/` | title, field, desert, snow | 16:9, 글자·캐릭터 없이 | 시작 장면, 전투 배경 |
+| `ground/` | field·desert·snow의 `-top`(윗면 띠), `-soil`(흙) | 좌우가 이어지는 무늬 | 전투 땅 |
+| `items/` | aim, double, power, shield, teleport, wind, special | 정사각형, 투명 배경 | 보상 |
+| `fx/` | boom, boom-gold, smoke, dust, ball 4종, cloud1·2, halo, bubble, rain | 투명 배경 | 폭발, 포탄, 상태 표시 |
+| `ui/` | arrow, check, cross, medal-on·off, music·sound-on·off, nail, next, power-mark, mill | 투명 배경 | 버튼, 메달, 바람개비 |
+| `textures/` | paint-mint, paint-yellow, paint-red, paint-sky(예비), wood-light, paper | 이어지는 무늬 | 판, 버튼, 종이 |
 
-## 2. 화면 부품 `assets/ui/` — 정사각형, 투명 배경
-**logo**(게임 로고, 966×458) · check / cross(정답·오답 표시) · arrow(방향 버튼, 위쪽 기준) · power-mark(지난번 파워) · nail(못) · medal-on / medal-off(결과 메달) · sound-on / off · music-on / off · next(다음 대화)
+## 원본을 만든 프롬프트
+공통: `premium 3D-rendered wooden-and-vinyl toy look, glossy painted surfaces, soft studio light from the upper left, warm cheerful saturated colors, clean chunky silhouettes, thin dark-brown rim line (#33241c), no text, no logos, everything original`
 
-## 3. 질감 `assets/textures/` — 이어 붙는 무늬
-| 파일 | 크기 | 쓰는 곳 |
-|---|---|---|
-| paint-mint.webp | 512×512 | 전투 화면 바깥, 쉬는 창, 장면 전환 |
-| paint-yellow.webp | 512×512 | 조종판, 차례 간판, 보상 상자, 승리 화면 |
-| paint-red.webp | 512×512 | 발사 등 중요한 버튼 |
-| wood-light.webp | 512×512 | 보통 버튼, 패배 화면 |
-| paper.webp | 512×512 | 대화창, 문제 종이 |
+투명하게 쓸 그림은 `perfectly flat solid magenta #FF00FF background`에 그려 달라고 한 뒤 배경을 지웠어요.
 
-## 4. 코드로 만든 3D 모형 (그림 파일 없음)
-| 대상 | 위치 |
+| 원본 | 내용 |
 |---|---|
-| 거북 탱크, 로켓 토끼, 풍선 구름 | `js/world3d.js`의 `makeTank3D` |
-| 종이 구름, 종이 산 | `js/world3d.js`의 `paperCloud`, `paperMountain` |
-| 글자 블록 요새, 깃발 | `js/lobby.js`의 `buildLobby` |
+| 01 | `character sprite sheet, 3 columns x 2 rows. Top: three toy vehicles in exact side view facing right, WITHOUT cannon, brass socket on top: green turtle tank / cream rocket bunny car / light-blue cloud with a yellow balloon. Bottom: matching cannon barrels, horizontal, muzzle on the right` |
+| 02 | `item icons, 4 x 2: brass spyglass / two cannonballs with lit fuses / red rocket shell with lightning bolt / wooden shield with star / purple door with glowing spiral / four-color pinwheel / iron cannonball with golden star / grumpy rain cloud` |
+| 03 | `title background: toy block fortress in the middle distance on a felt lawn, paper-craft hills, clouds on strings, round sand play area in front` |
+| 04~06 | `battle backgrounds: green toy hills with a windmill / layered sandstone mesas with cacti / snowy mountains with frosted pines, distant scenery only, simple haze in the lower 40 percent` |
+| 07 | `three full-width terrain top strips, seamless: grass with daisies / sand with pebbles / snow with drips` |
+| 08 | `three soil textures: brown soil / wavy sandstone / grey frozen soil` |
+| 09 | `effects, 4 x 3: explosion / golden star burst / smoke / dust / iron, golden, purple swirl, cracked stone balls / two clouds / sunburst halo / blue ring` |
+| 10 | `interface parts, 4 x 3: gold medal / wooden medal / brass screw / arrow / check / X / speaker on, off / music on, off / red marker / play arrow` |
+| 11 | `six seamless swatches: mint, yellow, red, sky-blue painted wood / birch / cream paper` |
 
-## 5. 소리
-효과음 15종과 배경음악 2곡(시작 장면, 전투)은 `js/sound.js`가 직접 연주해요. 음원 파일이 없어 저작권 걱정이 없어요.
+## 소리
+효과음과 배경음악 2곡은 `js/sound.js`가 직접 연주해요. 음원 파일이 없어요.
 
-## 6. 그림을 더 좋게 바꾸고 싶을 때 쓸 생성 프롬프트
-공통 앞부분: `hand-painted wooden toy style, thick dark brown outline (#33241c), warm studio light, single object centered, transparent background, no text, no logo`
-
-| 파일명 | 규격 | 공통 앞부분 뒤에 붙일 내용 |
-|---|---|---|
-| aim.png | 512×512 | `a small brass spyglass with a wooden grip, tilted 35 degrees` |
-| double.png | 512×512 | `two round iron toy cannonballs with short fuses, one spark` |
-| power.png | 512×512 | `a red painted wooden rocket shell with a yellow lightning bolt` |
-| shield.png | 512×512 | `a round-bottom wooden shield with a steel boss in the middle` |
-| teleport.png | 512×512 | `a tiny arched wooden door with a glowing cream swirl inside` |
-| wind.png | 512×512 | `a four-colour paper pinwheel on a wooden stick` |
-| special.png | 512×512 | `a black iron cannonball with a big golden star painted on it` |
-| paint-mint.webp | 1024×1024 | (공통 앞부분 없이) `seamless tileable mint-green painted wooden planks, subtle horizontal grain, hand-painted game texture` |
-
-## 7. 글꼴 `assets/fonts/` (4종, 모두 SIL OFL 1.1)
-제목 카페24 써라운드, 메뉴 카페24 써라운드에어, 문제·설명 학교안심 둥근미소, 숫자 Bungee. 자세한 조건은 `fonts/LICENSES.md`.
+## 글꼴 `fonts/`
+제목 카페24 써라운드, 메뉴 카페24 써라운드에어, 문제·설명 학교안심 둥근미소, 숫자 Bungee. 모두 SIL OFL 1.1이고 자세한 조건은 `fonts/LICENSES.md`에 있어요.

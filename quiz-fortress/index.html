@@ -6,7 +6,7 @@
 <title>퀴즈 포트리스</title>
 <meta name="description" content="문제를 맞히고 바람을 읽어 상대 탱크를 맞히는 초등 전과목 퀴즈 포격 게임">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="icon" href="assets/items/special.svg">
+<link rel="icon" href="assets/items/special.webp">
 <link rel="preload" href="assets/fonts/Cafe24Ssurround.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Cafe24SsurroundAir-core.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/HakgyoansimDunggeunmiso-B.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,21 +25,21 @@
 
 <!-- ================= 시작 장면 ================= -->
 <section id="setup" data-scene="title">
-  <canvas id="lobbyCv" aria-label="장난감 상자 속 무대. 글자 블록 요새 앞에 거북 탱크, 풍선 구름, 로켓 토끼가 서 있어요."></canvas>
+  <canvas id="lobbyCv" aria-label="장난감 요새 앞에 거북 탱크, 풍선 구름, 로켓 토끼가 서 있어요."></canvas>
   <h1 class="logo"><img src="assets/ui/logo.svg" alt="퀴즈 포트리스" width="966" height="458"></h1>
   <button class="btn small" id="backBtn" hidden>뒤로</button>
   <div class="corner"><button class="knob" data-toggle="music"></button><button class="knob" data-toggle="sound"></button></div>
   <div id="titleMenu">
-    <button class="btn primary big" id="playBtn"><img src="assets/items/special.svg" alt="">출격 준비</button>
+    <button class="btn primary big" id="playBtn"><img src="assets/items/special.webp" alt="">출격 준비</button>
     <button class="btn" id="quickBtn" hidden>지난번 그대로 <small id="quickInfo"></small></button>
     <button class="btn small" id="openEditor">선생님 문제 넣기</button>
   </div>
   <div id="brief" hidden>
     <div id="briefOpts"></div>
     <div id="pickBox" hidden>
-      <button class="btn paint pbtn" id="pickPrev" aria-label="이전 탱크"><img src="assets/ui/arrow.svg" alt="" class="l"></button>
+      <button class="btn paint pbtn" id="pickPrev" aria-label="이전 탱크"><img src="assets/ui/arrow.webp" alt="" class="l"></button>
       <button class="btn primary" id="pickOk">이 탱크로!</button>
-      <button class="btn paint pbtn" id="pickNext" aria-label="다음 탱크"><img src="assets/ui/arrow.svg" alt="" class="r"></button>
+      <button class="btn paint pbtn" id="pickNext" aria-label="다음 탱크"><img src="assets/ui/arrow.webp" alt="" class="r"></button>
     </div>
     <div class="speech">
       <b class="speaker" id="briefName"></b>
@@ -57,14 +57,14 @@
       <div id="turnSign"><div id="turnLabel"></div><div class="timer num" id="timer" title="남은 시간"></div><div id="phaseLabel"></div></div>
       <div class="pcard right" id="pc1"></div>
     </div>
-    <div id="stage"><canvas id="gl" aria-hidden="true"></canvas><canvas id="cv" aria-label="전투 장면"></canvas>
-      <button id="talk" class="speech" hidden><b class="speaker" id="talkName"></b><span id="talkText" class="t-talk"></span><img src="assets/ui/next.svg" alt="다음" class="next"></button>
+    <div id="stage"><canvas id="cv" aria-label="전투 장면"></canvas>
+      <button id="talk" class="speech" hidden><b class="speaker" id="talkName"></b><span id="talkText" class="t-talk"></span><img src="assets/ui/next.webp" alt="다음" class="next"></button>
     </div>
   </div>
   <div class="console">
     <div class="dialbox">
       <canvas id="dial" width="600" height="375" aria-label="각도기"></canvas>
-      <div class="wind" title="바람"><img src="assets/items/wind.svg" alt="바람" id="windMill">
+      <div class="wind" title="바람"><img src="assets/ui/mill.webp" alt="바람" id="windMill">
         <svg id="windArrow" viewBox="0 0 30 20" aria-hidden="true"><path d="M3 10h22M18 4l7 6-7 6"/></svg>
         <div class="bars" id="windBars"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
@@ -72,7 +72,7 @@
     <div class="cmain">
       <div class="prow">
         <span class="label">파워</span>
-        <div class="powerbar"><img id="prevMark" src="assets/ui/power-mark.svg" alt="지난번 파워" hidden><div class="pclip"><i id="powerFill"></i><div class="ticks"></div></div><span class="readout num" id="readout"></span></div>
+        <div class="powerbar"><img id="prevMark" src="assets/ui/power-mark.webp" alt="지난번 파워" hidden><div class="pclip"><i id="powerFill"></i><div class="ticks"></div></div><span class="readout num" id="readout"></span></div>
               </div>
       <div class="prow">
         <span class="label">이동</span>
@@ -86,7 +86,7 @@
     </div>
     <div class="pad">
       <div class="padgrid">
-        <button class="btn paint pbtn" id="angUp" style="grid-area:up" aria-label="각도 올리기"><img src="assets/ui/arrow.svg" alt="" class="up"></button><button class="btn paint pbtn" id="mvL" style="grid-area:l" aria-label="왼쪽으로 이동"><img src="assets/ui/arrow.svg" alt="" class="l"></button><button class="btn paint pbtn" id="angDn" style="grid-area:dn" aria-label="각도 내리기"><img src="assets/ui/arrow.svg" alt="" class="dn"></button><button class="btn paint pbtn" id="mvR" style="grid-area:r" aria-label="오른쪽으로 이동"><img src="assets/ui/arrow.svg" alt="" class="r"></button>
+        <button class="btn paint pbtn" id="angUp" style="grid-area:up" aria-label="각도 올리기"><img src="assets/ui/arrow.webp" alt="" class="up"></button><button class="btn paint pbtn" id="mvL" style="grid-area:l" aria-label="왼쪽으로 이동"><img src="assets/ui/arrow.webp" alt="" class="l"></button><button class="btn paint pbtn" id="angDn" style="grid-area:dn" aria-label="각도 내리기"><img src="assets/ui/arrow.webp" alt="" class="dn"></button><button class="btn paint pbtn" id="mvR" style="grid-area:r" aria-label="오른쪽으로 이동"><img src="assets/ui/arrow.webp" alt="" class="r"></button>
       </div>
       <button class="btn primary firebtn" id="fireBtn"><span class="fl">발사</span></button>
     </div>
@@ -154,13 +154,12 @@
   </div>
 </div>
 
-<script src="js/vendor/three.min.js"></script>
 <script src="js/data.js"></script>
 <script src="js/type.js"></script>
 <script src="js/toys.js"></script>
+<script src="js/art.js"></script>
 <script src="js/sound.js"></script>
 <script src="js/battle.js"></script>
-<script src="js/world3d.js"></script>
 <script src="js/end-edit.js"></script>
 <script src="js/lobby.js"></script>
 <script src="js/main.js"></script>
