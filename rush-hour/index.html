@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a5238">
+<title>밀어라! 러시아워</title>
+<link rel="icon" href="img/car_red_h2_tilt.webp">
+<link rel="preload" as="font" type="font/woff2" href="fonts/Cafe24Ssurround.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="type.css">
+<script>
+/* =========================================================
+   ① Firebase 설정 — Firebase 콘솔 > 프로젝트 설정 > 내 앱(웹)에서
+   복사한 값을 아래에 붙여 넣으세요. 비워 두면 '연습 모드'만 동작합니다.
+   ========================================================= */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyC5GIqaL7LK9fMqevkhoD2J8v-sBbffkzk",
+  authDomain: "rushhouronline.firebaseapp.com",
+  projectId: "rushhouronline",
+  storageBucket: "rushhouronline.firebasestorage.app",
+  messagingSenderId: "902954728131",
+  appId: "1:902954728131:web:160ce9e6437f82d6894076",
+  measurementId: "G-VM4TFC5C2Z"
+};
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<div id="wipe" aria-hidden="true"><img src="img/car_0_h3_top.webp" alt=""></div>
+
+<!-- 첫 화면 -->
+<section class="screen on" id="s-home">
+  <h1 class="sr">밀어라! 러시아워</h1>
+  <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/hero_port.webp"><img class="hero" src="img/hero_land.webp" alt="나무 글자로 쓴 게임 제목과 꽉 막힌 장난감 도로, 가운데 빨간 자동차"></picture>
+  <div class="cta"><button class="btn yellow big" onclick="go('s-choose')">시작하기</button><button class="btn sm" id="teacherEnter">선생님</button></div>
+</section>
+
+<!-- 교사 로그인 -->
+<section class="screen" id="s-t-login">
+  <div class="desk narrow">
+    <button class="back" onclick="go('home')">뒤로</button>
+    <div class="paper taped">
+      <h1>선생님 로그인</h1>
+      <div id="cfgWarn1" class="notice" style="display:none">Firebase 설정이 비어 있어요. index.html 위쪽의 FIREBASE_CONFIG를 먼저 채워 주세요.</div>
+      <label class="field"><span>이메일</span><input id="tEmail" type="email" autocomplete="username"></label>
+      <label class="field"><span>비밀번호 (6자 이상)</span><input id="tPw" type="password" autocomplete="current-password"></label>
+      <div class="err" id="tErr"></div>
+      <button class="btn green wide" onclick="teacherLogin()">로그인</button>
+      <p class="under"><button class="textbtn" onclick="teacherSignup()">계정 만들기</button><button class="textbtn" onclick="resetPw()">비밀번호 찾기</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- 교사: 수업방 공책 -->
+<section class="screen" id="s-t-home">
+  <div class="desk"><div class="paper note">
+    <div class="nhead"><h1>내 수업방</h1><span class="muted" id="tWho"></span><button class="textbtn" onclick="logout()">로그아웃</button></div>
+    <div class="newroom">
+      <label class="field"><span>새 수업방 이름</span><input id="rTitle" placeholder="4학년 2반 평면도형의 이동" maxlength="30"></label>
+      <label class="field"><span>난이도</span><select id="rDiff"><option value="normal">보통</option><option value="hard">어려움</option><option value="both">보통 + 어려움</option></select></label>
+      <label class="tick"><input type="checkbox" id="rQuiz" checked><span>퀴즈 넣기</span></label>
+      <button class="btn yellow" onclick="createRoom()">만들기</button>
+    </div>
+    <div class="err" id="rErr"></div>
+    <div class="rooms" id="roomList"><div class="empty">불러오는 중</div></div>
+  </div></div>
+</section>
+
+<!-- 교사: 우리 반 도로 -->
+<section class="screen" id="s-t-room">
+  <div class="desk"><div class="paper note">
+    <div class="nhead"><button class="back" onclick="leaveDash()">목록</button><h1 id="dTitle">수업방</h1></div>
+    <div class="pinrow"><span class="sign pinsign"><small>핀 번호</small><b id="dPin">------</b></span><span class="muted" id="dDiff"></span>
+      <span class="acts"><button class="textbtn" id="dQuiz" onclick="toggleQuiz()">퀴즈 끄기</button><button class="textbtn" onclick="exportCSV()">엑셀 파일 받기</button><button class="btn sm red" id="dToggle" onclick="toggleRoom()">수업 종료</button></span></div>
+    <p class="dline" id="dLine"></p>
+    <div class="lanes" id="dBody"></div>
+  </div></div>
+</section>
+
+<!-- 학생: 입장 -->
+<section class="screen" id="s-s-choose">
+  <div class="desk">
+    <button class="back" onclick="go('home')">뒤로</button>
+    <div class="ways">
+      <div class="solo"><div class="ramp"><img src="img/car_red_h2_tilt.webp" alt=""></div><button class="btn yellow big" onclick="startPractice()">혼자 연습하기</button></div>
+      <form class="pass" onsubmit="joinRoom();return false">
+        <div class="stub"><img src="img/cone_wave.webp" alt=""><b>우리 반 <br>주차권</b></div>
+        <div class="fill">
+          <div id="cfgWarn2" class="notice" style="display:none">아직 수업 참여 기능이 설정되지 않았어요. 선생님께 알려 주세요.</div>
+          <label class="field"><span>핀 번호</span><input id="jPin" class="pinput" inputmode="numeric" maxlength="6" autocomplete="off"></label>
+          <label class="field"><span>내 별명</span><input id="jNick" maxlength="12" autocomplete="off"></label>
+          <div class="err" id="jErr"></div>
+          <button class="btn green wide" id="jBtn">들어가기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 학생: 단계 지도 -->
+<section class="screen" id="s-levels">
+  <div class="maphead"><button class="back" onclick="exitLevels()">뒤로</button><span class="sign" id="lTitle">혼자 연습</span><span class="who" id="lWho"></span><span class="mapctl"><span id="diffTabs"></span><span id="lQuizNote"></span></span></div>
+  <div class="mapscroll" id="mapScroll"><div class="map" id="levelGrid"></div></div>
+</section>
+
+<!-- 게임 -->
+<section class="screen" id="s-game">
+  <div class="gplate"><span class="sign" id="gPlate"><small id="gDiff">보통</small><b id="gTitle">1단계</b></span></div>
+  <button class="btn sm gpause" onclick="openMenu()">멈춤</button>
+  <button class="btn sm gview" id="viewBtn" onclick="setView(VIEW==='2d'?'3d':'2d')">비스듬히 보기</button>
+  <dl class="score"><div><dt>시간</dt><dd id="gTime">0:00</dd></div><div id="movesChip"><dt>밀기</dt><dd id="gMoves">0</dd></div><div><dt>목표</dt><dd id="gMin">0</dd></div></dl>
+  <div class="stagewrap"><div class="stage" id="stage"><div class="board" id="board"></div></div></div>
+  <div class="talk"><img class="gcone idle" id="gMascot" src="img/cone_idle.webp" alt=""><div class="slip" id="moveTip" aria-live="polite">빨간 자동차를 출구로!</div></div>
+  <div class="gacts"><button class="btn" onclick="undo()">되돌리기</button><button class="btn" onclick="restart()">처음 자리로</button></div>
+</section>
+
+<div class="banner" id="banner" aria-hidden="true"><span class="sign" id="bannerSign"></span></div>
+
+<!-- 멈춤 -->
+<div class="overlay" id="menuBox" onclick="if(event.target===this)closeMenu()"><div class="menu" role="dialog" aria-label="멈춤">
+  <button class="btn yellow big" onclick="closeMenu()">계속하기</button>
+  <button class="btn" onclick="closeMenu();backToLevels()">지도로</button>
+  <button class="btn sm" id="sndBtn" onclick="toggleSound()"></button><button class="btn sm" id="musBtn" onclick="toggleMusic()"></button>
+  <div class="log" id="moveLog"></div>
+</div></div>
+
+<!-- 성공 -->
+<div class="overlay" id="winBox"><div class="ticket" id="ticket">
+  <h2>탈출 성공!</h2>
+  <div class="tstars" id="wStars" role="img"></div>
+  <dl class="trows" id="wRows"></dl>
+  <p class="tmsg" id="wText"></p>
+  <div class="tact" id="wRow"></div>
+</div></div>
+
+<div class="overlay" id="quizBox"><div class="paper gridpaper" id="quizModal"></div></div>
+
+<div class="overlay" id="detailBox" onclick="if(event.target===this)this.classList.remove('on')"><div class="paper">
+  <h2 id="xTitle">기록</h2>
+  <div class="ledger"><table><thead><tr><th>단계</th><th>시간</th><th>밀기</th><th>최소</th><th>효율</th><th>퀴즈</th></tr></thead><tbody id="xBody"></tbody></table></div>
+  <div class="under"><button class="textbtn danger" id="xDel">이 학생 기록 삭제</button><button class="btn sm" onclick="$('#detailBox').classList.remove('on')">닫기</button></div>
+</div></div>
+
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+<script src="game.js"></script>
+<script src="ui.js"></script>
+<script>if(FB_READY) auth.onAuthStateChanged(u=>{ if(u && !u.isAnonymous && $("#s-t-login").classList.contains("on")) enterTeacher(u); });</script>
+</body>
+</html>
